@@ -1,0 +1,71 @@
+{
+  "primary": "shap",
+  "shap": {
+    "explainer": "TreeExplainer",
+    "feature_perturbation": "tree_path_dependent",
+    "model_output": "raw",
+    "data": null,
+    "output_unit": "log-odds of the class-weighted score (not of a calibrated probability)",
+    "base_value": -1.0920134014126825,
+    "class_index": 1,
+    "additivity": "base_value + sum(values) == model.predict(X, raw_score=True)",
+    "background_file": "shap_background.csv",
+    "background_note": "Not used by the explainer above, which reads the trees' own training-row counts. Pass it only for feature_perturbation='interventional' or a KernelExplainer; their values differ slightly from the notebook's.",
+    "global_importance_file": "shap_global_importance.csv",
+    "global_importance_computed_on": "validation seasons 2020-2021 (775 rows), mean |SHAP| per feature"
+  },
+  "lime": {
+    "explainer": "LimeTabularExplainer",
+    "training_data_file": "lime_background.csv",
+    "mode": "classification",
+    "class_names": [
+      "no podium",
+      "podium"
+    ],
+    "feature_names": [
+      "grid",
+      "pit_start",
+      "front_row",
+      "teammate_grid_diff",
+      "quali_position",
+      "gap_to_pole",
+      "q3_reached",
+      "missing_quali_flag",
+      "driver_rolling_podium_rate_5",
+      "driver_rolling_avg_finish_5",
+      "driver_career_podium_rate",
+      "constructor_rolling_podium_rate_5",
+      "constructor_rolling_points_5",
+      "driver_pre_race_points",
+      "driver_pre_race_rank",
+      "constructor_pre_race_points",
+      "constructor_pre_race_rank",
+      "field_size",
+      "round",
+      "is_home_race",
+      "circuit_historical_podium_rate"
+    ],
+    "categorical_features": [
+      1,
+      2,
+      6,
+      7,
+      19
+    ],
+    "categorical_feature_names": [
+      "pit_start",
+      "front_row",
+      "q3_reached",
+      "missing_quali_flag",
+      "is_home_race"
+    ],
+    "discretize_continuous": true,
+    "num_features": 21,
+    "num_features_plotted": 8,
+    "num_samples": 5000,
+    "random_state": 42,
+    "label": 1,
+    "predict_fn": "lambda values: model.predict_proba(pd.DataFrame(values, columns=feature_names))",
+    "note": "LIME cannot take missing values, and its weights are in score units. Quote it only when explanation.score (R\u00b2) is high (Task 35)."
+  }
+}

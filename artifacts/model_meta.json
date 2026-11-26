@@ -1,0 +1,84 @@
+{
+  "model_name": "LightGBM",
+  "model_type": "LGBMClassifier",
+  "features": [
+    "grid",
+    "pit_start",
+    "front_row",
+    "teammate_grid_diff",
+    "quali_position",
+    "gap_to_pole",
+    "q3_reached",
+    "missing_quali_flag",
+    "driver_rolling_podium_rate_5",
+    "driver_rolling_avg_finish_5",
+    "driver_career_podium_rate",
+    "constructor_rolling_podium_rate_5",
+    "constructor_rolling_points_5",
+    "driver_pre_race_points",
+    "driver_pre_race_rank",
+    "constructor_pre_race_points",
+    "constructor_pre_race_rank",
+    "field_size",
+    "round",
+    "is_home_race",
+    "circuit_historical_podium_rate"
+  ],
+  "binary_features": [
+    "pit_start",
+    "front_row",
+    "q3_reached",
+    "missing_quali_flag",
+    "is_home_race"
+  ],
+  "missing_values": "Pass NaN. LightGBM routes a missing value down the branch it learned for it; do not impute.",
+  "threshold": 0.7472973894877896,
+  "threshold_applies_to": "score = model.predict_proba(X[features])[:, 1]; podium if score >= threshold",
+  "probability_threshold": 0.4068863333587034,
+  "calibration": {
+    "file": "calibrator.joblib",
+    "method": "Platt scaling on the log-odds of the score, fitted on the validation seasons",
+    "log_odds_clip": 1e-06,
+    "coef": 1.34789835068191,
+    "intercept": -1.8383108094290597,
+    "usage": "calibrator.predict_proba(log(s / (1 - s)).reshape(-1, 1))[:, 1], with s clipped to [1e-6, 1 - 1e-6]"
+  },
+  "metrics": {
+    "ROC-AUC": 0.9393147502903602,
+    "PR-AUC": 0.70876678159381,
+    "F1": 0.6840958605664488,
+    "Precision": 0.615686274509804,
+    "Recall": 0.7696078431372549
+  },
+  "validation_metrics": {
+    "ROC-AUC": 0.9306237497726859,
+    "PR-AUC": 0.7425276463789958,
+    "F1": 0.7112970711297071,
+    "Precision": 0.6967213114754098,
+    "Recall": 0.7264957264957265
+  },
+  "seed": 42,
+  "hyperparameters": {
+    "subsample": 1.0,
+    "reg_lambda": 0,
+    "num_leaves": 8,
+    "n_estimators": 100,
+    "min_child_samples": 20,
+    "learning_rate": 0.03,
+    "colsample_bytree": 0.7
+  },
+  "splits": {
+    "train": "seasons <= 2019",
+    "validation": "2020-2021",
+    "test": ">= 2022"
+  },
+  "library_versions": {
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.4.2",
+    "shap": "0.49.1",
+    "lime": "0.2.0.1",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "joblib": "1.4.0"
+  }
+}
