@@ -1,0 +1,148 @@
+# Milestone 3: full context and progress (handoff)
+
+Last updated: 26 Nov 2026 (steps 1-2 done). Read this first, then the files it points to.
+
+## 1. The task in one paragraph
+
+CSEN 903 (GUC), team of 4. Build a **Streamlit Graph-RAG Formula 1 assistant** on top of our Milestone 2
+Neo4j knowledge graph and our Milestone 1 podium model. Two capabilities:
+(1) **grounded Q&A**: classify intent → extract entities → run a fixed, parameterised Cypher template →
+the LLM only turns the returned rows into a sentence (no facts from its own knowledge);
+(2) **podium prediction explainer**: run the saved Milestone 1 model on one feature row (pre-filled from chat
+or entered manually), show probability + class + SHAP plot, and an LLM explanation that never calls a feature a cause.
+Full brief: `docs/milestone_3.md`. Deadline **10 Dec 2026 23:59**; team target is to submit on **9 Dec**.
+
+## 2. Hard rules (from the brief and the team)
+
+- Do **not** rename or remove any Milestone 2 label or relationship; do **not** add data to the graph.
+  Features the graph lacks (e.g. standings) come from the Milestone 1 CSVs in `archive/` with the same leakage rules.
+- Do **not** retrain the podium model in the app. Load `artifacts/` from file.
+- The LLM never writes Cypher. User text only ever enters Cypher as `$parameters`.
+- Empty query result → "the knowledge graph has no data for that question"; never let the LLM fill the gap.
+- API failure → UI shows only "API connection error", then a direct reading of the rows.
+- API keys and Neo4j credentials live only in `.env` (git-ignored). Never print, commit or copy them.
+- **Never `git push` without Marina's explicit consent.** Commit only when asked.
+- Submission branch must be named **`Milestone3`** (current local branch is `MS3`: rename with `git branch -m MS3 Milestone3` before submitting). Repo stays private.
+- Use Python 3.11 with the versions in `requirements.txt` (model was saved with scikit-learn 1.4.2, LightGBM 4.7.0, shap 0.49.1).
+
+## 3. Team split (from the brief)
+
+| Member | Owns |
+| --- | --- |
+| 1 | Intent classification (rule-based + one neural approach), labelled set of 50+ questions, confusion matrices; entity extraction incl. missing/ambiguous entities |
+| 2 | Section 2 question types + Cypher templates + empty results; Section 4 podium prediction + explanation; Q&A test set; error analysis |
+| 3 | Section 3 LLM layer: grounded prompt, 3+ model comparison, zero-shot vs few-shot, metrics, before/after improvement |
+| 4 | Session cache + follow-ups, clarification turns, logging, retrieval trace, Streamlit app, manual-input validation |
+
+Step-by-step plan with dates and "done when" checks: the team doc "Milestone 3 step-by-step plan"
+(https://claude.ai/artifact/EGrNV6RPPqMFyLRpv4CF2x). Summary:
+Step 1 foundations (Nov 26-28) · 2 retrieval (Nov 28-Dec 1) · 3 intent/entities (Nov 28-Dec 2) · 4 LLM (Nov 29-Dec 2) ·
+5 prediction (Nov 30-Dec 3) · 6 app + integration (Nov 29-Dec 5) · 7 evaluation (Dec 5-7) · 8 improvement + error analysis (Dec 7-8) ·
+9 report, README, rehearsal, submit (Dec 8-9).
+
+## 4. Repository map (what exists now)
+
+| Path | Status | Notes |
+| --- | --- | --- |
+| `formula-1.ipynb`, `archive/`, `figures/`, `report/` | Milestone 1, done | Do not modify unless needed |
+| `artifacts/` | Milestone 1 model, done | See section 5 |
+| `docs/milestone_3.md` | brief | Full requirements text |
+| `docs/ms3_interfaces.md` | agreed | Dict formats each part returns. Keep in sync if you change one |
+| `docs/graph_schema.md` | generated | Live Milestone 2 schema (section 6) |
+| `prediction/predictor.py` | **working, tested** | `PodiumPredictor().predict(row)` |
+| `prediction/feature_spec.py` | working, starter ranges | Form fields, ranges, validation |
+| `retrieval/templates.py` | **working, tested on the live graph** | 8 graph intents (13 variants), scope notes, lookups (incl. `races`) |
+| `retrieval/graph.py` | written | `run_template(intent, params)`, `run_lookup(name)`, subgraph extraction |
+| `retrieval/try_templates.py` | check script | 18 cases: every variant, empty results, a missing slot. All pass (26 Nov) |
+| `retrieval/inspect_schema.py` | working | Regenerates `docs/graph_schema.md` |
+| `app/streamlit_app.py` | skeleton | Prediction view works; chat view is layout only |
+| `eval/check_predictor.py` | working | Smoke test of the model artifacts |
+| `intent/` | **working** | `classifier.classify(message, cache, method)` + `update_cache`; `entities.py` (names, aliases, years, ambiguity), `rules.py`, `embedding.py` (all-MiniLM-L6-v2), `examples.py`, `lookups.py` (cache in `state/lookups.json`), check script `intent/try_intent.py` |
+| `eval/intent_set.csv`, `eval/eval_intent.py` | working | 64 labelled questions (6+ per intent); accuracy + confusion matrices to `eval/results/` |
+| `llm/` | empty package | To build |
+| `logs/` | empty | `turns.jsonl` goes here (git-ignored) |
+| `.env.example` | template | Real values in `.env` (NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, NEO4J_DATABASE, LLM keys) |
+
+## 5. Milestone 1 model facts (artifacts/)
+
+- `podium_model.joblib`: LightGBM classifier, 21 features (order in `model_meta.json["features"]`). Pass NaN for missing values; do not impute.
+- **Two thresholds**: the class is decided on the raw score, `score >= 0.7473` (`model_meta["threshold"]`).
+  The probability shown to users is the Platt-calibrated one (`calibrator.joblib`), whose equivalent cut-off is 0.4069.
+  Never compare the calibrated probability with 0.7473.
+- SHAP: `TreeExplainer`, `tree_path_dependent`, raw output; values are **log-odds of the raw score**, base value -1.0920
+  (verified: matches `explainer_config.json`). Say "pushed up/down", not percentage points.
+- Global importance (`shap_global_importance.csv`): grid ≈ 40%, then constructor_rolling_points_5, driver_career_podium_rate,
+  driver_rolling_podium_rate_5. Four features have zero importance: is_home_race, circuit_historical_podium_rate, pit_start,
+  missing_quali_flag. The explanation must not cite them as reasons.
+- LIME cannot take NaN; SHAP is the primary explainer.
+- Metrics (test 2022+): PR-AUC 0.709, ROC-AUC 0.939, F1 0.684. Splits: train ≤2019, validation 2020-21, test ≥2022.
+- Feature building lives in the notebook: `pre_race_features(race_id, driver_id, grid, quali_info, constructor_id)` and
+  `predict_podium(...)` (cells ~195-199), built on `add_grid_features`, `add_qualifying_features`, `add_driver_form`,
+  `add_constructor_form`, `add_standings`, `add_context_features`, `build_feature_table` (cells ~66-76). They depend on the
+  notebook's cleaned tables (`feature_base`, `qualifying_clean`, `cleaned_dataframes`). **TODO**: port these into
+  `prediction/features.py` (or export the cleaned tables from the notebook) so the chat → prediction pre-fill works.
+- `feature_spec.py` ranges come from `lime_background.csv` (4,027 training rows). **TODO**: recompute from the full training table and cite in the report.
+
+## 6. Milestone 2 graph (Neo4j Aura, instance "ms2")
+
+Labels: Circuit(77), Constructor(212), Driver(861), PitStop(11,371), Qualifying(10,494), Race(1,125), Result(26,759), Season(75), Status(139).
+Relationships (stored direction):
+`(Race)-[:AT_CIRCUIT]->(Circuit)`, `(Race)-[:IN_SEASON]->(Season)`,
+`(Result|Qualifying|PitStop)-[:BY_DRIVER]->(Driver)`, `(Result|Qualifying)-[:FOR_CONSTRUCTOR]->(Constructor)`,
+`(Result|Qualifying|PitStop)-[:FOR_RACE]->(Race)`, `(Result)-[:HAS_STATUS]->(Status)`.
+Key properties: Driver.driverId/forename/surname/code; Constructor.constructorId/constructor_name; Circuit.circuitId/circuit_name/circuit_loc/circuit_country;
+Race.raceId/name/year/round/date; Result.grid/positionOrder/positionText/points/...; Qualifying.position/q1/q2/q3; PitStop.lap/stop/milliseconds/duration.
+No sprint results in the graph (season points differ from official standings from 2021).
+The Aura database is reachable from this Mac with `/Applications/anaconda3/bin/python` (Python 3.11.8, has neo4j); `python3` (Homebrew) lacks the packages.
+
+## 7. The 10 intents (retrieval/templates.py)
+
+| Intent | Variants (picked by which params are present) | Hops / entities |
+| --- | --- | --- |
+| driver_season_stats | driver_id + season | Result→Race→Season |
+| driver_circuit_record (extra intent) | driver_id + circuit_id (+ years) | Result→Race→Circuit, 2+ entities |
+| constructor_performance | constructor_id + start_year + end_year | 2+ entities |
+| head_to_head | driver_a + driver_b (+ constructor_id, years); any shared race, teammates only when a team is given | 2+ entities |
+| race_circuit_facts | race_podium (year + race_name/circuit_id, **graph result**) · circuit_facts (circuit_id) | Result→Race→Circuit |
+| qualifying_grid | grid_gains_in_race (race) · driver_qualifying_record (driver) | |
+| pit_stops | fastest_pit_stops (race) · stops_per_driver (driver + year) | |
+| season_history | season_points_leaders (season) · team_changes (start_year + end_year) | |
+| out_of_scope | refusal, no trace | |
+| podium_prediction | route to prediction view | |
+
+Still to confirm: at least 6 of the 10 must be new relative to the five Milestone 2 verification queries (ask the team for those queries).
+Known finding: surnames are ambiguous (Lewis/Duncan Hamilton, Max/Jos Verstappen, Schumacher): the entity extractor must ask.
+
+## 8. Next steps, in order
+
+Done (26 Nov):
+- ~~Step 1~~ `retrieval/try_templates.py`: no template returned NO ROWS. Fixed `head_to_head` (it silently required the two
+  drivers to share a team, so non-teammates gave no rows; now counts any shared race and adds `races_as_teammates`).
+  Added scope notes for `team_changes` (rebrands such as Racing Point → Aston Martin count as a change) and
+  `driver_qualifying_record` (qualifying from 1994, Q3 from 2006). The `MaxVerstappen` in a pasted run was a copy artifact.
+- ~~Step 2~~ `intent/`: entity extraction with graph names + aliases ("redbull", "mercedes amg", cities, "Brazil GP 2022" →
+  São Paulo GP), year ranges, surname ambiguity (filtered by the years asked, then the cached driver, else ask),
+  answer to the clarification ("Ralf"), follow-ups per the brief's four examples, out of scope by rule only, missing-slot
+  questions, template variant choice. Rule-based and embedding classifiers; `eval/intent_set.csv` (64 questions).
+  Intent accuracy, first run (`eval/results/*_v1`): rules 81.2%, embedding 85.9% (7 of its 9 errors are "please rephrase",
+  only 1 wrong label). After fixing the rule gaps found (`*_v2`): rules 100%, embedding 87.5%. **v2 is tuned on the
+  test set**: have a team member who did not write the rules write a fresh held-out set before quoting final numbers.
+  Deployed: rules (`intent/classifier.py: DEPLOYED_METHOD`), to be confirmed on the held-out set.
+- Interface change: entity values are now `{"id", "name"}` dicts, plus `driver_b` and `grid` slots and extra result keys
+  (`docs/ms3_interfaces.md` section 1). Tell the team.
+
+Open decisions:
+- "Hamilton" is ambiguous whenever the years include 1951-53 (Duncan Hamilton), so the brief's own example
+  "How many wins did Hamilton have at Silverstone before 2020?" gets a clarifying question. That follows the brief's
+  "ask instead of guessing"; the alternative is to prefer the driver with the most starts.
+- Embedding thresholds MIN_SCORE 0.55 / MARGIN 0.03 were set by hand, not tuned.
+
+Remaining:
+3. `llm/`: 3-part prompt (persona, context incl. scope note, task), zero-shot + few-shot versions, `call_llm` wrapper for 3+ models
+   (Groq / OpenRouter / Ollama), "API connection error" fallback, token + latency capture, `logs/turns.jsonl`.
+4. `prediction/features.py`: port the notebook's feature functions; actual-finish lookup; explanation prompt with graph facts
+   restricted to races before the scored race. `classify()` already returns `driver_id`, `race_id` and `grid` for the pre-fill.
+5. `app/`: wire everything per `docs/ms3_interfaces.md`; entity cache in sidebar; two-model side-by-side; retrieval trace with
+   subgraph drawing + node/edge tables + relationship statements; chat → prediction pre-fill with gray defaults.
+6. `eval/`: held-out intent set; 30+ Q&A items; 5+ prediction cases; LLM metrics; 40-item rating sheet; error analysis; before/after.
+7. README (how to run, how pre-race features are computed, schema unchanged, refused question types), report, rename branch, submit.

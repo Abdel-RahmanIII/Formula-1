@@ -1,0 +1,65 @@
+id,question,intent,kind
+1,What was Fernando Alonso's points total for the 2005 season?,driver_season_stats,standard
+2,In 2017 how often did Vettel end up on the podium?,driver_season_stats,reworded
+3,give me Kimi Raikkonen's 2007 wins,driver_season_stats,lowercase/no accent
+4,How many Grands Prix did Ocon take part in during 2023?,driver_season_stats,reworded
+5,Where did Russell typically finish on average across 2022?,driver_season_stats,reworded
+6,Sum up Piastri's 2024 campaign: points and podiums,driver_season_stats,reworded
+7,Has Alonso ever won the Monaco race at Circuit de Monaco?,driver_circuit_record,standard
+8,How good is Leclerc around the Baku City Circuit?,driver_circuit_record,reworded
+9,Count Button's podium finishes at Interlagos,driver_circuit_record,reworded
+10,What average result does Ricciardo get at Albert Park?,driver_circuit_record,reworded
+11,Lewis Hamilton at Hungaroring: how many times did he win there up to 2021?,driver_circuit_record,year range
+12,Senna's track record in Monte Carlo,driver_circuit_record,city alias
+13,How many of Haas's cars made it to the finish between 2016 and 2018?,constructor_performance,reworded
+14,What was redbull's points haul from 2019 to 2021?,constructor_performance,compact alias
+15,mercedes amg wins in 2016,constructor_performance,compact alias
+16,Did Toro Rosso's cars break down a lot in 2015?,constructor_performance,reworded
+17,How did Brawn GP do in 2009?,constructor_performance,standard
+18,Podium count for Ferrari over 2017 and 2018,constructor_performance,two years
+19,Over their shared seasons was Rosberg or Hamilton more often in front?,head_to_head,reworded
+20,Leclerc against Vettel at Ferrari: who won the battle?,head_to_head,team given
+21,How did Bottas measure up to Russell at Williams?,head_to_head,reworded
+22,Did Webber or Vettel finish higher more frequently?,head_to_head,reworded
+23,Alonso versus Raikkonen at Ferrari,head_to_head,team given
+24,Who had the upper hand between Sainz and Norris in 2019 and 2020?,head_to_head,year range
+25,Name the winner of the 2012 European Grand Prix,race_circuit_facts,standard
+26,Which three drivers made the podium at the 2020 Turkish Grand Prix?,race_circuit_facts,reworded
+27,In what country would I find the Yas Marina Circuit?,race_circuit_facts,circuit location
+28,How many times has a Grand Prix been run at Suzuka?,race_circuit_facts,races held
+29,Who stood on the top step in Brazil 2022?,race_circuit_facts,renamed race
+30,Which city hosts the Marina Bay Street Circuit?,race_circuit_facts,circuit location
+31,What was Leclerc's pole count in 2019?,qualifying_grid,reworded
+32,How many times did Russell make it into Q3 in 2023?,qualifying_grid,standard
+33,Who made up the most positions at the 2021 Hungarian Grand Prix?,qualifying_grid,reworded
+34,Tell me Vettel's average starting position from qualifying in 2015,qualifying_grid,reworded
+35,Biggest climber from the grid at Interlagos 2019?,qualifying_grid,reworded
+36,How many pole positions did Hamilton take between 2014 and 2016?,qualifying_grid,year range
+37,Quickest stop in the pit lane at the 2021 Austrian Grand Prix?,pit_stops,reworded
+38,Which car spent the least time in the pits at Monaco 2018?,pit_stops,reworded
+39,How often per race did Bottas pit during 2020?,pit_stops,reworded
+40,Average number of pit visits for Ricciardo in 2016,pit_stops,reworded
+41,What were the three fastest pit stops at Silverstone in 2022?,pit_stops,standard
+42,Show the best pit stops at the 2019 Japanese Grand Prix,pit_stops,reworded
+43,Who topped the points table in 2010?,season_history,reworded
+44,Which driver scored the most points in the 2005 season?,season_history,standard
+45,Who swapped teams going from 2016 into 2017?,season_history,reworded
+46,List the drivers who joined a new constructor between 2013 and 2014,season_history,reworded
+47,Who were the top five in the 2019 drivers' standings?,season_history,reworded
+48,Who took the 1994 title?,season_history,reworded
+49,What's the probability that Hamilton gets a podium at the 2024 British Grand Prix from P2?,podium_prediction,standard
+50,If Piastri lines up third at Monza 2024 does the model think he reaches the podium?,podium_prediction,reworded
+51,Estimate whether Albon finishes top 3 in Montreal 2024 starting 12th,podium_prediction,reworded
+52,Can you forecast Leclerc's result at the 2024 Monaco Grand Prix starting on pole?,podium_prediction,reworded
+53,Odds of Ocon reaching the podium at Interlagos 2024 from 4th on the grid,podium_prediction,reworded
+54,Run a prediction for Stroll at the 2023 Spanish Grand Prix,podium_prediction,standard
+55,What tyre compounds did Verstappen use in Abu Dhabi 2021?,out_of_scope,f1 not in graph
+56,How much does Hamilton earn per year?,out_of_scope,f1 not in graph
+57,Who set the fastest lap at the 2023 Dutch Grand Prix?,out_of_scope,f1 not in graph
+58,What was the weather at Spa in 2021?,out_of_scope,f1 not in graph
+59,How many safety cars were there at Baku in 2022?,out_of_scope,f1 not in graph
+60,What's a good recipe for lasagna?,out_of_scope,not f1
+61,Who won the 2018 FIFA World Cup?,out_of_scope,not f1
+62,Can you explain how photosynthesis works?,out_of_scope,not f1
+63,Who won the sprint race at Interlagos in 2023?,out_of_scope,f1 not in graph
+64,How old is Fernando Alonso?,out_of_scope,f1 not in graph
