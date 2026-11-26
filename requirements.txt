@@ -11,3 +11,12 @@ lime==0.2.0.1
 matplotlib==3.8.4
 seaborn==0.13.2
 notebook==7.0.8
+
+# Milestone 3 (versions to pin once the team agrees)
+streamlit
+neo4j
+python-dotenv
+groq
+openai
+sentence-transformers
+pyvis

@@ -11,3 +11,10 @@ venv/
 
 # Report build files
 report/.build/
+
+# Milestone 3: secrets and run logs
+.env
+*.env
+!.env.example
+config.local.*
+logs/*.jsonl
