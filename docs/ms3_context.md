@@ -1,6 +1,6 @@
 # Milestone 3: full context and progress (handoff)
 
-Last updated: 26 Nov 2026 (steps 1-2 done). Read this first, then the files it points to.
+Last updated: 5 Dec 2026 (steps 1-3 done, LLM evaluation harness + baseline done). Read this first, then the files it points to.
 
 ## 1. The task in one paragraph
 
@@ -53,13 +53,16 @@ Step 1 foundations (Nov 26-28) · 2 retrieval (Nov 28-Dec 1) · 3 intent/entitie
 | `prediction/feature_spec.py` | working, starter ranges | Form fields, ranges, validation |
 | `retrieval/templates.py` | **working, tested on the live graph** | 8 graph intents (13 variants), scope notes, lookups (incl. `races`) |
 | `retrieval/graph.py` | written | `run_template(intent, params)`, `run_lookup(name)`, subgraph extraction |
-| `retrieval/try_templates.py` | check script | 18 cases: every variant, empty results, a missing slot. All pass (26 Nov) |
+| `retrieval/try_templates.py` | check script | 17 cases: every variant, empty results, a missing slot. All pass (5 Dec) |
 | `retrieval/inspect_schema.py` | working | Regenerates `docs/graph_schema.md` |
-| `app/streamlit_app.py` | skeleton | Prediction view works; chat view is layout only |
+| `app/` | **chat view working** | `streamlit_app.py` (header, routing, prediction view), `chat_view.py`, `subgraph.py`, `theme.py`; check script `app/try_app.py` |
 | `eval/check_predictor.py` | working | Smoke test of the model artifacts |
 | `intent/` | **working** | `classifier.classify(message, cache, method)` + `update_cache`; `entities.py` (names, aliases, years, ambiguity), `rules.py`, `embedding.py` (all-MiniLM-L6-v2), `examples.py`, `lookups.py` (cache in `state/lookups.json`), check script `intent/try_intent.py` |
 | `eval/intent_set.csv`, `eval/eval_intent.py` | working | 64 labelled questions (6+ per intent); accuracy + confusion matrices to `eval/results/` |
-| `llm/` | empty package | To build |
+| `llm/` | **working** | `client.py` (4 models: gpt-oss-120b, gpt-oss-20b, qwen3.8-27b on Groq; qwen2.5:3b on Ollama), `prompts.py` (zero-/few-shot), `answer.py`, `turn_log.py`, check script `llm/try_llm.py` |
+| `eval/qa_set.csv`, `eval/make_qa_snapshot.py` | working | 43 Q&A items (8 intents, 4 follow-ups, 3 ambiguous, 4 empty, 5 out of scope); gold params by name; snapshot of pipeline + gold rows frozen in `eval/qa_snapshot.json` |
+| `eval/eval_llm.py`, `eval/llm_metrics.py` | working | All models x zero/few-shot on the snapshot (Groq paced at 7k tokens/min/model); deterministic correctness, faithfulness, example-leak, stage labels; `--resume`, `--rescore` |
+| `eval/rating_sheet.py` | working | Blind 4-per-intent sheet (models as letters A-D, key file); `--score` summarises the filled sheet |
 | `logs/` | empty | `turns.jsonl` goes here (git-ignored) |
 | `.env.example` | template | Real values in `.env` (NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, NEO4J_DATABASE, LLM keys) |
 
@@ -138,11 +141,26 @@ Open decisions:
 - Embedding thresholds MIN_SCORE 0.55 / MARGIN 0.03 were set by hand, not tuned.
 
 Remaining:
-3. `llm/`: 3-part prompt (persona, context incl. scope note, task), zero-shot + few-shot versions, `call_llm` wrapper for 3+ models
-   (Groq / OpenRouter / Ollama), "API connection error" fallback, token + latency capture, `logs/turns.jsonl`.
+3. ~~`llm/`~~ done 5 Dec: all four models answer on live rows; empty-result and failed-call paths checked. Needs `GROQ_API_KEY`
+   (exact spelling) in `.env`; the local model needs `ollama pull qwen2.5:3b`. First-run problems, **left unfixed on purpose**
+   as "before" material for the evaluation: the 3B model copied a sentence from few-shot Example 2 (tyres) into an unrelated
+   answer and denied the team-change rows were there; gpt-oss-20b called 320 car entries "320 races"; gpt-oss-120b misread the
+   finish-rate scope note as excluding retirements.
 4. `prediction/features.py`: port the notebook's feature functions; actual-finish lookup; explanation prompt with graph facts
    restricted to races before the scored race. `classify()` already returns `driver_id`, `race_id` and `grid` for the pre-fill.
-5. `app/`: wire everything per `docs/ms3_interfaces.md`; entity cache in sidebar; two-model side-by-side; retrieval trace with
-   subgraph drawing + node/edge tables + relationship statements; chat → prediction pre-fill with gray defaults.
-6. `eval/`: held-out intent set; 30+ Q&A items; 5+ prediction cases; LLM metrics; 40-item rating sheet; error analysis; before/after.
+5. ~~`app/` chat view~~ done 5 Dec, design `docs/chatview.html` ("PIT WALL"). `app/chat_view.py` (turn pipeline, thread,
+   entity-cache strip, quick questions, retrieval trace), `app/subgraph.py` (pyvis drawing + node/edge tables + relationship
+   statements), `app/theme.py`, `.streamlit/config.toml`. Settings popover: two models, few/zero-shot, rules/embedding.
+   Header: Neo4j status pill (`LOOKUPS["graph_status"]`), log download, new session. Check script `app/try_app.py`
+   (AppTest, 24 checks on the live graph and models, all pass). Needs `pip install streamlit pyvis` (installed in anaconda:
+   streamlit 1.68, pyvis 0.3.2). Prediction routing switches view and pre-fills only `grid` + shows driver/race; the other
+   features stay defaults until `prediction/features.py` (step 4) exists.
+6. `eval/`: ~~30+ Q&A items, LLM metrics, rating sheet, error-analysis labels~~ done 5 Dec, baseline run in
+   `eval/results/*_baseline.*` (prompt b9cc8821, 264 calls, 0 API errors). Pipeline: 5/5 out-of-scope refused, 4/4 empty →
+   no-data, 3/3 ambiguous resolved, 42/43 retrievals match gold; 1 false refusal (#37 "Who scored the most points in
+   2010?", no F1 word, kept as an error-analysis example). Models: correctness 0.94-1.00, faithfulness 0.94-1.00; failures
+   are recomputed numbers ("five-year span", "8 second places"), the 3B model ignoring rows (#7, #36) and 4 few-shot leaks
+   (tyres/sprint) in the 3B model. Scorer flags were all checked by hand. Item 17's `ask` was corrected to `a_ahead` only
+   (the question asks one direction). Still to do: before/after improvement run (`--tag after`), rating by two raters
+   (`rating_sheet_baseline.csv`), 4 podium_prediction rating items, 5+ prediction cases, held-out intent set.
 7. README (how to run, how pre-race features are computed, schema unchanged, refused question types), report, rename branch, submit.

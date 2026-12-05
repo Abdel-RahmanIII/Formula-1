@@ -68,8 +68,15 @@ answer(question, intent, entities, retrieval, model: str, few_shot: bool = True)
     "output_tokens": int,
     "prompt": str,
     "error": str | None,            # "API connection error" on any failure; answer then = fallback from rows
+    "debug": str | None,            # the real failure reason, for developers only: never show it in the UI
 }
 ```
+
+Model names are the keys of `llm.client.MODELS`; the chat's two columns default to `llm.client.DEFAULT_MODELS`.
+`llm.answer.answer_many(question, intent, entities, retrieval, models, few_shot)` runs the columns in parallel.
+`entities` is the session cache after `update_cache`. Empty rows give the fixed "no data" answer without a model call.
+Out-of-scope turns show `llm.answer.refusal(classification["reason"])` (fixed text, no retrieval trace, no model call).
+Log every turn with `llm.turn_log.log_turn(message, classification, entities, retrieval, llm_result)`.
 
 ## 4. Prediction → `prediction/` (Member 2)
 

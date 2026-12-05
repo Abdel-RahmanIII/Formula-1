@@ -16,7 +16,6 @@ notebook==7.0.8
 streamlit
 neo4j
 python-dotenv
-groq
-openai
+httpx
 sentence-transformers
 pyvis

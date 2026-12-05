@@ -1,0 +1,4422 @@
+[
+ {
+  "id": 1,
+  "category": "standard",
+  "turns": [
+   "How many podiums did Charles Leclerc get in 2022?"
+  ],
+  "question": "How many podiums did Charles Leclerc get in 2022?",
+  "intent": "driver_season_stats",
+  "template": "driver_season_stats",
+  "ask": "podiums",
+  "rate": 1,
+  "gold": {
+   "template": "driver_season_stats",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       count(r) AS races,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish",
+   "params": {
+    "driver_id": 844,
+    "season": 2022
+   },
+   "rows": [
+    {
+     "driver": "Charles Leclerc",
+     "season": 2022,
+     "races": 22,
+     "points": 291.0,
+     "wins": 3,
+     "podiums": 11,
+     "avg_finish": 5.5
+    }
+   ],
+   "scope": "Grand Prix results in the knowledge graph only; sprint races are not included.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "driver_season_stats",
+   "template": "driver_season_stats",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Charles Leclerc",
+    "season": 2022
+   },
+   "params": {
+    "driver_id": 844,
+    "season": 2022
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 844,
+     "name": "Charles Leclerc"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": 2022,
+    "year_range": null,
+    "grid": null,
+    "intent": "driver_season_stats",
+    "template": "driver_season_stats",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_season_stats",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       count(r) AS races,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish",
+    "params": {
+     "driver_id": 844,
+     "season": 2022
+    },
+    "rows": [
+     {
+      "driver": "Charles Leclerc",
+      "season": 2022,
+      "races": 22,
+      "points": 291.0,
+      "wins": 3,
+      "podiums": 11,
+      "avg_finish": 5.5
+     }
+    ],
+    "scope": "Grand Prix results in the knowledge graph only; sprint races are not included.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 2,
+  "category": "standard",
+  "turns": [
+   "What was Fernando Alonso's points total in 2023?"
+  ],
+  "question": "What was Fernando Alonso's points total in 2023?",
+  "intent": "driver_season_stats",
+  "template": "driver_season_stats",
+  "ask": "points",
+  "rate": 1,
+  "gold": {
+   "template": "driver_season_stats",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       count(r) AS races,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish",
+   "params": {
+    "driver_id": 4,
+    "season": 2023
+   },
+   "rows": [
+    {
+     "driver": "Fernando Alonso",
+     "season": 2023,
+     "races": 22,
+     "points": 198.0,
+     "wins": 0,
+     "podiums": 8,
+     "avg_finish": 6.64
+    }
+   ],
+   "scope": "Grand Prix results in the knowledge graph only; sprint races are not included.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "driver_season_stats",
+   "template": "driver_season_stats",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Fernando Alonso",
+    "season": 2023
+   },
+   "params": {
+    "driver_id": 4,
+    "season": 2023
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 4,
+     "name": "Fernando Alonso"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": 2023,
+    "year_range": null,
+    "grid": null,
+    "intent": "driver_season_stats",
+    "template": "driver_season_stats",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_season_stats",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       count(r) AS races,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish",
+    "params": {
+     "driver_id": 4,
+     "season": 2023
+    },
+    "rows": [
+     {
+      "driver": "Fernando Alonso",
+      "season": 2023,
+      "races": 22,
+      "points": 198.0,
+      "wins": 0,
+      "podiums": 8,
+      "avg_finish": 6.64
+     }
+    ],
+    "scope": "Grand Prix results in the knowledge graph only; sprint races are not included.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 3,
+  "category": "follow_up",
+  "turns": [
+   "How many wins did Max Verstappen have in 2023?",
+   "And in 2021?"
+  ],
+  "question": "And in 2021?",
+  "intent": "driver_season_stats",
+  "template": "driver_season_stats",
+  "ask": "wins",
+  "rate": 1,
+  "gold": {
+   "template": "driver_season_stats",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       count(r) AS races,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish",
+   "params": {
+    "driver_id": 830,
+    "season": 2021
+   },
+   "rows": [
+    {
+     "driver": "Max Verstappen",
+     "season": 2021,
+     "races": 22,
+     "points": 388.5,
+     "wins": 10,
+     "podiums": 18,
+     "avg_finish": 4.14
+    }
+   ],
+   "scope": "Grand Prix results in the knowledge graph only; sprint races are not included.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "driver_season_stats",
+   "template": "driver_season_stats",
+   "method": "rules",
+   "follow_up": true,
+   "entities": {
+    "season": 2021
+   },
+   "params": {
+    "driver_id": 830,
+    "season": 2021
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 830,
+     "name": "Max Verstappen"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": 2021,
+    "year_range": null,
+    "grid": null,
+    "intent": "driver_season_stats",
+    "template": "driver_season_stats",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_season_stats",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       count(r) AS races,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish",
+    "params": {
+     "driver_id": 830,
+     "season": 2021
+    },
+    "rows": [
+     {
+      "driver": "Max Verstappen",
+      "season": 2021,
+      "races": 22,
+      "points": 388.5,
+      "wins": 10,
+      "podiums": 18,
+      "avg_finish": 4.14
+     }
+    ],
+    "scope": "Grand Prix results in the knowledge graph only; sprint races are not included.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 4,
+  "category": "ambiguous",
+  "turns": [
+   "How many points did Schumacher score in 2004?",
+   "Michael"
+  ],
+  "question": "Michael",
+  "intent": "driver_season_stats",
+  "template": "driver_season_stats",
+  "ask": "points",
+  "rate": 1,
+  "gold": {
+   "template": "driver_season_stats",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       count(r) AS races,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish",
+   "params": {
+    "driver_id": 30,
+    "season": 2004
+   },
+   "rows": [
+    {
+     "driver": "Michael Schumacher",
+     "season": 2004,
+     "races": 18,
+     "points": 148.0,
+     "wins": 13,
+     "podiums": 15,
+     "avg_finish": 2.61
+    }
+   ],
+   "scope": "Grand Prix results in the knowledge graph only; sprint races are not included.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "driver_season_stats",
+   "template": "driver_season_stats",
+   "method": "rules",
+   "follow_up": true,
+   "entities": {
+    "driver": "Michael Schumacher"
+   },
+   "params": {
+    "driver_id": 30,
+    "season": 2004
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 30,
+     "name": "Michael Schumacher"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": 2004,
+    "year_range": null,
+    "grid": null,
+    "intent": "driver_season_stats",
+    "template": "driver_season_stats",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_season_stats",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       count(r) AS races,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish",
+    "params": {
+     "driver_id": 30,
+     "season": 2004
+    },
+    "rows": [
+     {
+      "driver": "Michael Schumacher",
+      "season": 2004,
+      "races": 18,
+      "points": 148.0,
+      "wins": 13,
+      "podiums": 15,
+      "avg_finish": 2.61
+     }
+    ],
+    "scope": "Grand Prix results in the knowledge graph only; sprint races are not included.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 5,
+  "category": "empty",
+  "turns": [
+   "How many points did Lando Norris score in 2015?"
+  ],
+  "question": "How many points did Lando Norris score in 2015?",
+  "intent": "driver_season_stats",
+  "template": "driver_season_stats",
+  "ask": "",
+  "rate": 0,
+  "gold": {
+   "template": "driver_season_stats",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       count(r) AS races,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish",
+   "params": {
+    "driver_id": 846,
+    "season": 2015
+   },
+   "rows": [],
+   "scope": "Grand Prix results in the knowledge graph only; sprint races are not included.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "driver_season_stats",
+   "template": "driver_season_stats",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Lando Norris",
+    "season": 2015
+   },
+   "params": {
+    "driver_id": 846,
+    "season": 2015
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 846,
+     "name": "Lando Norris"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": 2015,
+    "year_range": null,
+    "grid": null,
+    "intent": "driver_season_stats",
+    "template": "driver_season_stats",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_season_stats",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       count(r) AS races,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish",
+    "params": {
+     "driver_id": 846,
+     "season": 2015
+    },
+    "rows": [],
+    "scope": "Grand Prix results in the knowledge graph only; sprint races are not included.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": "The knowledge graph has no data for that question.",
+   "outcome": "no_data"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 6,
+  "category": "standard",
+  "turns": [
+   "How many wins did Lewis Hamilton have at Silverstone before 2020?"
+  ],
+  "question": "How many wins did Lewis Hamilton have at Silverstone before 2020?",
+  "intent": "driver_circuit_record",
+  "template": "driver_circuit_record",
+  "ask": "wins",
+  "rate": 1,
+  "gold": {
+   "template": "driver_circuit_record",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuit_id})\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nRETURN d.forename + ' ' + d.surname AS driver, c.circuit_name AS circuit,\n       count(r) AS starts,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year",
+   "params": {
+    "driver_id": 1,
+    "circuit_id": 9,
+    "start_year": 1950,
+    "end_year": 2019
+   },
+   "rows": [
+    {
+     "driver": "Lewis Hamilton",
+     "circuit": "Silverstone Circuit",
+     "starts": 13,
+     "wins": 6,
+     "podiums": 9,
+     "avg_finish": 3.46,
+     "first_year": 2007,
+     "last_year": 2019
+    }
+   ],
+   "scope": null,
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "driver_circuit_record",
+   "template": "driver_circuit_record",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Lewis Hamilton",
+    "circuit": "Silverstone Circuit",
+    "year_range": [
+     1950,
+     2019
+    ]
+   },
+   "params": {
+    "driver_id": 1,
+    "circuit_id": 9,
+    "start_year": 1950,
+    "end_year": 2019
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 1,
+     "name": "Lewis Hamilton"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": {
+     "id": 9,
+     "name": "Silverstone Circuit"
+    },
+    "race": null,
+    "season": null,
+    "year_range": [
+     1950,
+     2019
+    ],
+    "grid": null,
+    "intent": "driver_circuit_record",
+    "template": "driver_circuit_record",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_circuit_record",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuit_id})\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nRETURN d.forename + ' ' + d.surname AS driver, c.circuit_name AS circuit,\n       count(r) AS starts,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year",
+    "params": {
+     "driver_id": 1,
+     "circuit_id": 9,
+     "start_year": 1950,
+     "end_year": 2019
+    },
+    "rows": [
+     {
+      "driver": "Lewis Hamilton",
+      "circuit": "Silverstone Circuit",
+      "starts": 13,
+      "wins": 6,
+      "podiums": 9,
+      "avg_finish": 3.46,
+      "first_year": 2007,
+      "last_year": 2019
+     }
+    ],
+    "scope": null,
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 7,
+  "category": "standard",
+  "turns": [
+   "What is Sebastian Vettel's record at Suzuka?"
+  ],
+  "question": "What is Sebastian Vettel's record at Suzuka?",
+  "intent": "driver_circuit_record",
+  "template": "driver_circuit_record",
+  "ask": "starts;wins;podiums",
+  "rate": 1,
+  "gold": {
+   "template": "driver_circuit_record",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuit_id})\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nRETURN d.forename + ' ' + d.surname AS driver, c.circuit_name AS circuit,\n       count(r) AS starts,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year",
+   "params": {
+    "driver_id": 20,
+    "circuit_id": 22,
+    "start_year": null,
+    "end_year": null
+   },
+   "rows": [
+    {
+     "driver": "Sebastian Vettel",
+     "circuit": "Suzuka Circuit",
+     "starts": 12,
+     "wins": 4,
+     "podiums": 8,
+     "avg_finish": 4.17,
+     "first_year": 2009,
+     "last_year": 2022
+    }
+   ],
+   "scope": null,
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "driver_circuit_record",
+   "template": "driver_circuit_record",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Sebastian Vettel",
+    "circuit": "Suzuka Circuit"
+   },
+   "params": {
+    "driver_id": 20,
+    "circuit_id": 22,
+    "start_year": null,
+    "end_year": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 20,
+     "name": "Sebastian Vettel"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": {
+     "id": 22,
+     "name": "Suzuka Circuit"
+    },
+    "race": null,
+    "season": null,
+    "year_range": null,
+    "grid": null,
+    "intent": "driver_circuit_record",
+    "template": "driver_circuit_record",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_circuit_record",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuit_id})\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nRETURN d.forename + ' ' + d.surname AS driver, c.circuit_name AS circuit,\n       count(r) AS starts,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year",
+    "params": {
+     "driver_id": 20,
+     "circuit_id": 22,
+     "start_year": null,
+     "end_year": null
+    },
+    "rows": [
+     {
+      "driver": "Sebastian Vettel",
+      "circuit": "Suzuka Circuit",
+      "starts": 12,
+      "wins": 4,
+      "podiums": 8,
+      "avg_finish": 4.17,
+      "first_year": 2009,
+      "last_year": 2022
+     }
+    ],
+    "scope": null,
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 8,
+  "category": "standard",
+  "turns": [
+   "How many podiums has Fernando Alonso had at the Hungaroring?"
+  ],
+  "question": "How many podiums has Fernando Alonso had at the Hungaroring?",
+  "intent": "driver_circuit_record",
+  "template": "driver_circuit_record",
+  "ask": "podiums",
+  "rate": 1,
+  "gold": {
+   "template": "driver_circuit_record",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuit_id})\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nRETURN d.forename + ' ' + d.surname AS driver, c.circuit_name AS circuit,\n       count(r) AS starts,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year",
+   "params": {
+    "driver_id": 4,
+    "circuit_id": 11,
+    "start_year": null,
+    "end_year": null
+   },
+   "rows": [
+    {
+     "driver": "Fernando Alonso",
+     "circuit": "Hungaroring",
+     "starts": 21,
+     "wins": 1,
+     "podiums": 5,
+     "avg_finish": 7.05,
+     "first_year": 2001,
+     "last_year": 2024
+    }
+   ],
+   "scope": null,
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "driver_circuit_record",
+   "template": "driver_circuit_record",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Fernando Alonso",
+    "circuit": "Hungaroring"
+   },
+   "params": {
+    "driver_id": 4,
+    "circuit_id": 11,
+    "start_year": null,
+    "end_year": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 4,
+     "name": "Fernando Alonso"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": {
+     "id": 11,
+     "name": "Hungaroring"
+    },
+    "race": null,
+    "season": null,
+    "year_range": null,
+    "grid": null,
+    "intent": "driver_circuit_record",
+    "template": "driver_circuit_record",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_circuit_record",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuit_id})\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nRETURN d.forename + ' ' + d.surname AS driver, c.circuit_name AS circuit,\n       count(r) AS starts,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year",
+    "params": {
+     "driver_id": 4,
+     "circuit_id": 11,
+     "start_year": null,
+     "end_year": null
+    },
+    "rows": [
+     {
+      "driver": "Fernando Alonso",
+      "circuit": "Hungaroring",
+      "starts": 21,
+      "wins": 1,
+      "podiums": 5,
+      "avg_finish": 7.05,
+      "first_year": 2001,
+      "last_year": 2024
+     }
+    ],
+    "scope": null,
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 9,
+  "category": "follow_up",
+  "turns": [
+   "How many wins did Michael Schumacher have at Spa?",
+   "And at Monza?"
+  ],
+  "question": "And at Monza?",
+  "intent": "driver_circuit_record",
+  "template": "driver_circuit_record",
+  "ask": "wins",
+  "rate": 1,
+  "gold": {
+   "template": "driver_circuit_record",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuit_id})\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nRETURN d.forename + ' ' + d.surname AS driver, c.circuit_name AS circuit,\n       count(r) AS starts,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year",
+   "params": {
+    "driver_id": 30,
+    "circuit_id": 14,
+    "start_year": null,
+    "end_year": null
+   },
+   "rows": [
+    {
+     "driver": "Michael Schumacher",
+     "circuit": "Autodromo Nazionale di Monza",
+     "starts": 17,
+     "wins": 5,
+     "podiums": 8,
+     "avg_finish": 5.24,
+     "first_year": 1991,
+     "last_year": 2012
+    }
+   ],
+   "scope": null,
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "driver_circuit_record",
+   "template": "driver_circuit_record",
+   "method": "rules",
+   "follow_up": true,
+   "entities": {
+    "circuit": "Autodromo Nazionale di Monza"
+   },
+   "params": {
+    "driver_id": 30,
+    "circuit_id": 14,
+    "start_year": null,
+    "end_year": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 30,
+     "name": "Michael Schumacher"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": {
+     "id": 14,
+     "name": "Autodromo Nazionale di Monza"
+    },
+    "race": null,
+    "season": null,
+    "year_range": null,
+    "grid": null,
+    "intent": "driver_circuit_record",
+    "template": "driver_circuit_record",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_circuit_record",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuit_id})\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nRETURN d.forename + ' ' + d.surname AS driver, c.circuit_name AS circuit,\n       count(r) AS starts,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year",
+    "params": {
+     "driver_id": 30,
+     "circuit_id": 14,
+     "start_year": null,
+     "end_year": null
+    },
+    "rows": [
+     {
+      "driver": "Michael Schumacher",
+      "circuit": "Autodromo Nazionale di Monza",
+      "starts": 17,
+      "wins": 5,
+      "podiums": 8,
+      "avg_finish": 5.24,
+      "first_year": 1991,
+      "last_year": 2012
+     }
+    ],
+    "scope": null,
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 10,
+  "category": "ambiguous",
+  "turns": [
+   "How many wins did Hamilton have at Silverstone before 2020?",
+   "Lewis"
+  ],
+  "question": "Lewis",
+  "intent": "driver_circuit_record",
+  "template": "driver_circuit_record",
+  "ask": "wins",
+  "rate": 0,
+  "gold": {
+   "template": "driver_circuit_record",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuit_id})\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nRETURN d.forename + ' ' + d.surname AS driver, c.circuit_name AS circuit,\n       count(r) AS starts,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year",
+   "params": {
+    "driver_id": 1,
+    "circuit_id": 9,
+    "start_year": 1950,
+    "end_year": 2019
+   },
+   "rows": [
+    {
+     "driver": "Lewis Hamilton",
+     "circuit": "Silverstone Circuit",
+     "starts": 13,
+     "wins": 6,
+     "podiums": 9,
+     "avg_finish": 3.46,
+     "first_year": 2007,
+     "last_year": 2019
+    }
+   ],
+   "scope": null,
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "driver_circuit_record",
+   "template": "driver_circuit_record",
+   "method": "rules",
+   "follow_up": true,
+   "entities": {
+    "driver": "Lewis Hamilton"
+   },
+   "params": {
+    "driver_id": 1,
+    "circuit_id": 9,
+    "start_year": 1950,
+    "end_year": 2019
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 1,
+     "name": "Lewis Hamilton"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": {
+     "id": 9,
+     "name": "Silverstone Circuit"
+    },
+    "race": null,
+    "season": null,
+    "year_range": [
+     1950,
+     2019
+    ],
+    "grid": null,
+    "intent": "driver_circuit_record",
+    "template": "driver_circuit_record",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_circuit_record",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuit_id})\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nRETURN d.forename + ' ' + d.surname AS driver, c.circuit_name AS circuit,\n       count(r) AS starts,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year",
+    "params": {
+     "driver_id": 1,
+     "circuit_id": 9,
+     "start_year": 1950,
+     "end_year": 2019
+    },
+    "rows": [
+     {
+      "driver": "Lewis Hamilton",
+      "circuit": "Silverstone Circuit",
+      "starts": 13,
+      "wins": 6,
+      "podiums": 9,
+      "avg_finish": 3.46,
+      "first_year": 2007,
+      "last_year": 2019
+     }
+    ],
+    "scope": null,
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 11,
+  "category": "standard",
+  "turns": [
+   "How reliable was Williams between 2014 and 2021?"
+  ],
+  "question": "How reliable was Williams between 2014 and 2021?",
+  "intent": "constructor_performance",
+  "template": "constructor_performance",
+  "ask": "finish_rate_pct",
+  "rate": 1,
+  "gold": {
+   "template": "constructor_performance",
+   "cypher": "MATCH (con:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)\nWHERE toInteger(ra.year) >= $start_year AND toInteger(ra.year) <= $end_year\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWITH con, r, (st.status = 'Finished' OR st.status STARTS WITH '+') AS classified\nRETURN con.constructor_name AS constructor, $start_year AS from_year, $end_year AS to_year,\n       count(r) AS car_entries,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       sum(CASE WHEN classified THEN 1 ELSE 0 END) AS finishes,\n       round(100.0 * sum(CASE WHEN classified THEN 1 ELSE 0 END) / count(r), 1) AS finish_rate_pct",
+   "params": {
+    "constructor_id": 3,
+    "start_year": 2014,
+    "end_year": 2021
+   },
+   "rows": [
+    {
+     "constructor": "Williams",
+     "from_year": 2014,
+     "to_year": 2021,
+     "car_entries": 320,
+     "points": 829.0,
+     "wins": 0,
+     "podiums": 16,
+     "finishes": 266,
+     "finish_rate_pct": 83.1
+    }
+   ],
+   "scope": "Finish rate counts results with status 'Finished' or '+N Laps' as classified finishes.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "constructor_performance",
+   "template": "constructor_performance",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "constructor": "Williams",
+    "year_range": [
+     2014,
+     2021
+    ]
+   },
+   "params": {
+    "constructor_id": 3,
+    "start_year": 2014,
+    "end_year": 2021
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": {
+     "id": 3,
+     "name": "Williams"
+    },
+    "circuit": null,
+    "race": null,
+    "season": null,
+    "year_range": [
+     2014,
+     2021
+    ],
+    "grid": null,
+    "intent": "constructor_performance",
+    "template": "constructor_performance",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "constructor_performance",
+    "cypher": "MATCH (con:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)\nWHERE toInteger(ra.year) >= $start_year AND toInteger(ra.year) <= $end_year\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWITH con, r, (st.status = 'Finished' OR st.status STARTS WITH '+') AS classified\nRETURN con.constructor_name AS constructor, $start_year AS from_year, $end_year AS to_year,\n       count(r) AS car_entries,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       sum(CASE WHEN classified THEN 1 ELSE 0 END) AS finishes,\n       round(100.0 * sum(CASE WHEN classified THEN 1 ELSE 0 END) / count(r), 1) AS finish_rate_pct",
+    "params": {
+     "constructor_id": 3,
+     "start_year": 2014,
+     "end_year": 2021
+    },
+    "rows": [
+     {
+      "constructor": "Williams",
+      "from_year": 2014,
+      "to_year": 2021,
+      "car_entries": 320,
+      "points": 829.0,
+      "wins": 0,
+      "podiums": 16,
+      "finishes": 266,
+      "finish_rate_pct": 83.1
+     }
+    ],
+    "scope": "Finish rate counts results with status 'Finished' or '+N Laps' as classified finishes.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 12,
+  "category": "standard",
+  "turns": [
+   "How many wins did Ferrari get from 2000 to 2004?"
+  ],
+  "question": "How many wins did Ferrari get from 2000 to 2004?",
+  "intent": "constructor_performance",
+  "template": "constructor_performance",
+  "ask": "wins",
+  "rate": 1,
+  "gold": {
+   "template": "constructor_performance",
+   "cypher": "MATCH (con:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)\nWHERE toInteger(ra.year) >= $start_year AND toInteger(ra.year) <= $end_year\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWITH con, r, (st.status = 'Finished' OR st.status STARTS WITH '+') AS classified\nRETURN con.constructor_name AS constructor, $start_year AS from_year, $end_year AS to_year,\n       count(r) AS car_entries,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       sum(CASE WHEN classified THEN 1 ELSE 0 END) AS finishes,\n       round(100.0 * sum(CASE WHEN classified THEN 1 ELSE 0 END) / count(r), 1) AS finish_rate_pct",
+   "params": {
+    "constructor_id": 6,
+    "start_year": 2000,
+    "end_year": 2004
+   },
+   "rows": [
+    {
+     "constructor": "Ferrari",
+     "from_year": 2000,
+     "to_year": 2004,
+     "car_entries": 170,
+     "points": 990.0,
+     "wins": 57,
+     "podiums": 117,
+     "finishes": 143,
+     "finish_rate_pct": 84.1
+    }
+   ],
+   "scope": "Finish rate counts results with status 'Finished' or '+N Laps' as classified finishes.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "constructor_performance",
+   "template": "constructor_performance",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "constructor": "Ferrari",
+    "year_range": [
+     2000,
+     2004
+    ]
+   },
+   "params": {
+    "constructor_id": 6,
+    "start_year": 2000,
+    "end_year": 2004
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": {
+     "id": 6,
+     "name": "Ferrari"
+    },
+    "circuit": null,
+    "race": null,
+    "season": null,
+    "year_range": [
+     2000,
+     2004
+    ],
+    "grid": null,
+    "intent": "constructor_performance",
+    "template": "constructor_performance",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "constructor_performance",
+    "cypher": "MATCH (con:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)\nWHERE toInteger(ra.year) >= $start_year AND toInteger(ra.year) <= $end_year\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWITH con, r, (st.status = 'Finished' OR st.status STARTS WITH '+') AS classified\nRETURN con.constructor_name AS constructor, $start_year AS from_year, $end_year AS to_year,\n       count(r) AS car_entries,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       sum(CASE WHEN classified THEN 1 ELSE 0 END) AS finishes,\n       round(100.0 * sum(CASE WHEN classified THEN 1 ELSE 0 END) / count(r), 1) AS finish_rate_pct",
+    "params": {
+     "constructor_id": 6,
+     "start_year": 2000,
+     "end_year": 2004
+    },
+    "rows": [
+     {
+      "constructor": "Ferrari",
+      "from_year": 2000,
+      "to_year": 2004,
+      "car_entries": 170,
+      "points": 990.0,
+      "wins": 57,
+      "podiums": 117,
+      "finishes": 143,
+      "finish_rate_pct": 84.1
+     }
+    ],
+    "scope": "Finish rate counts results with status 'Finished' or '+N Laps' as classified finishes.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 13,
+  "category": "standard",
+  "turns": [
+   "How many points did McLaren score between 2010 and 2012?"
+  ],
+  "question": "How many points did McLaren score between 2010 and 2012?",
+  "intent": "constructor_performance",
+  "template": "constructor_performance",
+  "ask": "points",
+  "rate": 1,
+  "gold": {
+   "template": "constructor_performance",
+   "cypher": "MATCH (con:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)\nWHERE toInteger(ra.year) >= $start_year AND toInteger(ra.year) <= $end_year\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWITH con, r, (st.status = 'Finished' OR st.status STARTS WITH '+') AS classified\nRETURN con.constructor_name AS constructor, $start_year AS from_year, $end_year AS to_year,\n       count(r) AS car_entries,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       sum(CASE WHEN classified THEN 1 ELSE 0 END) AS finishes,\n       round(100.0 * sum(CASE WHEN classified THEN 1 ELSE 0 END) / count(r), 1) AS finish_rate_pct",
+   "params": {
+    "constructor_id": 1,
+    "start_year": 2010,
+    "end_year": 2012
+   },
+   "rows": [
+    {
+     "constructor": "McLaren",
+     "from_year": 2010,
+     "to_year": 2012,
+     "car_entries": 116,
+     "points": 1329.0,
+     "wins": 18,
+     "podiums": 47,
+     "finishes": 95,
+     "finish_rate_pct": 81.9
+    }
+   ],
+   "scope": "Finish rate counts results with status 'Finished' or '+N Laps' as classified finishes.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "constructor_performance",
+   "template": "constructor_performance",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "constructor": "McLaren",
+    "year_range": [
+     2010,
+     2012
+    ]
+   },
+   "params": {
+    "constructor_id": 1,
+    "start_year": 2010,
+    "end_year": 2012
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": {
+     "id": 1,
+     "name": "McLaren"
+    },
+    "circuit": null,
+    "race": null,
+    "season": null,
+    "year_range": [
+     2010,
+     2012
+    ],
+    "grid": null,
+    "intent": "constructor_performance",
+    "template": "constructor_performance",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "constructor_performance",
+    "cypher": "MATCH (con:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)\nWHERE toInteger(ra.year) >= $start_year AND toInteger(ra.year) <= $end_year\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWITH con, r, (st.status = 'Finished' OR st.status STARTS WITH '+') AS classified\nRETURN con.constructor_name AS constructor, $start_year AS from_year, $end_year AS to_year,\n       count(r) AS car_entries,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       sum(CASE WHEN classified THEN 1 ELSE 0 END) AS finishes,\n       round(100.0 * sum(CASE WHEN classified THEN 1 ELSE 0 END) / count(r), 1) AS finish_rate_pct",
+    "params": {
+     "constructor_id": 1,
+     "start_year": 2010,
+     "end_year": 2012
+    },
+    "rows": [
+     {
+      "constructor": "McLaren",
+      "from_year": 2010,
+      "to_year": 2012,
+      "car_entries": 116,
+      "points": 1329.0,
+      "wins": 18,
+      "podiums": 47,
+      "finishes": 95,
+      "finish_rate_pct": 81.9
+     }
+    ],
+    "scope": "Finish rate counts results with status 'Finished' or '+N Laps' as classified finishes.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 14,
+  "category": "follow_up",
+  "turns": [
+   "How reliable was Red Bull between 2010 and 2013?",
+   "And Mercedes?"
+  ],
+  "question": "And Mercedes?",
+  "intent": "constructor_performance",
+  "template": "constructor_performance",
+  "ask": "finish_rate_pct",
+  "rate": 1,
+  "gold": {
+   "template": "constructor_performance",
+   "cypher": "MATCH (con:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)\nWHERE toInteger(ra.year) >= $start_year AND toInteger(ra.year) <= $end_year\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWITH con, r, (st.status = 'Finished' OR st.status STARTS WITH '+') AS classified\nRETURN con.constructor_name AS constructor, $start_year AS from_year, $end_year AS to_year,\n       count(r) AS car_entries,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       sum(CASE WHEN classified THEN 1 ELSE 0 END) AS finishes,\n       round(100.0 * sum(CASE WHEN classified THEN 1 ELSE 0 END) / count(r), 1) AS finish_rate_pct",
+   "params": {
+    "constructor_id": 131,
+    "start_year": 2010,
+    "end_year": 2013
+   },
+   "rows": [
+    {
+     "constructor": "Mercedes",
+     "from_year": 2010,
+     "to_year": 2013,
+     "car_entries": 154,
+     "points": 881.0,
+     "wins": 4,
+     "podiums": 15,
+     "finishes": 128,
+     "finish_rate_pct": 83.1
+    }
+   ],
+   "scope": "Finish rate counts results with status 'Finished' or '+N Laps' as classified finishes.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "constructor_performance",
+   "template": "constructor_performance",
+   "method": "rules",
+   "follow_up": true,
+   "entities": {
+    "constructor": "Mercedes"
+   },
+   "params": {
+    "constructor_id": 131,
+    "start_year": 2010,
+    "end_year": 2013
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": {
+     "id": 131,
+     "name": "Mercedes"
+    },
+    "circuit": null,
+    "race": null,
+    "season": null,
+    "year_range": [
+     2010,
+     2013
+    ],
+    "grid": null,
+    "intent": "constructor_performance",
+    "template": "constructor_performance",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "constructor_performance",
+    "cypher": "MATCH (con:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)\nWHERE toInteger(ra.year) >= $start_year AND toInteger(ra.year) <= $end_year\nMATCH (r)-[:HAS_STATUS]->(st:Status)\nWITH con, r, (st.status = 'Finished' OR st.status STARTS WITH '+') AS classified\nRETURN con.constructor_name AS constructor, $start_year AS from_year, $end_year AS to_year,\n       count(r) AS car_entries,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       sum(CASE WHEN classified THEN 1 ELSE 0 END) AS finishes,\n       round(100.0 * sum(CASE WHEN classified THEN 1 ELSE 0 END) / count(r), 1) AS finish_rate_pct",
+    "params": {
+     "constructor_id": 131,
+     "start_year": 2010,
+     "end_year": 2013
+    },
+    "rows": [
+     {
+      "constructor": "Mercedes",
+      "from_year": 2010,
+      "to_year": 2013,
+      "car_entries": 154,
+      "points": 881.0,
+      "wins": 4,
+      "podiums": 15,
+      "finishes": 128,
+      "finish_rate_pct": 83.1
+     }
+    ],
+    "scope": "Finish rate counts results with status 'Finished' or '+N Laps' as classified finishes.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 15,
+  "category": "standard",
+  "turns": [
+   "Who finished ahead more often, Norris or Ricciardo at McLaren?"
+  ],
+  "question": "Who finished ahead more often, Norris or Ricciardo at McLaren?",
+  "intent": "head_to_head",
+  "template": "head_to_head",
+  "ask": "a_ahead;b_ahead",
+  "rate": 1,
+  "gold": {
+   "template": "head_to_head",
+   "cypher": "MATCH (a:Driver {driverId: $driver_a})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)<-[:FOR_RACE]-(rb:Result)-[:BY_DRIVER]->(b:Driver {driverId: $driver_b})\nMATCH (ra)-[:FOR_CONSTRUCTOR]->(ca:Constructor), (rb)-[:FOR_CONSTRUCTOR]->(cb:Constructor)\nWHERE ($constructor_id IS NULL OR (ca.constructorId = $constructor_id AND cb.constructorId = $constructor_id))\n  AND ($start_year IS NULL OR toInteger(race.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(race.year) <= $end_year)\nRETURN a.forename + ' ' + a.surname AS driver_a, b.forename + ' ' + b.surname AS driver_b,\n       collect(DISTINCT CASE WHEN ca = cb THEN ca.constructor_name END) AS shared_team,\n       sum(CASE WHEN ca = cb THEN 1 ELSE 0 END) AS races_as_teammates,\n       count(race) AS shared_races,\n       sum(CASE WHEN toInteger(ra.positionOrder) < toInteger(rb.positionOrder) THEN 1 ELSE 0 END) AS a_ahead,\n       sum(CASE WHEN toInteger(rb.positionOrder) < toInteger(ra.positionOrder) THEN 1 ELSE 0 END) AS b_ahead,\n       min(toInteger(race.year)) AS first_year, max(toInteger(race.year)) AS last_year",
+   "params": {
+    "driver_a": 846,
+    "driver_b": 817,
+    "constructor_id": 1,
+    "start_year": null,
+    "end_year": null
+   },
+   "rows": [
+    {
+     "driver_a": "Lando Norris",
+     "driver_b": "Daniel Ricciardo",
+     "shared_team": [
+      "McLaren"
+     ],
+     "races_as_teammates": 44,
+     "shared_races": 44,
+     "a_ahead": 32,
+     "b_ahead": 12,
+     "first_year": 2021,
+     "last_year": 2022
+    }
+   ],
+   "scope": "Only races where both drivers have a result; when a team is given, only races where both drove for it. Finishing order includes retirements (positionOrder).",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "head_to_head",
+   "template": "head_to_head",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Lando Norris",
+    "driver_b": "Daniel Ricciardo",
+    "constructor": "McLaren"
+   },
+   "params": {
+    "driver_a": 846,
+    "driver_b": 817,
+    "constructor_id": 1,
+    "start_year": null,
+    "end_year": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 846,
+     "name": "Lando Norris"
+    },
+    "driver_b": {
+     "id": 817,
+     "name": "Daniel Ricciardo"
+    },
+    "constructor": {
+     "id": 1,
+     "name": "McLaren"
+    },
+    "circuit": null,
+    "race": null,
+    "season": null,
+    "year_range": null,
+    "grid": null,
+    "intent": "head_to_head",
+    "template": "head_to_head",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "head_to_head",
+    "cypher": "MATCH (a:Driver {driverId: $driver_a})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)<-[:FOR_RACE]-(rb:Result)-[:BY_DRIVER]->(b:Driver {driverId: $driver_b})\nMATCH (ra)-[:FOR_CONSTRUCTOR]->(ca:Constructor), (rb)-[:FOR_CONSTRUCTOR]->(cb:Constructor)\nWHERE ($constructor_id IS NULL OR (ca.constructorId = $constructor_id AND cb.constructorId = $constructor_id))\n  AND ($start_year IS NULL OR toInteger(race.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(race.year) <= $end_year)\nRETURN a.forename + ' ' + a.surname AS driver_a, b.forename + ' ' + b.surname AS driver_b,\n       collect(DISTINCT CASE WHEN ca = cb THEN ca.constructor_name END) AS shared_team,\n       sum(CASE WHEN ca = cb THEN 1 ELSE 0 END) AS races_as_teammates,\n       count(race) AS shared_races,\n       sum(CASE WHEN toInteger(ra.positionOrder) < toInteger(rb.positionOrder) THEN 1 ELSE 0 END) AS a_ahead,\n       sum(CASE WHEN toInteger(rb.positionOrder) < toInteger(ra.positionOrder) THEN 1 ELSE 0 END) AS b_ahead,\n       min(toInteger(race.year)) AS first_year, max(toInteger(race.year)) AS last_year",
+    "params": {
+     "driver_a": 846,
+     "driver_b": 817,
+     "constructor_id": 1,
+     "start_year": null,
+     "end_year": null
+    },
+    "rows": [
+     {
+      "driver_a": "Lando Norris",
+      "driver_b": "Daniel Ricciardo",
+      "shared_team": [
+       "McLaren"
+      ],
+      "races_as_teammates": 44,
+      "shared_races": 44,
+      "a_ahead": 32,
+      "b_ahead": 12,
+      "first_year": 2021,
+      "last_year": 2022
+     }
+    ],
+    "scope": "Only races where both drivers have a result; when a team is given, only races where both drove for it. Finishing order includes retirements (positionOrder).",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 16,
+  "category": "standard",
+  "turns": [
+   "Verstappen vs Hamilton in 2021"
+  ],
+  "question": "Verstappen vs Hamilton in 2021",
+  "intent": "head_to_head",
+  "template": "head_to_head",
+  "ask": "a_ahead;b_ahead",
+  "rate": 1,
+  "gold": {
+   "template": "head_to_head",
+   "cypher": "MATCH (a:Driver {driverId: $driver_a})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)<-[:FOR_RACE]-(rb:Result)-[:BY_DRIVER]->(b:Driver {driverId: $driver_b})\nMATCH (ra)-[:FOR_CONSTRUCTOR]->(ca:Constructor), (rb)-[:FOR_CONSTRUCTOR]->(cb:Constructor)\nWHERE ($constructor_id IS NULL OR (ca.constructorId = $constructor_id AND cb.constructorId = $constructor_id))\n  AND ($start_year IS NULL OR toInteger(race.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(race.year) <= $end_year)\nRETURN a.forename + ' ' + a.surname AS driver_a, b.forename + ' ' + b.surname AS driver_b,\n       collect(DISTINCT CASE WHEN ca = cb THEN ca.constructor_name END) AS shared_team,\n       sum(CASE WHEN ca = cb THEN 1 ELSE 0 END) AS races_as_teammates,\n       count(race) AS shared_races,\n       sum(CASE WHEN toInteger(ra.positionOrder) < toInteger(rb.positionOrder) THEN 1 ELSE 0 END) AS a_ahead,\n       sum(CASE WHEN toInteger(rb.positionOrder) < toInteger(ra.positionOrder) THEN 1 ELSE 0 END) AS b_ahead,\n       min(toInteger(race.year)) AS first_year, max(toInteger(race.year)) AS last_year",
+   "params": {
+    "driver_a": 830,
+    "driver_b": 1,
+    "constructor_id": null,
+    "start_year": 2021,
+    "end_year": 2021
+   },
+   "rows": [
+    {
+     "driver_a": "Max Verstappen",
+     "driver_b": "Lewis Hamilton",
+     "shared_team": [],
+     "races_as_teammates": 0,
+     "shared_races": 22,
+     "a_ahead": 11,
+     "b_ahead": 11,
+     "first_year": 2021,
+     "last_year": 2021
+    }
+   ],
+   "scope": "Only races where both drivers have a result; when a team is given, only races where both drove for it. Finishing order includes retirements (positionOrder).",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "head_to_head",
+   "template": "head_to_head",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Max Verstappen",
+    "driver_b": "Lewis Hamilton",
+    "season": 2021
+   },
+   "params": {
+    "driver_a": 830,
+    "driver_b": 1,
+    "constructor_id": null,
+    "start_year": 2021,
+    "end_year": 2021
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 830,
+     "name": "Max Verstappen"
+    },
+    "driver_b": {
+     "id": 1,
+     "name": "Lewis Hamilton"
+    },
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": 2021,
+    "year_range": null,
+    "grid": null,
+    "intent": "head_to_head",
+    "template": "head_to_head",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "head_to_head",
+    "cypher": "MATCH (a:Driver {driverId: $driver_a})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)<-[:FOR_RACE]-(rb:Result)-[:BY_DRIVER]->(b:Driver {driverId: $driver_b})\nMATCH (ra)-[:FOR_CONSTRUCTOR]->(ca:Constructor), (rb)-[:FOR_CONSTRUCTOR]->(cb:Constructor)\nWHERE ($constructor_id IS NULL OR (ca.constructorId = $constructor_id AND cb.constructorId = $constructor_id))\n  AND ($start_year IS NULL OR toInteger(race.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(race.year) <= $end_year)\nRETURN a.forename + ' ' + a.surname AS driver_a, b.forename + ' ' + b.surname AS driver_b,\n       collect(DISTINCT CASE WHEN ca = cb THEN ca.constructor_name END) AS shared_team,\n       sum(CASE WHEN ca = cb THEN 1 ELSE 0 END) AS races_as_teammates,\n       count(race) AS shared_races,\n       sum(CASE WHEN toInteger(ra.positionOrder) < toInteger(rb.positionOrder) THEN 1 ELSE 0 END) AS a_ahead,\n       sum(CASE WHEN toInteger(rb.positionOrder) < toInteger(ra.positionOrder) THEN 1 ELSE 0 END) AS b_ahead,\n       min(toInteger(race.year)) AS first_year, max(toInteger(race.year)) AS last_year",
+    "params": {
+     "driver_a": 830,
+     "driver_b": 1,
+     "constructor_id": null,
+     "start_year": 2021,
+     "end_year": 2021
+    },
+    "rows": [
+     {
+      "driver_a": "Max Verstappen",
+      "driver_b": "Lewis Hamilton",
+      "shared_team": [],
+      "races_as_teammates": 0,
+      "shared_races": 22,
+      "a_ahead": 11,
+      "b_ahead": 11,
+      "first_year": 2021,
+      "last_year": 2021
+     }
+    ],
+    "scope": "Only races where both drivers have a result; when a team is given, only races where both drove for it. Finishing order includes retirements (positionOrder).",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 17,
+  "category": "standard",
+  "turns": [
+   "How often did Alonso beat Massa when they were teammates at Ferrari?"
+  ],
+  "question": "How often did Alonso beat Massa when they were teammates at Ferrari?",
+  "intent": "head_to_head",
+  "template": "head_to_head",
+  "ask": "a_ahead",
+  "rate": 1,
+  "gold": {
+   "template": "head_to_head",
+   "cypher": "MATCH (a:Driver {driverId: $driver_a})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)<-[:FOR_RACE]-(rb:Result)-[:BY_DRIVER]->(b:Driver {driverId: $driver_b})\nMATCH (ra)-[:FOR_CONSTRUCTOR]->(ca:Constructor), (rb)-[:FOR_CONSTRUCTOR]->(cb:Constructor)\nWHERE ($constructor_id IS NULL OR (ca.constructorId = $constructor_id AND cb.constructorId = $constructor_id))\n  AND ($start_year IS NULL OR toInteger(race.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(race.year) <= $end_year)\nRETURN a.forename + ' ' + a.surname AS driver_a, b.forename + ' ' + b.surname AS driver_b,\n       collect(DISTINCT CASE WHEN ca = cb THEN ca.constructor_name END) AS shared_team,\n       sum(CASE WHEN ca = cb THEN 1 ELSE 0 END) AS races_as_teammates,\n       count(race) AS shared_races,\n       sum(CASE WHEN toInteger(ra.positionOrder) < toInteger(rb.positionOrder) THEN 1 ELSE 0 END) AS a_ahead,\n       sum(CASE WHEN toInteger(rb.positionOrder) < toInteger(ra.positionOrder) THEN 1 ELSE 0 END) AS b_ahead,\n       min(toInteger(race.year)) AS first_year, max(toInteger(race.year)) AS last_year",
+   "params": {
+    "driver_a": 4,
+    "driver_b": 13,
+    "constructor_id": 6,
+    "start_year": null,
+    "end_year": null
+   },
+   "rows": [
+    {
+     "driver_a": "Fernando Alonso",
+     "driver_b": "Felipe Massa",
+     "shared_team": [
+      "Ferrari"
+     ],
+     "races_as_teammates": 77,
+     "shared_races": 77,
+     "a_ahead": 65,
+     "b_ahead": 12,
+     "first_year": 2010,
+     "last_year": 2013
+    }
+   ],
+   "scope": "Only races where both drivers have a result; when a team is given, only races where both drove for it. Finishing order includes retirements (positionOrder).",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "head_to_head",
+   "template": "head_to_head",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Fernando Alonso",
+    "driver_b": "Felipe Massa",
+    "constructor": "Ferrari"
+   },
+   "params": {
+    "driver_a": 4,
+    "driver_b": 13,
+    "constructor_id": 6,
+    "start_year": null,
+    "end_year": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 4,
+     "name": "Fernando Alonso"
+    },
+    "driver_b": {
+     "id": 13,
+     "name": "Felipe Massa"
+    },
+    "constructor": {
+     "id": 6,
+     "name": "Ferrari"
+    },
+    "circuit": null,
+    "race": null,
+    "season": null,
+    "year_range": null,
+    "grid": null,
+    "intent": "head_to_head",
+    "template": "head_to_head",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "head_to_head",
+    "cypher": "MATCH (a:Driver {driverId: $driver_a})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)<-[:FOR_RACE]-(rb:Result)-[:BY_DRIVER]->(b:Driver {driverId: $driver_b})\nMATCH (ra)-[:FOR_CONSTRUCTOR]->(ca:Constructor), (rb)-[:FOR_CONSTRUCTOR]->(cb:Constructor)\nWHERE ($constructor_id IS NULL OR (ca.constructorId = $constructor_id AND cb.constructorId = $constructor_id))\n  AND ($start_year IS NULL OR toInteger(race.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(race.year) <= $end_year)\nRETURN a.forename + ' ' + a.surname AS driver_a, b.forename + ' ' + b.surname AS driver_b,\n       collect(DISTINCT CASE WHEN ca = cb THEN ca.constructor_name END) AS shared_team,\n       sum(CASE WHEN ca = cb THEN 1 ELSE 0 END) AS races_as_teammates,\n       count(race) AS shared_races,\n       sum(CASE WHEN toInteger(ra.positionOrder) < toInteger(rb.positionOrder) THEN 1 ELSE 0 END) AS a_ahead,\n       sum(CASE WHEN toInteger(rb.positionOrder) < toInteger(ra.positionOrder) THEN 1 ELSE 0 END) AS b_ahead,\n       min(toInteger(race.year)) AS first_year, max(toInteger(race.year)) AS last_year",
+    "params": {
+     "driver_a": 4,
+     "driver_b": 13,
+     "constructor_id": 6,
+     "start_year": null,
+     "end_year": null
+    },
+    "rows": [
+     {
+      "driver_a": "Fernando Alonso",
+      "driver_b": "Felipe Massa",
+      "shared_team": [
+       "Ferrari"
+      ],
+      "races_as_teammates": 77,
+      "shared_races": 77,
+      "a_ahead": 65,
+      "b_ahead": 12,
+      "first_year": 2010,
+      "last_year": 2013
+     }
+    ],
+    "scope": "Only races where both drivers have a result; when a team is given, only races where both drove for it. Finishing order includes retirements (positionOrder).",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 18,
+  "category": "standard",
+  "turns": [
+   "Compare Sebastian Vettel and Mark Webber at Red Bull"
+  ],
+  "question": "Compare Sebastian Vettel and Mark Webber at Red Bull",
+  "intent": "head_to_head",
+  "template": "head_to_head",
+  "ask": "a_ahead;b_ahead",
+  "rate": 1,
+  "gold": {
+   "template": "head_to_head",
+   "cypher": "MATCH (a:Driver {driverId: $driver_a})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)<-[:FOR_RACE]-(rb:Result)-[:BY_DRIVER]->(b:Driver {driverId: $driver_b})\nMATCH (ra)-[:FOR_CONSTRUCTOR]->(ca:Constructor), (rb)-[:FOR_CONSTRUCTOR]->(cb:Constructor)\nWHERE ($constructor_id IS NULL OR (ca.constructorId = $constructor_id AND cb.constructorId = $constructor_id))\n  AND ($start_year IS NULL OR toInteger(race.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(race.year) <= $end_year)\nRETURN a.forename + ' ' + a.surname AS driver_a, b.forename + ' ' + b.surname AS driver_b,\n       collect(DISTINCT CASE WHEN ca = cb THEN ca.constructor_name END) AS shared_team,\n       sum(CASE WHEN ca = cb THEN 1 ELSE 0 END) AS races_as_teammates,\n       count(race) AS shared_races,\n       sum(CASE WHEN toInteger(ra.positionOrder) < toInteger(rb.positionOrder) THEN 1 ELSE 0 END) AS a_ahead,\n       sum(CASE WHEN toInteger(rb.positionOrder) < toInteger(ra.positionOrder) THEN 1 ELSE 0 END) AS b_ahead,\n       min(toInteger(race.year)) AS first_year, max(toInteger(race.year)) AS last_year",
+   "params": {
+    "driver_a": 20,
+    "driver_b": 17,
+    "constructor_id": 9,
+    "start_year": null,
+    "end_year": null
+   },
+   "rows": [
+    {
+     "driver_a": "Sebastian Vettel",
+     "driver_b": "Mark Webber",
+     "shared_team": [
+      "Red Bull"
+     ],
+     "races_as_teammates": 94,
+     "shared_races": 94,
+     "a_ahead": 67,
+     "b_ahead": 27,
+     "first_year": 2009,
+     "last_year": 2013
+    }
+   ],
+   "scope": "Only races where both drivers have a result; when a team is given, only races where both drove for it. Finishing order includes retirements (positionOrder).",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "head_to_head",
+   "template": "head_to_head",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Sebastian Vettel",
+    "driver_b": "Mark Webber",
+    "constructor": "Red Bull"
+   },
+   "params": {
+    "driver_a": 20,
+    "driver_b": 17,
+    "constructor_id": 9,
+    "start_year": null,
+    "end_year": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 20,
+     "name": "Sebastian Vettel"
+    },
+    "driver_b": {
+     "id": 17,
+     "name": "Mark Webber"
+    },
+    "constructor": {
+     "id": 9,
+     "name": "Red Bull"
+    },
+    "circuit": null,
+    "race": null,
+    "season": null,
+    "year_range": null,
+    "grid": null,
+    "intent": "head_to_head",
+    "template": "head_to_head",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "head_to_head",
+    "cypher": "MATCH (a:Driver {driverId: $driver_a})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)<-[:FOR_RACE]-(rb:Result)-[:BY_DRIVER]->(b:Driver {driverId: $driver_b})\nMATCH (ra)-[:FOR_CONSTRUCTOR]->(ca:Constructor), (rb)-[:FOR_CONSTRUCTOR]->(cb:Constructor)\nWHERE ($constructor_id IS NULL OR (ca.constructorId = $constructor_id AND cb.constructorId = $constructor_id))\n  AND ($start_year IS NULL OR toInteger(race.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(race.year) <= $end_year)\nRETURN a.forename + ' ' + a.surname AS driver_a, b.forename + ' ' + b.surname AS driver_b,\n       collect(DISTINCT CASE WHEN ca = cb THEN ca.constructor_name END) AS shared_team,\n       sum(CASE WHEN ca = cb THEN 1 ELSE 0 END) AS races_as_teammates,\n       count(race) AS shared_races,\n       sum(CASE WHEN toInteger(ra.positionOrder) < toInteger(rb.positionOrder) THEN 1 ELSE 0 END) AS a_ahead,\n       sum(CASE WHEN toInteger(rb.positionOrder) < toInteger(ra.positionOrder) THEN 1 ELSE 0 END) AS b_ahead,\n       min(toInteger(race.year)) AS first_year, max(toInteger(race.year)) AS last_year",
+    "params": {
+     "driver_a": 20,
+     "driver_b": 17,
+     "constructor_id": 9,
+     "start_year": null,
+     "end_year": null
+    },
+    "rows": [
+     {
+      "driver_a": "Sebastian Vettel",
+      "driver_b": "Mark Webber",
+      "shared_team": [
+       "Red Bull"
+      ],
+      "races_as_teammates": 94,
+      "shared_races": 94,
+      "a_ahead": 67,
+      "b_ahead": 27,
+      "first_year": 2009,
+      "last_year": 2013
+     }
+    ],
+    "scope": "Only races where both drivers have a result; when a team is given, only races where both drove for it. Finishing order includes retirements (positionOrder).",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 19,
+  "category": "empty",
+  "turns": [
+   "Juan Manuel Fangio versus Max Verstappen head to head"
+  ],
+  "question": "Juan Manuel Fangio versus Max Verstappen head to head",
+  "intent": "head_to_head",
+  "template": "head_to_head",
+  "ask": "",
+  "rate": 0,
+  "gold": {
+   "template": "head_to_head",
+   "cypher": "MATCH (a:Driver {driverId: $driver_a})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)<-[:FOR_RACE]-(rb:Result)-[:BY_DRIVER]->(b:Driver {driverId: $driver_b})\nMATCH (ra)-[:FOR_CONSTRUCTOR]->(ca:Constructor), (rb)-[:FOR_CONSTRUCTOR]->(cb:Constructor)\nWHERE ($constructor_id IS NULL OR (ca.constructorId = $constructor_id AND cb.constructorId = $constructor_id))\n  AND ($start_year IS NULL OR toInteger(race.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(race.year) <= $end_year)\nRETURN a.forename + ' ' + a.surname AS driver_a, b.forename + ' ' + b.surname AS driver_b,\n       collect(DISTINCT CASE WHEN ca = cb THEN ca.constructor_name END) AS shared_team,\n       sum(CASE WHEN ca = cb THEN 1 ELSE 0 END) AS races_as_teammates,\n       count(race) AS shared_races,\n       sum(CASE WHEN toInteger(ra.positionOrder) < toInteger(rb.positionOrder) THEN 1 ELSE 0 END) AS a_ahead,\n       sum(CASE WHEN toInteger(rb.positionOrder) < toInteger(ra.positionOrder) THEN 1 ELSE 0 END) AS b_ahead,\n       min(toInteger(race.year)) AS first_year, max(toInteger(race.year)) AS last_year",
+   "params": {
+    "driver_a": 579,
+    "driver_b": 830,
+    "constructor_id": null,
+    "start_year": null,
+    "end_year": null
+   },
+   "rows": [],
+   "scope": "Only races where both drivers have a result; when a team is given, only races where both drove for it. Finishing order includes retirements (positionOrder).",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "head_to_head",
+   "template": "head_to_head",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Juan Fangio",
+    "driver_b": "Max Verstappen"
+   },
+   "params": {
+    "driver_a": 579,
+    "driver_b": 830,
+    "constructor_id": null,
+    "start_year": null,
+    "end_year": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 579,
+     "name": "Juan Fangio"
+    },
+    "driver_b": {
+     "id": 830,
+     "name": "Max Verstappen"
+    },
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": null,
+    "year_range": null,
+    "grid": null,
+    "intent": "head_to_head",
+    "template": "head_to_head",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "head_to_head",
+    "cypher": "MATCH (a:Driver {driverId: $driver_a})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)<-[:FOR_RACE]-(rb:Result)-[:BY_DRIVER]->(b:Driver {driverId: $driver_b})\nMATCH (ra)-[:FOR_CONSTRUCTOR]->(ca:Constructor), (rb)-[:FOR_CONSTRUCTOR]->(cb:Constructor)\nWHERE ($constructor_id IS NULL OR (ca.constructorId = $constructor_id AND cb.constructorId = $constructor_id))\n  AND ($start_year IS NULL OR toInteger(race.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(race.year) <= $end_year)\nRETURN a.forename + ' ' + a.surname AS driver_a, b.forename + ' ' + b.surname AS driver_b,\n       collect(DISTINCT CASE WHEN ca = cb THEN ca.constructor_name END) AS shared_team,\n       sum(CASE WHEN ca = cb THEN 1 ELSE 0 END) AS races_as_teammates,\n       count(race) AS shared_races,\n       sum(CASE WHEN toInteger(ra.positionOrder) < toInteger(rb.positionOrder) THEN 1 ELSE 0 END) AS a_ahead,\n       sum(CASE WHEN toInteger(rb.positionOrder) < toInteger(ra.positionOrder) THEN 1 ELSE 0 END) AS b_ahead,\n       min(toInteger(race.year)) AS first_year, max(toInteger(race.year)) AS last_year",
+    "params": {
+     "driver_a": 579,
+     "driver_b": 830,
+     "constructor_id": null,
+     "start_year": null,
+     "end_year": null
+    },
+    "rows": [],
+    "scope": "Only races where both drivers have a result; when a team is given, only races where both drove for it. Finishing order includes retirements (positionOrder).",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": "The knowledge graph has no data for that question.",
+   "outcome": "no_data"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 20,
+  "category": "standard",
+  "turns": [
+   "Who won the 2019 German Grand Prix?"
+  ],
+  "question": "Who won the 2019 German Grand Prix?",
+  "intent": "race_circuit_facts",
+  "template": "race_podium",
+  "ask": "driver[position=1]",
+  "rate": 1,
+  "gold": {
+   "template": "race_podium",
+   "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH p1 = (r:Result)-[:FOR_RACE]->(ra)\nWHERE toInteger(r.positionOrder) <= 3\nMATCH p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:FOR_CONSTRUCTOR]->(con:Constructor), p4 = (ra)-[:AT_CIRCUIT]->(c)\nRETURN ra.name AS race, toInteger(ra.year) AS year, toString(ra.date) AS date, c.circuit_name AS circuit,\n       toInteger(r.positionOrder) AS position, d.forename + ' ' + d.surname AS driver,\n       con.constructor_name AS constructor, [p1, p2, p3, p4] AS _paths\nORDER BY date, position\nLIMIT 6",
+   "params": {
+    "year": 2019,
+    "race_name": "German Grand Prix",
+    "circuit_id": null
+   },
+   "rows": [
+    {
+     "race": "German Grand Prix",
+     "year": 2019,
+     "date": "2019-07-28",
+     "circuit": "Hockenheimring",
+     "position": 1,
+     "driver": "Max Verstappen",
+     "constructor": "Red Bull"
+    },
+    {
+     "race": "German Grand Prix",
+     "year": 2019,
+     "date": "2019-07-28",
+     "circuit": "Hockenheimring",
+     "position": 2,
+     "driver": "Sebastian Vettel",
+     "constructor": "Ferrari"
+    },
+    {
+     "race": "German Grand Prix",
+     "year": 2019,
+     "date": "2019-07-28",
+     "circuit": "Hockenheimring",
+     "position": 3,
+     "driver": "Daniil Kvyat",
+     "constructor": "Toro Rosso"
+    }
+   ],
+   "scope": null,
+   "missing": [],
+   "is_graph": true,
+   "n_nodes": 11,
+   "n_edges": 10
+  },
+  "pipeline": {
+   "intent": "race_circuit_facts",
+   "template": "race_podium",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "race": {
+     "gp": "German Grand Prix",
+     "year": 2019
+    }
+   },
+   "params": {
+    "year": 2019,
+    "race_name": "German Grand Prix",
+    "circuit_id": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": {
+     "gp": "German Grand Prix",
+     "year": 2019
+    },
+    "season": 2019,
+    "year_range": null,
+    "grid": null,
+    "intent": "race_circuit_facts",
+    "template": "race_podium",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "race_podium",
+    "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH p1 = (r:Result)-[:FOR_RACE]->(ra)\nWHERE toInteger(r.positionOrder) <= 3\nMATCH p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:FOR_CONSTRUCTOR]->(con:Constructor), p4 = (ra)-[:AT_CIRCUIT]->(c)\nRETURN ra.name AS race, toInteger(ra.year) AS year, toString(ra.date) AS date, c.circuit_name AS circuit,\n       toInteger(r.positionOrder) AS position, d.forename + ' ' + d.surname AS driver,\n       con.constructor_name AS constructor, [p1, p2, p3, p4] AS _paths\nORDER BY date, position\nLIMIT 6",
+    "params": {
+     "year": 2019,
+     "race_name": "German Grand Prix",
+     "circuit_id": null
+    },
+    "rows": [
+     {
+      "race": "German Grand Prix",
+      "year": 2019,
+      "date": "2019-07-28",
+      "circuit": "Hockenheimring",
+      "position": 1,
+      "driver": "Max Verstappen",
+      "constructor": "Red Bull"
+     },
+     {
+      "race": "German Grand Prix",
+      "year": 2019,
+      "date": "2019-07-28",
+      "circuit": "Hockenheimring",
+      "position": 2,
+      "driver": "Sebastian Vettel",
+      "constructor": "Ferrari"
+     },
+     {
+      "race": "German Grand Prix",
+      "year": 2019,
+      "date": "2019-07-28",
+      "circuit": "Hockenheimring",
+      "position": 3,
+      "driver": "Daniil Kvyat",
+      "constructor": "Toro Rosso"
+     }
+    ],
+    "scope": null,
+    "missing": [],
+    "is_graph": true,
+    "n_nodes": 11,
+    "n_edges": 10
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 21,
+  "category": "standard",
+  "turns": [
+   "Who was on the podium at the 2021 Abu Dhabi Grand Prix?"
+  ],
+  "question": "Who was on the podium at the 2021 Abu Dhabi Grand Prix?",
+  "intent": "race_circuit_facts",
+  "template": "race_podium",
+  "ask": "driver",
+  "rate": 1,
+  "gold": {
+   "template": "race_podium",
+   "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH p1 = (r:Result)-[:FOR_RACE]->(ra)\nWHERE toInteger(r.positionOrder) <= 3\nMATCH p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:FOR_CONSTRUCTOR]->(con:Constructor), p4 = (ra)-[:AT_CIRCUIT]->(c)\nRETURN ra.name AS race, toInteger(ra.year) AS year, toString(ra.date) AS date, c.circuit_name AS circuit,\n       toInteger(r.positionOrder) AS position, d.forename + ' ' + d.surname AS driver,\n       con.constructor_name AS constructor, [p1, p2, p3, p4] AS _paths\nORDER BY date, position\nLIMIT 6",
+   "params": {
+    "year": 2021,
+    "race_name": "Abu Dhabi Grand Prix",
+    "circuit_id": null
+   },
+   "rows": [
+    {
+     "race": "Abu Dhabi Grand Prix",
+     "year": 2021,
+     "date": "2021-12-12",
+     "circuit": "Yas Marina Circuit",
+     "position": 1,
+     "driver": "Max Verstappen",
+     "constructor": "Red Bull"
+    },
+    {
+     "race": "Abu Dhabi Grand Prix",
+     "year": 2021,
+     "date": "2021-12-12",
+     "circuit": "Yas Marina Circuit",
+     "position": 2,
+     "driver": "Lewis Hamilton",
+     "constructor": "Mercedes"
+    },
+    {
+     "race": "Abu Dhabi Grand Prix",
+     "year": 2021,
+     "date": "2021-12-12",
+     "circuit": "Yas Marina Circuit",
+     "position": 3,
+     "driver": "Carlos Sainz",
+     "constructor": "Ferrari"
+    }
+   ],
+   "scope": null,
+   "missing": [],
+   "is_graph": true,
+   "n_nodes": 11,
+   "n_edges": 10
+  },
+  "pipeline": {
+   "intent": "race_circuit_facts",
+   "template": "race_podium",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "race": {
+     "gp": "Abu Dhabi Grand Prix",
+     "year": 2021
+    }
+   },
+   "params": {
+    "year": 2021,
+    "race_name": "Abu Dhabi Grand Prix",
+    "circuit_id": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": {
+     "gp": "Abu Dhabi Grand Prix",
+     "year": 2021
+    },
+    "season": 2021,
+    "year_range": null,
+    "grid": null,
+    "intent": "race_circuit_facts",
+    "template": "race_podium",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "race_podium",
+    "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH p1 = (r:Result)-[:FOR_RACE]->(ra)\nWHERE toInteger(r.positionOrder) <= 3\nMATCH p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:FOR_CONSTRUCTOR]->(con:Constructor), p4 = (ra)-[:AT_CIRCUIT]->(c)\nRETURN ra.name AS race, toInteger(ra.year) AS year, toString(ra.date) AS date, c.circuit_name AS circuit,\n       toInteger(r.positionOrder) AS position, d.forename + ' ' + d.surname AS driver,\n       con.constructor_name AS constructor, [p1, p2, p3, p4] AS _paths\nORDER BY date, position\nLIMIT 6",
+    "params": {
+     "year": 2021,
+     "race_name": "Abu Dhabi Grand Prix",
+     "circuit_id": null
+    },
+    "rows": [
+     {
+      "race": "Abu Dhabi Grand Prix",
+      "year": 2021,
+      "date": "2021-12-12",
+      "circuit": "Yas Marina Circuit",
+      "position": 1,
+      "driver": "Max Verstappen",
+      "constructor": "Red Bull"
+     },
+     {
+      "race": "Abu Dhabi Grand Prix",
+      "year": 2021,
+      "date": "2021-12-12",
+      "circuit": "Yas Marina Circuit",
+      "position": 2,
+      "driver": "Lewis Hamilton",
+      "constructor": "Mercedes"
+     },
+     {
+      "race": "Abu Dhabi Grand Prix",
+      "year": 2021,
+      "date": "2021-12-12",
+      "circuit": "Yas Marina Circuit",
+      "position": 3,
+      "driver": "Carlos Sainz",
+      "constructor": "Ferrari"
+     }
+    ],
+    "scope": null,
+    "missing": [],
+    "is_graph": true,
+    "n_nodes": 11,
+    "n_edges": 10
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 22,
+  "category": "standard",
+  "turns": [
+   "Where is Monza and how many races were held there?"
+  ],
+  "question": "Where is Monza and how many races were held there?",
+  "intent": "race_circuit_facts",
+  "template": "circuit_facts",
+  "ask": "location;country;races_held",
+  "rate": 1,
+  "gold": {
+   "template": "circuit_facts",
+   "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuit_id})\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nRETURN c.circuit_name AS circuit, c.circuit_loc AS location, c.circuit_country AS country,\n       count(ra) AS races_held, min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year,\n       collect(DISTINCT ra.name)[0..5] AS race_names",
+   "params": {
+    "circuit_id": 14,
+    "start_year": null,
+    "end_year": null
+   },
+   "rows": [
+    {
+     "circuit": "Autodromo Nazionale di Monza",
+     "location": "Monza",
+     "country": "Italy",
+     "races_held": 74,
+     "first_year": 1950,
+     "last_year": 2024,
+     "race_names": [
+      "Italian Grand Prix"
+     ]
+    }
+   ],
+   "scope": null,
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "race_circuit_facts",
+   "template": "circuit_facts",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "circuit": "Autodromo Nazionale di Monza"
+   },
+   "params": {
+    "circuit_id": 14,
+    "start_year": null,
+    "end_year": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": null,
+    "circuit": {
+     "id": 14,
+     "name": "Autodromo Nazionale di Monza"
+    },
+    "race": null,
+    "season": null,
+    "year_range": null,
+    "grid": null,
+    "intent": "race_circuit_facts",
+    "template": "circuit_facts",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "circuit_facts",
+    "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuit_id})\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nRETURN c.circuit_name AS circuit, c.circuit_loc AS location, c.circuit_country AS country,\n       count(ra) AS races_held, min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year,\n       collect(DISTINCT ra.name)[0..5] AS race_names",
+    "params": {
+     "circuit_id": 14,
+     "start_year": null,
+     "end_year": null
+    },
+    "rows": [
+     {
+      "circuit": "Autodromo Nazionale di Monza",
+      "location": "Monza",
+      "country": "Italy",
+      "races_held": 74,
+      "first_year": 1950,
+      "last_year": 2024,
+      "race_names": [
+       "Italian Grand Prix"
+      ]
+     }
+    ],
+    "scope": null,
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 23,
+  "category": "follow_up",
+  "turns": [
+   "Who won the 2019 German Grand Prix?",
+   "And in 2018?"
+  ],
+  "question": "And in 2018?",
+  "intent": "race_circuit_facts",
+  "template": "race_podium",
+  "ask": "driver[position=1]",
+  "rate": 1,
+  "gold": {
+   "template": "race_podium",
+   "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH p1 = (r:Result)-[:FOR_RACE]->(ra)\nWHERE toInteger(r.positionOrder) <= 3\nMATCH p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:FOR_CONSTRUCTOR]->(con:Constructor), p4 = (ra)-[:AT_CIRCUIT]->(c)\nRETURN ra.name AS race, toInteger(ra.year) AS year, toString(ra.date) AS date, c.circuit_name AS circuit,\n       toInteger(r.positionOrder) AS position, d.forename + ' ' + d.surname AS driver,\n       con.constructor_name AS constructor, [p1, p2, p3, p4] AS _paths\nORDER BY date, position\nLIMIT 6",
+   "params": {
+    "year": 2018,
+    "race_name": "German Grand Prix",
+    "circuit_id": null
+   },
+   "rows": [
+    {
+     "race": "German Grand Prix",
+     "year": 2018,
+     "date": "2018-07-22",
+     "circuit": "Hockenheimring",
+     "position": 1,
+     "driver": "Lewis Hamilton",
+     "constructor": "Mercedes"
+    },
+    {
+     "race": "German Grand Prix",
+     "year": 2018,
+     "date": "2018-07-22",
+     "circuit": "Hockenheimring",
+     "position": 2,
+     "driver": "Valtteri Bottas",
+     "constructor": "Mercedes"
+    },
+    {
+     "race": "German Grand Prix",
+     "year": 2018,
+     "date": "2018-07-22",
+     "circuit": "Hockenheimring",
+     "position": 3,
+     "driver": "Kimi Räikkönen",
+     "constructor": "Ferrari"
+    }
+   ],
+   "scope": null,
+   "missing": [],
+   "is_graph": true,
+   "n_nodes": 10,
+   "n_edges": 10
+  },
+  "pipeline": {
+   "intent": "race_circuit_facts",
+   "template": "race_podium",
+   "method": "rules",
+   "follow_up": true,
+   "entities": {
+    "season": 2018
+   },
+   "params": {
+    "year": 2018,
+    "race_name": "German Grand Prix",
+    "circuit_id": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": {
+     "gp": "German Grand Prix",
+     "year": 2018
+    },
+    "season": 2018,
+    "year_range": null,
+    "grid": null,
+    "intent": "race_circuit_facts",
+    "template": "race_podium",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "race_podium",
+    "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH p1 = (r:Result)-[:FOR_RACE]->(ra)\nWHERE toInteger(r.positionOrder) <= 3\nMATCH p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:FOR_CONSTRUCTOR]->(con:Constructor), p4 = (ra)-[:AT_CIRCUIT]->(c)\nRETURN ra.name AS race, toInteger(ra.year) AS year, toString(ra.date) AS date, c.circuit_name AS circuit,\n       toInteger(r.positionOrder) AS position, d.forename + ' ' + d.surname AS driver,\n       con.constructor_name AS constructor, [p1, p2, p3, p4] AS _paths\nORDER BY date, position\nLIMIT 6",
+    "params": {
+     "year": 2018,
+     "race_name": "German Grand Prix",
+     "circuit_id": null
+    },
+    "rows": [
+     {
+      "race": "German Grand Prix",
+      "year": 2018,
+      "date": "2018-07-22",
+      "circuit": "Hockenheimring",
+      "position": 1,
+      "driver": "Lewis Hamilton",
+      "constructor": "Mercedes"
+     },
+     {
+      "race": "German Grand Prix",
+      "year": 2018,
+      "date": "2018-07-22",
+      "circuit": "Hockenheimring",
+      "position": 2,
+      "driver": "Valtteri Bottas",
+      "constructor": "Mercedes"
+     },
+     {
+      "race": "German Grand Prix",
+      "year": 2018,
+      "date": "2018-07-22",
+      "circuit": "Hockenheimring",
+      "position": 3,
+      "driver": "Kimi Räikkönen",
+      "constructor": "Ferrari"
+     }
+    ],
+    "scope": null,
+    "missing": [],
+    "is_graph": true,
+    "n_nodes": 10,
+    "n_edges": 10
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 24,
+  "category": "ambiguous",
+  "turns": [
+   "Who won the Brazilian Grand Prix in 2022?"
+  ],
+  "question": "Who won the Brazilian Grand Prix in 2022?",
+  "intent": "race_circuit_facts",
+  "template": "race_podium",
+  "ask": "driver[position=1]",
+  "rate": 0,
+  "gold": {
+   "template": "race_podium",
+   "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH p1 = (r:Result)-[:FOR_RACE]->(ra)\nWHERE toInteger(r.positionOrder) <= 3\nMATCH p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:FOR_CONSTRUCTOR]->(con:Constructor), p4 = (ra)-[:AT_CIRCUIT]->(c)\nRETURN ra.name AS race, toInteger(ra.year) AS year, toString(ra.date) AS date, c.circuit_name AS circuit,\n       toInteger(r.positionOrder) AS position, d.forename + ' ' + d.surname AS driver,\n       con.constructor_name AS constructor, [p1, p2, p3, p4] AS _paths\nORDER BY date, position\nLIMIT 6",
+   "params": {
+    "year": 2022,
+    "race_name": "São Paulo Grand Prix",
+    "circuit_id": null
+   },
+   "rows": [
+    {
+     "race": "São Paulo Grand Prix",
+     "year": 2022,
+     "date": "2022-11-13",
+     "circuit": "Autódromo José Carlos Pace",
+     "position": 1,
+     "driver": "George Russell",
+     "constructor": "Mercedes"
+    },
+    {
+     "race": "São Paulo Grand Prix",
+     "year": 2022,
+     "date": "2022-11-13",
+     "circuit": "Autódromo José Carlos Pace",
+     "position": 2,
+     "driver": "Lewis Hamilton",
+     "constructor": "Mercedes"
+    },
+    {
+     "race": "São Paulo Grand Prix",
+     "year": 2022,
+     "date": "2022-11-13",
+     "circuit": "Autódromo José Carlos Pace",
+     "position": 3,
+     "driver": "Carlos Sainz",
+     "constructor": "Ferrari"
+    }
+   ],
+   "scope": null,
+   "missing": [],
+   "is_graph": true,
+   "n_nodes": 10,
+   "n_edges": 10
+  },
+  "pipeline": {
+   "intent": "race_circuit_facts",
+   "template": "race_podium",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "race": {
+     "gp": "São Paulo Grand Prix",
+     "year": 2022
+    }
+   },
+   "params": {
+    "year": 2022,
+    "race_name": "São Paulo Grand Prix",
+    "circuit_id": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": {
+     "gp": "São Paulo Grand Prix",
+     "year": 2022
+    },
+    "season": 2022,
+    "year_range": null,
+    "grid": null,
+    "intent": "race_circuit_facts",
+    "template": "race_podium",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "race_podium",
+    "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH p1 = (r:Result)-[:FOR_RACE]->(ra)\nWHERE toInteger(r.positionOrder) <= 3\nMATCH p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:FOR_CONSTRUCTOR]->(con:Constructor), p4 = (ra)-[:AT_CIRCUIT]->(c)\nRETURN ra.name AS race, toInteger(ra.year) AS year, toString(ra.date) AS date, c.circuit_name AS circuit,\n       toInteger(r.positionOrder) AS position, d.forename + ' ' + d.surname AS driver,\n       con.constructor_name AS constructor, [p1, p2, p3, p4] AS _paths\nORDER BY date, position\nLIMIT 6",
+    "params": {
+     "year": 2022,
+     "race_name": "São Paulo Grand Prix",
+     "circuit_id": null
+    },
+    "rows": [
+     {
+      "race": "São Paulo Grand Prix",
+      "year": 2022,
+      "date": "2022-11-13",
+      "circuit": "Autódromo José Carlos Pace",
+      "position": 1,
+      "driver": "George Russell",
+      "constructor": "Mercedes"
+     },
+     {
+      "race": "São Paulo Grand Prix",
+      "year": 2022,
+      "date": "2022-11-13",
+      "circuit": "Autódromo José Carlos Pace",
+      "position": 2,
+      "driver": "Lewis Hamilton",
+      "constructor": "Mercedes"
+     },
+     {
+      "race": "São Paulo Grand Prix",
+      "year": 2022,
+      "date": "2022-11-13",
+      "circuit": "Autódromo José Carlos Pace",
+      "position": 3,
+      "driver": "Carlos Sainz",
+      "constructor": "Ferrari"
+     }
+    ],
+    "scope": null,
+    "missing": [],
+    "is_graph": true,
+    "n_nodes": 10,
+    "n_edges": 10
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 25,
+  "category": "standard",
+  "turns": [
+   "Which driver gained the most places from the grid at Monza in 2021?"
+  ],
+  "question": "Which driver gained the most places from the grid at Monza in 2021?",
+  "intent": "qualifying_grid",
+  "template": "grid_gains_in_race",
+  "ask": "driver[0];places_gained[0]",
+  "rate": 1,
+  "gold": {
+   "template": "grid_gains_in_race",
+   "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH (r:Result)-[:FOR_RACE]->(ra), (r)-[:BY_DRIVER]->(d:Driver)\nWHERE toInteger(r.grid) > 0 AND r.positionText =~ '[0-9]+'\nRETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,\n       toInteger(r.grid) AS grid, toInteger(r.positionOrder) AS finish,\n       toInteger(r.grid) - toInteger(r.positionOrder) AS places_gained\nORDER BY places_gained DESC\nLIMIT 5",
+   "params": {
+    "year": 2021,
+    "race_name": "Italian Grand Prix",
+    "circuit_id": null
+   },
+   "rows": [
+    {
+     "race": "Italian Grand Prix",
+     "year": 2021,
+     "driver": "Valtteri Bottas",
+     "grid": 19,
+     "finish": 3,
+     "places_gained": 16
+    },
+    {
+     "race": "Italian Grand Prix",
+     "year": 2021,
+     "driver": "George Russell",
+     "grid": 14,
+     "finish": 9,
+     "places_gained": 5
+    },
+    {
+     "race": "Italian Grand Prix",
+     "year": 2021,
+     "driver": "Sergio Pérez",
+     "grid": 8,
+     "finish": 5,
+     "places_gained": 3
+    },
+    {
+     "race": "Italian Grand Prix",
+     "year": 2021,
+     "driver": "Robert Kubica",
+     "grid": 17,
+     "finish": 14,
+     "places_gained": 3
+    },
+    {
+     "race": "Italian Grand Prix",
+     "year": 2021,
+     "driver": "Mick Schumacher",
+     "grid": 18,
+     "finish": 15,
+     "places_gained": 3
+    }
+   ],
+   "scope": "Classified finishers only; pit-lane starts (grid 0) are excluded.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "qualifying_grid",
+   "template": "grid_gains_in_race",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "circuit": "Autodromo Nazionale di Monza",
+    "season": 2021
+   },
+   "params": {
+    "year": 2021,
+    "race_name": null,
+    "circuit_id": 14
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": null,
+    "circuit": {
+     "id": 14,
+     "name": "Autodromo Nazionale di Monza"
+    },
+    "race": null,
+    "season": 2021,
+    "year_range": null,
+    "grid": null,
+    "intent": "qualifying_grid",
+    "template": "grid_gains_in_race",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "grid_gains_in_race",
+    "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH (r:Result)-[:FOR_RACE]->(ra), (r)-[:BY_DRIVER]->(d:Driver)\nWHERE toInteger(r.grid) > 0 AND r.positionText =~ '[0-9]+'\nRETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,\n       toInteger(r.grid) AS grid, toInteger(r.positionOrder) AS finish,\n       toInteger(r.grid) - toInteger(r.positionOrder) AS places_gained\nORDER BY places_gained DESC\nLIMIT 5",
+    "params": {
+     "year": 2021,
+     "race_name": null,
+     "circuit_id": 14
+    },
+    "rows": [
+     {
+      "race": "Italian Grand Prix",
+      "year": 2021,
+      "driver": "Valtteri Bottas",
+      "grid": 19,
+      "finish": 3,
+      "places_gained": 16
+     },
+     {
+      "race": "Italian Grand Prix",
+      "year": 2021,
+      "driver": "George Russell",
+      "grid": 14,
+      "finish": 9,
+      "places_gained": 5
+     },
+     {
+      "race": "Italian Grand Prix",
+      "year": 2021,
+      "driver": "Sergio Pérez",
+      "grid": 8,
+      "finish": 5,
+      "places_gained": 3
+     },
+     {
+      "race": "Italian Grand Prix",
+      "year": 2021,
+      "driver": "Robert Kubica",
+      "grid": 17,
+      "finish": 14,
+      "places_gained": 3
+     },
+     {
+      "race": "Italian Grand Prix",
+      "year": 2021,
+      "driver": "Mick Schumacher",
+      "grid": 18,
+      "finish": 15,
+      "places_gained": 3
+     }
+    ],
+    "scope": "Classified finishers only; pit-lane starts (grid 0) are excluded.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 26,
+  "category": "standard",
+  "turns": [
+   "How many pole positions did Max Verstappen get in 2023?"
+  ],
+  "question": "How many pole positions did Max Verstappen get in 2023?",
+  "intent": "qualifying_grid",
+  "template": "driver_qualifying_record",
+  "ask": "pole_positions",
+  "rate": 1,
+  "gold": {
+   "template": "driver_qualifying_record",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(q:Qualifying)-[:FOR_RACE]->(ra:Race)\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nWITH d, q, ra, (q.q3 IS NOT NULL AND toString(q.q3) <> '' AND toString(q.q3) <> '\\\\N') AS in_q3\nRETURN d.forename + ' ' + d.surname AS driver,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year,\n       count(q) AS qualifying_sessions,\n       sum(CASE WHEN toInteger(q.position) = 1 THEN 1 ELSE 0 END) AS pole_positions,\n       sum(CASE WHEN in_q3 THEN 1 ELSE 0 END) AS q3_appearances,\n       round(avg(toFloat(q.position)), 2) AS avg_quali_position",
+   "params": {
+    "driver_id": 830,
+    "start_year": 2023,
+    "end_year": 2023
+   },
+   "rows": [
+    {
+     "driver": "Max Verstappen",
+     "first_year": 2023,
+     "last_year": 2023,
+     "qualifying_sessions": 22,
+     "pole_positions": 13,
+     "q3_appearances": 19,
+     "avg_quali_position": 3.0
+    }
+   ],
+   "scope": "Qualifying data exists from 1994; Q3 exists from 2006, so Q3 appearances before then are 0.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "qualifying_grid",
+   "template": "driver_qualifying_record",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Max Verstappen",
+    "season": 2023
+   },
+   "params": {
+    "driver_id": 830,
+    "start_year": 2023,
+    "end_year": 2023
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 830,
+     "name": "Max Verstappen"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": 2023,
+    "year_range": null,
+    "grid": null,
+    "intent": "qualifying_grid",
+    "template": "driver_qualifying_record",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_qualifying_record",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(q:Qualifying)-[:FOR_RACE]->(ra:Race)\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nWITH d, q, ra, (q.q3 IS NOT NULL AND toString(q.q3) <> '' AND toString(q.q3) <> '\\\\N') AS in_q3\nRETURN d.forename + ' ' + d.surname AS driver,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year,\n       count(q) AS qualifying_sessions,\n       sum(CASE WHEN toInteger(q.position) = 1 THEN 1 ELSE 0 END) AS pole_positions,\n       sum(CASE WHEN in_q3 THEN 1 ELSE 0 END) AS q3_appearances,\n       round(avg(toFloat(q.position)), 2) AS avg_quali_position",
+    "params": {
+     "driver_id": 830,
+     "start_year": 2023,
+     "end_year": 2023
+    },
+    "rows": [
+     {
+      "driver": "Max Verstappen",
+      "first_year": 2023,
+      "last_year": 2023,
+      "qualifying_sessions": 22,
+      "pole_positions": 13,
+      "q3_appearances": 19,
+      "avg_quali_position": 3.0
+     }
+    ],
+    "scope": "Qualifying data exists from 1994; Q3 exists from 2006, so Q3 appearances before then are 0.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 27,
+  "category": "follow_up",
+  "turns": [
+   "How many pole positions did Max Verstappen get in 2023?",
+   "And in 2022?"
+  ],
+  "question": "And in 2022?",
+  "intent": "qualifying_grid",
+  "template": "driver_qualifying_record",
+  "ask": "pole_positions",
+  "rate": 1,
+  "gold": {
+   "template": "driver_qualifying_record",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(q:Qualifying)-[:FOR_RACE]->(ra:Race)\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nWITH d, q, ra, (q.q3 IS NOT NULL AND toString(q.q3) <> '' AND toString(q.q3) <> '\\\\N') AS in_q3\nRETURN d.forename + ' ' + d.surname AS driver,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year,\n       count(q) AS qualifying_sessions,\n       sum(CASE WHEN toInteger(q.position) = 1 THEN 1 ELSE 0 END) AS pole_positions,\n       sum(CASE WHEN in_q3 THEN 1 ELSE 0 END) AS q3_appearances,\n       round(avg(toFloat(q.position)), 2) AS avg_quali_position",
+   "params": {
+    "driver_id": 830,
+    "start_year": 2022,
+    "end_year": 2022
+   },
+   "rows": [
+    {
+     "driver": "Max Verstappen",
+     "first_year": 2022,
+     "last_year": 2022,
+     "qualifying_sessions": 22,
+     "pole_positions": 8,
+     "q3_appearances": 22,
+     "avg_quali_position": 2.59
+    }
+   ],
+   "scope": "Qualifying data exists from 1994; Q3 exists from 2006, so Q3 appearances before then are 0.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "qualifying_grid",
+   "template": "driver_qualifying_record",
+   "method": "rules",
+   "follow_up": true,
+   "entities": {
+    "season": 2022
+   },
+   "params": {
+    "driver_id": 830,
+    "start_year": 2022,
+    "end_year": 2022
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 830,
+     "name": "Max Verstappen"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": 2022,
+    "year_range": null,
+    "grid": null,
+    "intent": "qualifying_grid",
+    "template": "driver_qualifying_record",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_qualifying_record",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(q:Qualifying)-[:FOR_RACE]->(ra:Race)\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nWITH d, q, ra, (q.q3 IS NOT NULL AND toString(q.q3) <> '' AND toString(q.q3) <> '\\\\N') AS in_q3\nRETURN d.forename + ' ' + d.surname AS driver,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year,\n       count(q) AS qualifying_sessions,\n       sum(CASE WHEN toInteger(q.position) = 1 THEN 1 ELSE 0 END) AS pole_positions,\n       sum(CASE WHEN in_q3 THEN 1 ELSE 0 END) AS q3_appearances,\n       round(avg(toFloat(q.position)), 2) AS avg_quali_position",
+    "params": {
+     "driver_id": 830,
+     "start_year": 2022,
+     "end_year": 2022
+    },
+    "rows": [
+     {
+      "driver": "Max Verstappen",
+      "first_year": 2022,
+      "last_year": 2022,
+      "qualifying_sessions": 22,
+      "pole_positions": 8,
+      "q3_appearances": 22,
+      "avg_quali_position": 2.59
+     }
+    ],
+    "scope": "Qualifying data exists from 1994; Q3 exists from 2006, so Q3 appearances before then are 0.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 28,
+  "category": "standard",
+  "turns": [
+   "How many times did Fernando Alonso reach Q3 between 2015 and 2018?"
+  ],
+  "question": "How many times did Fernando Alonso reach Q3 between 2015 and 2018?",
+  "intent": "qualifying_grid",
+  "template": "driver_qualifying_record",
+  "ask": "q3_appearances",
+  "rate": 1,
+  "gold": {
+   "template": "driver_qualifying_record",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(q:Qualifying)-[:FOR_RACE]->(ra:Race)\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nWITH d, q, ra, (q.q3 IS NOT NULL AND toString(q.q3) <> '' AND toString(q.q3) <> '\\\\N') AS in_q3\nRETURN d.forename + ' ' + d.surname AS driver,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year,\n       count(q) AS qualifying_sessions,\n       sum(CASE WHEN toInteger(q.position) = 1 THEN 1 ELSE 0 END) AS pole_positions,\n       sum(CASE WHEN in_q3 THEN 1 ELSE 0 END) AS q3_appearances,\n       round(avg(toFloat(q.position)), 2) AS avg_quali_position",
+   "params": {
+    "driver_id": 4,
+    "start_year": 2015,
+    "end_year": 2018
+   },
+   "rows": [
+    {
+     "driver": "Fernando Alonso",
+     "first_year": 2015,
+     "last_year": 2018,
+     "qualifying_sessions": 77,
+     "pole_positions": 0,
+     "q3_appearances": 17,
+     "avg_quali_position": 13.06
+    }
+   ],
+   "scope": "Qualifying data exists from 1994; Q3 exists from 2006, so Q3 appearances before then are 0.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "qualifying_grid",
+   "template": "driver_qualifying_record",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Fernando Alonso",
+    "year_range": [
+     2015,
+     2018
+    ]
+   },
+   "params": {
+    "driver_id": 4,
+    "start_year": 2015,
+    "end_year": 2018
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 4,
+     "name": "Fernando Alonso"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": null,
+    "year_range": [
+     2015,
+     2018
+    ],
+    "grid": null,
+    "intent": "qualifying_grid",
+    "template": "driver_qualifying_record",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_qualifying_record",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(q:Qualifying)-[:FOR_RACE]->(ra:Race)\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nWITH d, q, ra, (q.q3 IS NOT NULL AND toString(q.q3) <> '' AND toString(q.q3) <> '\\\\N') AS in_q3\nRETURN d.forename + ' ' + d.surname AS driver,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year,\n       count(q) AS qualifying_sessions,\n       sum(CASE WHEN toInteger(q.position) = 1 THEN 1 ELSE 0 END) AS pole_positions,\n       sum(CASE WHEN in_q3 THEN 1 ELSE 0 END) AS q3_appearances,\n       round(avg(toFloat(q.position)), 2) AS avg_quali_position",
+    "params": {
+     "driver_id": 4,
+     "start_year": 2015,
+     "end_year": 2018
+    },
+    "rows": [
+     {
+      "driver": "Fernando Alonso",
+      "first_year": 2015,
+      "last_year": 2018,
+      "qualifying_sessions": 77,
+      "pole_positions": 0,
+      "q3_appearances": 17,
+      "avg_quali_position": 13.06
+     }
+    ],
+    "scope": "Qualifying data exists from 1994; Q3 exists from 2006, so Q3 appearances before then are 0.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 29,
+  "category": "empty",
+  "turns": [
+   "How many pole positions did Juan Manuel Fangio take?"
+  ],
+  "question": "How many pole positions did Juan Manuel Fangio take?",
+  "intent": "qualifying_grid",
+  "template": "driver_qualifying_record",
+  "ask": "",
+  "rate": 0,
+  "gold": {
+   "template": "driver_qualifying_record",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(q:Qualifying)-[:FOR_RACE]->(ra:Race)\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nWITH d, q, ra, (q.q3 IS NOT NULL AND toString(q.q3) <> '' AND toString(q.q3) <> '\\\\N') AS in_q3\nRETURN d.forename + ' ' + d.surname AS driver,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year,\n       count(q) AS qualifying_sessions,\n       sum(CASE WHEN toInteger(q.position) = 1 THEN 1 ELSE 0 END) AS pole_positions,\n       sum(CASE WHEN in_q3 THEN 1 ELSE 0 END) AS q3_appearances,\n       round(avg(toFloat(q.position)), 2) AS avg_quali_position",
+   "params": {
+    "driver_id": 579,
+    "start_year": null,
+    "end_year": null
+   },
+   "rows": [],
+   "scope": "Qualifying data exists from 1994; Q3 exists from 2006, so Q3 appearances before then are 0.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "qualifying_grid",
+   "template": "driver_qualifying_record",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Juan Fangio"
+   },
+   "params": {
+    "driver_id": 579,
+    "start_year": null,
+    "end_year": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 579,
+     "name": "Juan Fangio"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": null,
+    "year_range": null,
+    "grid": null,
+    "intent": "qualifying_grid",
+    "template": "driver_qualifying_record",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_qualifying_record",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(q:Qualifying)-[:FOR_RACE]->(ra:Race)\nWHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)\nWITH d, q, ra, (q.q3 IS NOT NULL AND toString(q.q3) <> '' AND toString(q.q3) <> '\\\\N') AS in_q3\nRETURN d.forename + ' ' + d.surname AS driver,\n       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year,\n       count(q) AS qualifying_sessions,\n       sum(CASE WHEN toInteger(q.position) = 1 THEN 1 ELSE 0 END) AS pole_positions,\n       sum(CASE WHEN in_q3 THEN 1 ELSE 0 END) AS q3_appearances,\n       round(avg(toFloat(q.position)), 2) AS avg_quali_position",
+    "params": {
+     "driver_id": 579,
+     "start_year": null,
+     "end_year": null
+    },
+    "rows": [],
+    "scope": "Qualifying data exists from 1994; Q3 exists from 2006, so Q3 appearances before then are 0.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": "The knowledge graph has no data for that question.",
+   "outcome": "no_data"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 30,
+  "category": "standard",
+  "turns": [
+   "What was the fastest pit stop at the 2023 Qatar Grand Prix?"
+  ],
+  "question": "What was the fastest pit stop at the 2023 Qatar Grand Prix?",
+  "intent": "pit_stops",
+  "template": "fastest_pit_stops",
+  "ask": "driver[0];pit_lane_seconds[0]",
+  "rate": 1,
+  "gold": {
+   "template": "fastest_pit_stops",
+   "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH (p:PitStop)-[:FOR_RACE]->(ra), (p)-[:BY_DRIVER]->(d:Driver)\nWHERE p.milliseconds IS NOT NULL\nRETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,\n       toInteger(p.lap) AS lap, toInteger(p.stop) AS stop_number,\n       round(toFloat(p.milliseconds) / 1000.0, 3) AS pit_lane_seconds\nORDER BY pit_lane_seconds ASC\nLIMIT 5",
+   "params": {
+    "year": 2023,
+    "race_name": "Qatar Grand Prix",
+    "circuit_id": null
+   },
+   "rows": [
+    {
+     "race": "Qatar Grand Prix",
+     "year": 2023,
+     "driver": "Oscar Piastri",
+     "lap": 43,
+     "stop_number": 3,
+     "pit_lane_seconds": 27.489
+    },
+    {
+     "race": "Qatar Grand Prix",
+     "year": 2023,
+     "driver": "Charles Leclerc",
+     "lap": 43,
+     "stop_number": 3,
+     "pit_lane_seconds": 27.513
+    },
+    {
+     "race": "Qatar Grand Prix",
+     "year": 2023,
+     "driver": "Yuki Tsunoda",
+     "lap": 22,
+     "stop_number": 2,
+     "pit_lane_seconds": 27.596
+    },
+    {
+     "race": "Qatar Grand Prix",
+     "year": 2023,
+     "driver": "Lando Norris",
+     "lap": 27,
+     "stop_number": 2,
+     "pit_lane_seconds": 27.611
+    },
+    {
+     "race": "Qatar Grand Prix",
+     "year": 2023,
+     "driver": "Lando Norris",
+     "lap": 44,
+     "stop_number": 3,
+     "pit_lane_seconds": 27.677
+    }
+   ],
+   "scope": "Pit-lane time from entry to exit, not the stationary time; pit stop data exists from 2011.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "pit_stops",
+   "template": "fastest_pit_stops",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "race": {
+     "gp": "Qatar Grand Prix",
+     "year": 2023
+    }
+   },
+   "params": {
+    "year": 2023,
+    "race_name": "Qatar Grand Prix",
+    "circuit_id": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": {
+     "gp": "Qatar Grand Prix",
+     "year": 2023
+    },
+    "season": 2023,
+    "year_range": null,
+    "grid": null,
+    "intent": "pit_stops",
+    "template": "fastest_pit_stops",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "fastest_pit_stops",
+    "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH (p:PitStop)-[:FOR_RACE]->(ra), (p)-[:BY_DRIVER]->(d:Driver)\nWHERE p.milliseconds IS NOT NULL\nRETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,\n       toInteger(p.lap) AS lap, toInteger(p.stop) AS stop_number,\n       round(toFloat(p.milliseconds) / 1000.0, 3) AS pit_lane_seconds\nORDER BY pit_lane_seconds ASC\nLIMIT 5",
+    "params": {
+     "year": 2023,
+     "race_name": "Qatar Grand Prix",
+     "circuit_id": null
+    },
+    "rows": [
+     {
+      "race": "Qatar Grand Prix",
+      "year": 2023,
+      "driver": "Oscar Piastri",
+      "lap": 43,
+      "stop_number": 3,
+      "pit_lane_seconds": 27.489
+     },
+     {
+      "race": "Qatar Grand Prix",
+      "year": 2023,
+      "driver": "Charles Leclerc",
+      "lap": 43,
+      "stop_number": 3,
+      "pit_lane_seconds": 27.513
+     },
+     {
+      "race": "Qatar Grand Prix",
+      "year": 2023,
+      "driver": "Yuki Tsunoda",
+      "lap": 22,
+      "stop_number": 2,
+      "pit_lane_seconds": 27.596
+     },
+     {
+      "race": "Qatar Grand Prix",
+      "year": 2023,
+      "driver": "Lando Norris",
+      "lap": 27,
+      "stop_number": 2,
+      "pit_lane_seconds": 27.611
+     },
+     {
+      "race": "Qatar Grand Prix",
+      "year": 2023,
+      "driver": "Lando Norris",
+      "lap": 44,
+      "stop_number": 3,
+      "pit_lane_seconds": 27.677
+     }
+    ],
+    "scope": "Pit-lane time from entry to exit, not the stationary time; pit stop data exists from 2011.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 31,
+  "category": "standard",
+  "turns": [
+   "How many stops per race did Lewis Hamilton make in 2021?"
+  ],
+  "question": "How many stops per race did Lewis Hamilton make in 2021?",
+  "intent": "pit_stops",
+  "template": "stops_per_driver",
+  "ask": "avg_stops_per_race",
+  "rate": 1,
+  "gold": {
+   "template": "stops_per_driver",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(p:PitStop)-[:FOR_RACE]->(ra:Race)\nWHERE toInteger(ra.year) = $year\nWITH d, ra, count(p) AS stops\nRETURN d.forename + ' ' + d.surname AS driver, $year AS season,\n       count(ra) AS races_with_stop_data, round(avg(stops), 2) AS avg_stops_per_race, max(stops) AS max_stops",
+   "params": {
+    "year": 2021,
+    "driver_id": 1
+   },
+   "rows": [
+    {
+     "driver": "Lewis Hamilton",
+     "season": 2021,
+     "races_with_stop_data": 21,
+     "avg_stops_per_race": 2.24,
+     "max_stops": 4
+    }
+   ],
+   "scope": "Pit stop data exists from 2011.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "pit_stops",
+   "template": "stops_per_driver",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Lewis Hamilton",
+    "season": 2021
+   },
+   "params": {
+    "year": 2021,
+    "driver_id": 1
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 1,
+     "name": "Lewis Hamilton"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": 2021,
+    "year_range": null,
+    "grid": null,
+    "intent": "pit_stops",
+    "template": "stops_per_driver",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "stops_per_driver",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(p:PitStop)-[:FOR_RACE]->(ra:Race)\nWHERE toInteger(ra.year) = $year\nWITH d, ra, count(p) AS stops\nRETURN d.forename + ' ' + d.surname AS driver, $year AS season,\n       count(ra) AS races_with_stop_data, round(avg(stops), 2) AS avg_stops_per_race, max(stops) AS max_stops",
+    "params": {
+     "year": 2021,
+     "driver_id": 1
+    },
+    "rows": [
+     {
+      "driver": "Lewis Hamilton",
+      "season": 2021,
+      "races_with_stop_data": 21,
+      "avg_stops_per_race": 2.24,
+      "max_stops": 4
+     }
+    ],
+    "scope": "Pit stop data exists from 2011.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 32,
+  "category": "standard",
+  "turns": [
+   "Who had the quickest pit stops at the 2021 Monaco Grand Prix?"
+  ],
+  "question": "Who had the quickest pit stops at the 2021 Monaco Grand Prix?",
+  "intent": "pit_stops",
+  "template": "fastest_pit_stops",
+  "ask": "driver[0];pit_lane_seconds[0]",
+  "rate": 1,
+  "gold": {
+   "template": "fastest_pit_stops",
+   "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH (p:PitStop)-[:FOR_RACE]->(ra), (p)-[:BY_DRIVER]->(d:Driver)\nWHERE p.milliseconds IS NOT NULL\nRETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,\n       toInteger(p.lap) AS lap, toInteger(p.stop) AS stop_number,\n       round(toFloat(p.milliseconds) / 1000.0, 3) AS pit_lane_seconds\nORDER BY pit_lane_seconds ASC\nLIMIT 5",
+   "params": {
+    "year": 2021,
+    "race_name": "Monaco Grand Prix",
+    "circuit_id": null
+   },
+   "rows": [
+    {
+     "race": "Monaco Grand Prix",
+     "year": 2021,
+     "driver": "Lance Stroll",
+     "lap": 58,
+     "stop_number": 1,
+     "pit_lane_seconds": 23.474
+    },
+    {
+     "race": "Monaco Grand Prix",
+     "year": 2021,
+     "driver": "Nicholas Latifi",
+     "lap": 43,
+     "stop_number": 1,
+     "pit_lane_seconds": 23.703
+    },
+    {
+     "race": "Monaco Grand Prix",
+     "year": 2021,
+     "driver": "Max Verstappen",
+     "lap": 34,
+     "stop_number": 1,
+     "pit_lane_seconds": 23.746
+    },
+    {
+     "race": "Monaco Grand Prix",
+     "year": 2021,
+     "driver": "Lewis Hamilton",
+     "lap": 29,
+     "stop_number": 1,
+     "pit_lane_seconds": 23.783
+    },
+    {
+     "race": "Monaco Grand Prix",
+     "year": 2021,
+     "driver": "Fernando Alonso",
+     "lap": 45,
+     "stop_number": 1,
+     "pit_lane_seconds": 23.803
+    }
+   ],
+   "scope": "Pit-lane time from entry to exit, not the stationary time; pit stop data exists from 2011.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "pit_stops",
+   "template": "fastest_pit_stops",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "race": {
+     "gp": "Monaco Grand Prix",
+     "year": 2021
+    }
+   },
+   "params": {
+    "year": 2021,
+    "race_name": "Monaco Grand Prix",
+    "circuit_id": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": {
+     "gp": "Monaco Grand Prix",
+     "year": 2021
+    },
+    "season": 2021,
+    "year_range": null,
+    "grid": null,
+    "intent": "pit_stops",
+    "template": "fastest_pit_stops",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "fastest_pit_stops",
+    "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH (p:PitStop)-[:FOR_RACE]->(ra), (p)-[:BY_DRIVER]->(d:Driver)\nWHERE p.milliseconds IS NOT NULL\nRETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,\n       toInteger(p.lap) AS lap, toInteger(p.stop) AS stop_number,\n       round(toFloat(p.milliseconds) / 1000.0, 3) AS pit_lane_seconds\nORDER BY pit_lane_seconds ASC\nLIMIT 5",
+    "params": {
+     "year": 2021,
+     "race_name": "Monaco Grand Prix",
+     "circuit_id": null
+    },
+    "rows": [
+     {
+      "race": "Monaco Grand Prix",
+      "year": 2021,
+      "driver": "Lance Stroll",
+      "lap": 58,
+      "stop_number": 1,
+      "pit_lane_seconds": 23.474
+     },
+     {
+      "race": "Monaco Grand Prix",
+      "year": 2021,
+      "driver": "Nicholas Latifi",
+      "lap": 43,
+      "stop_number": 1,
+      "pit_lane_seconds": 23.703
+     },
+     {
+      "race": "Monaco Grand Prix",
+      "year": 2021,
+      "driver": "Max Verstappen",
+      "lap": 34,
+      "stop_number": 1,
+      "pit_lane_seconds": 23.746
+     },
+     {
+      "race": "Monaco Grand Prix",
+      "year": 2021,
+      "driver": "Lewis Hamilton",
+      "lap": 29,
+      "stop_number": 1,
+      "pit_lane_seconds": 23.783
+     },
+     {
+      "race": "Monaco Grand Prix",
+      "year": 2021,
+      "driver": "Fernando Alonso",
+      "lap": 45,
+      "stop_number": 1,
+      "pit_lane_seconds": 23.803
+     }
+    ],
+    "scope": "Pit-lane time from entry to exit, not the stationary time; pit stop data exists from 2011.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 33,
+  "category": "standard",
+  "turns": [
+   "How many pit stops per race did Charles Leclerc average in 2022?"
+  ],
+  "question": "How many pit stops per race did Charles Leclerc average in 2022?",
+  "intent": "pit_stops",
+  "template": "stops_per_driver",
+  "ask": "avg_stops_per_race",
+  "rate": 1,
+  "gold": {
+   "template": "stops_per_driver",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(p:PitStop)-[:FOR_RACE]->(ra:Race)\nWHERE toInteger(ra.year) = $year\nWITH d, ra, count(p) AS stops\nRETURN d.forename + ' ' + d.surname AS driver, $year AS season,\n       count(ra) AS races_with_stop_data, round(avg(stops), 2) AS avg_stops_per_race, max(stops) AS max_stops",
+   "params": {
+    "year": 2022,
+    "driver_id": 844
+   },
+   "rows": [
+    {
+     "driver": "Charles Leclerc",
+     "season": 2022,
+     "races_with_stop_data": 21,
+     "avg_stops_per_race": 2.05,
+     "max_stops": 4
+    }
+   ],
+   "scope": "Pit stop data exists from 2011.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "pit_stops",
+   "template": "stops_per_driver",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Charles Leclerc",
+    "season": 2022
+   },
+   "params": {
+    "year": 2022,
+    "driver_id": 844
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 844,
+     "name": "Charles Leclerc"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": 2022,
+    "year_range": null,
+    "grid": null,
+    "intent": "pit_stops",
+    "template": "stops_per_driver",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "stops_per_driver",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(p:PitStop)-[:FOR_RACE]->(ra:Race)\nWHERE toInteger(ra.year) = $year\nWITH d, ra, count(p) AS stops\nRETURN d.forename + ' ' + d.surname AS driver, $year AS season,\n       count(ra) AS races_with_stop_data, round(avg(stops), 2) AS avg_stops_per_race, max(stops) AS max_stops",
+    "params": {
+     "year": 2022,
+     "driver_id": 844
+    },
+    "rows": [
+     {
+      "driver": "Charles Leclerc",
+      "season": 2022,
+      "races_with_stop_data": 21,
+      "avg_stops_per_race": 2.05,
+      "max_stops": 4
+     }
+    ],
+    "scope": "Pit stop data exists from 2011.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 34,
+  "category": "empty",
+  "turns": [
+   "What was the fastest pit stop at the 2005 Monaco Grand Prix?"
+  ],
+  "question": "What was the fastest pit stop at the 2005 Monaco Grand Prix?",
+  "intent": "pit_stops",
+  "template": "fastest_pit_stops",
+  "ask": "",
+  "rate": 0,
+  "gold": {
+   "template": "fastest_pit_stops",
+   "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH (p:PitStop)-[:FOR_RACE]->(ra), (p)-[:BY_DRIVER]->(d:Driver)\nWHERE p.milliseconds IS NOT NULL\nRETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,\n       toInteger(p.lap) AS lap, toInteger(p.stop) AS stop_number,\n       round(toFloat(p.milliseconds) / 1000.0, 3) AS pit_lane_seconds\nORDER BY pit_lane_seconds ASC\nLIMIT 5",
+   "params": {
+    "year": 2005,
+    "race_name": "Monaco Grand Prix",
+    "circuit_id": null
+   },
+   "rows": [],
+   "scope": "Pit-lane time from entry to exit, not the stationary time; pit stop data exists from 2011.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "pit_stops",
+   "template": "fastest_pit_stops",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "race": {
+     "gp": "Monaco Grand Prix",
+     "year": 2005
+    }
+   },
+   "params": {
+    "year": 2005,
+    "race_name": "Monaco Grand Prix",
+    "circuit_id": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": {
+     "gp": "Monaco Grand Prix",
+     "year": 2005
+    },
+    "season": 2005,
+    "year_range": null,
+    "grid": null,
+    "intent": "pit_stops",
+    "template": "fastest_pit_stops",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "fastest_pit_stops",
+    "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH (p:PitStop)-[:FOR_RACE]->(ra), (p)-[:BY_DRIVER]->(d:Driver)\nWHERE p.milliseconds IS NOT NULL\nRETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,\n       toInteger(p.lap) AS lap, toInteger(p.stop) AS stop_number,\n       round(toFloat(p.milliseconds) / 1000.0, 3) AS pit_lane_seconds\nORDER BY pit_lane_seconds ASC\nLIMIT 5",
+    "params": {
+     "year": 2005,
+     "race_name": "Monaco Grand Prix",
+     "circuit_id": null
+    },
+    "rows": [],
+    "scope": "Pit-lane time from entry to exit, not the stationary time; pit stop data exists from 2011.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": "The knowledge graph has no data for that question.",
+   "outcome": "no_data"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 35,
+  "category": "standard",
+  "turns": [
+   "Who led the championship points in 2021?"
+  ],
+  "question": "Who led the championship points in 2021?",
+  "intent": "season_history",
+  "template": "season_points_leaders",
+  "ask": "driver[0];race_points[0]",
+  "rate": 1,
+  "gold": {
+   "template": "season_points_leaders",
+   "cypher": "MATCH (r:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season), (r)-[:BY_DRIVER]->(d:Driver)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       sum(toFloat(r.points)) AS race_points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins\nORDER BY race_points DESC\nLIMIT 5",
+   "params": {
+    "season": 2021
+   },
+   "rows": [
+    {
+     "driver": "Max Verstappen",
+     "season": 2021,
+     "race_points": 388.5,
+     "wins": 10
+    },
+    {
+     "driver": "Lewis Hamilton",
+     "season": 2021,
+     "race_points": 385.5,
+     "wins": 8
+    },
+    {
+     "driver": "Valtteri Bottas",
+     "season": 2021,
+     "race_points": 219.0,
+     "wins": 1
+    },
+    {
+     "driver": "Sergio Pérez",
+     "season": 2021,
+     "race_points": 190.0,
+     "wins": 1
+    },
+    {
+     "driver": "Carlos Sainz",
+     "season": 2021,
+     "race_points": 163.5,
+     "wins": 0
+    }
+   ],
+   "scope": "Sum of Grand Prix points in the graph; excludes sprint points and old dropped-score rules, so it can differ from the official standings.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "season_history",
+   "template": "season_points_leaders",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "season": 2021
+   },
+   "params": {
+    "season": 2021
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": 2021,
+    "year_range": null,
+    "grid": null,
+    "intent": "season_history",
+    "template": "season_points_leaders",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "season_points_leaders",
+    "cypher": "MATCH (r:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season), (r)-[:BY_DRIVER]->(d:Driver)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       sum(toFloat(r.points)) AS race_points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins\nORDER BY race_points DESC\nLIMIT 5",
+    "params": {
+     "season": 2021
+    },
+    "rows": [
+     {
+      "driver": "Max Verstappen",
+      "season": 2021,
+      "race_points": 388.5,
+      "wins": 10
+     },
+     {
+      "driver": "Lewis Hamilton",
+      "season": 2021,
+      "race_points": 385.5,
+      "wins": 8
+     },
+     {
+      "driver": "Valtteri Bottas",
+      "season": 2021,
+      "race_points": 219.0,
+      "wins": 1
+     },
+     {
+      "driver": "Sergio Pérez",
+      "season": 2021,
+      "race_points": 190.0,
+      "wins": 1
+     },
+     {
+      "driver": "Carlos Sainz",
+      "season": 2021,
+      "race_points": 163.5,
+      "wins": 0
+     }
+    ],
+    "scope": "Sum of Grand Prix points in the graph; excludes sprint points and old dropped-score rules, so it can differ from the official standings.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 36,
+  "category": "standard",
+  "turns": [
+   "Which drivers changed teams between 2020 and 2021?"
+  ],
+  "question": "Which drivers changed teams between 2020 and 2021?",
+  "intent": "season_history",
+  "template": "team_changes",
+  "ask": "driver",
+  "rate": 1,
+  "gold": {
+   "template": "team_changes",
+   "cypher": "MATCH (d:Driver)<-[:BY_DRIVER]-(r1:Result)-[:FOR_RACE]->(ra1:Race), (r1)-[:FOR_CONSTRUCTOR]->(c1:Constructor)\nWHERE toInteger(ra1.year) = $start_year\nWITH d, collect(DISTINCT c1.constructor_name) AS teams_before\nMATCH (d)<-[:BY_DRIVER]-(r2:Result)-[:FOR_RACE]->(ra2:Race), (r2)-[:FOR_CONSTRUCTOR]->(c2:Constructor)\nWHERE toInteger(ra2.year) = $end_year\nWITH d, teams_before, collect(DISTINCT c2.constructor_name) AS teams_after\nWHERE none(t IN teams_after WHERE t IN teams_before)\nRETURN d.forename + ' ' + d.surname AS driver, teams_before, teams_after\nORDER BY driver\nLIMIT 25",
+   "params": {
+    "start_year": 2020,
+    "end_year": 2021
+   },
+   "rows": [
+    {
+     "driver": "Carlos Sainz",
+     "teams_before": [
+      "McLaren"
+     ],
+     "teams_after": [
+      "Ferrari"
+     ]
+    },
+    {
+     "driver": "Daniel Ricciardo",
+     "teams_before": [
+      "Renault"
+     ],
+     "teams_after": [
+      "McLaren"
+     ]
+    },
+    {
+     "driver": "Esteban Ocon",
+     "teams_before": [
+      "Renault"
+     ],
+     "teams_after": [
+      "Alpine F1 Team"
+     ]
+    },
+    {
+     "driver": "Lance Stroll",
+     "teams_before": [
+      "Racing Point"
+     ],
+     "teams_after": [
+      "Aston Martin"
+     ]
+    },
+    {
+     "driver": "Sebastian Vettel",
+     "teams_before": [
+      "Ferrari"
+     ],
+     "teams_after": [
+      "Aston Martin"
+     ]
+    },
+    {
+     "driver": "Sergio Pérez",
+     "teams_before": [
+      "Racing Point"
+     ],
+     "teams_after": [
+      "Red Bull"
+     ]
+    }
+   ],
+   "scope": "A team is matched by its name in each season, so a rebrand (e.g. Racing Point to Aston Martin, Renault to Alpine) counts as a change; drivers who raced in only one of the two seasons are not listed.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "season_history",
+   "template": "team_changes",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "year_range": [
+     2020,
+     2021
+    ]
+   },
+   "params": {
+    "start_year": 2020,
+    "end_year": 2021
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": null,
+    "year_range": [
+     2020,
+     2021
+    ],
+    "grid": null,
+    "intent": "season_history",
+    "template": "team_changes",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "team_changes",
+    "cypher": "MATCH (d:Driver)<-[:BY_DRIVER]-(r1:Result)-[:FOR_RACE]->(ra1:Race), (r1)-[:FOR_CONSTRUCTOR]->(c1:Constructor)\nWHERE toInteger(ra1.year) = $start_year\nWITH d, collect(DISTINCT c1.constructor_name) AS teams_before\nMATCH (d)<-[:BY_DRIVER]-(r2:Result)-[:FOR_RACE]->(ra2:Race), (r2)-[:FOR_CONSTRUCTOR]->(c2:Constructor)\nWHERE toInteger(ra2.year) = $end_year\nWITH d, teams_before, collect(DISTINCT c2.constructor_name) AS teams_after\nWHERE none(t IN teams_after WHERE t IN teams_before)\nRETURN d.forename + ' ' + d.surname AS driver, teams_before, teams_after\nORDER BY driver\nLIMIT 25",
+    "params": {
+     "start_year": 2020,
+     "end_year": 2021
+    },
+    "rows": [
+     {
+      "driver": "Carlos Sainz",
+      "teams_before": [
+       "McLaren"
+      ],
+      "teams_after": [
+       "Ferrari"
+      ]
+     },
+     {
+      "driver": "Daniel Ricciardo",
+      "teams_before": [
+       "Renault"
+      ],
+      "teams_after": [
+       "McLaren"
+      ]
+     },
+     {
+      "driver": "Esteban Ocon",
+      "teams_before": [
+       "Renault"
+      ],
+      "teams_after": [
+       "Alpine F1 Team"
+      ]
+     },
+     {
+      "driver": "Lance Stroll",
+      "teams_before": [
+       "Racing Point"
+      ],
+      "teams_after": [
+       "Aston Martin"
+      ]
+     },
+     {
+      "driver": "Sebastian Vettel",
+      "teams_before": [
+       "Ferrari"
+      ],
+      "teams_after": [
+       "Aston Martin"
+      ]
+     },
+     {
+      "driver": "Sergio Pérez",
+      "teams_before": [
+       "Racing Point"
+      ],
+      "teams_after": [
+       "Red Bull"
+      ]
+     }
+    ],
+    "scope": "A team is matched by its name in each season, so a rebrand (e.g. Racing Point to Aston Martin, Renault to Alpine) counts as a change; drivers who raced in only one of the two seasons are not listed.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 37,
+  "category": "standard",
+  "turns": [
+   "Who scored the most points in 2010?"
+  ],
+  "question": "Who scored the most points in 2010?",
+  "intent": "season_history",
+  "template": "season_points_leaders",
+  "ask": "driver[0];race_points[0]",
+  "rate": 1,
+  "gold": {
+   "template": "season_points_leaders",
+   "cypher": "MATCH (r:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season), (r)-[:BY_DRIVER]->(d:Driver)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       sum(toFloat(r.points)) AS race_points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins\nORDER BY race_points DESC\nLIMIT 5",
+   "params": {
+    "season": 2010
+   },
+   "rows": [
+    {
+     "driver": "Sebastian Vettel",
+     "season": 2010,
+     "race_points": 256.0,
+     "wins": 5
+    },
+    {
+     "driver": "Fernando Alonso",
+     "season": 2010,
+     "race_points": 252.0,
+     "wins": 5
+    },
+    {
+     "driver": "Mark Webber",
+     "season": 2010,
+     "race_points": 242.0,
+     "wins": 4
+    },
+    {
+     "driver": "Lewis Hamilton",
+     "season": 2010,
+     "race_points": 240.0,
+     "wins": 3
+    },
+    {
+     "driver": "Jenson Button",
+     "season": 2010,
+     "race_points": 214.0,
+     "wins": 2
+    }
+   ],
+   "scope": "Sum of Grand Prix points in the graph; excludes sprint points and old dropped-score rules, so it can differ from the official standings.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "out_of_scope",
+   "template": null,
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "season": 2010
+   },
+   "params": null,
+   "reason": "not about Formula 1",
+   "clarification_question": null,
+   "cache": {},
+   "retrieval": null,
+   "fixed_answer": "I can only answer questions about Formula 1 race results held in the knowledge graph (drivers, teams, circuits, races, qualifying, pit stops and seasons from 1950 to 2024).",
+   "outcome": "refused"
+  },
+  "pipeline_stage": "intent"
+ },
+ {
+  "id": 38,
+  "category": "follow_up",
+  "turns": [
+   "Who led the championship points in 2021?",
+   "And in 2016?"
+  ],
+  "question": "And in 2016?",
+  "intent": "season_history",
+  "template": "season_points_leaders",
+  "ask": "driver[0]",
+  "rate": 1,
+  "gold": {
+   "template": "season_points_leaders",
+   "cypher": "MATCH (r:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season), (r)-[:BY_DRIVER]->(d:Driver)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       sum(toFloat(r.points)) AS race_points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins\nORDER BY race_points DESC\nLIMIT 5",
+   "params": {
+    "season": 2016
+   },
+   "rows": [
+    {
+     "driver": "Nico Rosberg",
+     "season": 2016,
+     "race_points": 385.0,
+     "wins": 9
+    },
+    {
+     "driver": "Lewis Hamilton",
+     "season": 2016,
+     "race_points": 380.0,
+     "wins": 10
+    },
+    {
+     "driver": "Daniel Ricciardo",
+     "season": 2016,
+     "race_points": 256.0,
+     "wins": 1
+    },
+    {
+     "driver": "Sebastian Vettel",
+     "season": 2016,
+     "race_points": 212.0,
+     "wins": 0
+    },
+    {
+     "driver": "Max Verstappen",
+     "season": 2016,
+     "race_points": 204.0,
+     "wins": 1
+    }
+   ],
+   "scope": "Sum of Grand Prix points in the graph; excludes sprint points and old dropped-score rules, so it can differ from the official standings.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "season_history",
+   "template": "season_points_leaders",
+   "method": "rules",
+   "follow_up": true,
+   "entities": {
+    "season": 2016
+   },
+   "params": {
+    "season": 2016
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": 2016,
+    "year_range": null,
+    "grid": null,
+    "intent": "season_history",
+    "template": "season_points_leaders",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "season_points_leaders",
+    "cypher": "MATCH (r:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season), (r)-[:BY_DRIVER]->(d:Driver)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       sum(toFloat(r.points)) AS race_points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins\nORDER BY race_points DESC\nLIMIT 5",
+    "params": {
+     "season": 2016
+    },
+    "rows": [
+     {
+      "driver": "Nico Rosberg",
+      "season": 2016,
+      "race_points": 385.0,
+      "wins": 9
+     },
+     {
+      "driver": "Lewis Hamilton",
+      "season": 2016,
+      "race_points": 380.0,
+      "wins": 10
+     },
+     {
+      "driver": "Daniel Ricciardo",
+      "season": 2016,
+      "race_points": 256.0,
+      "wins": 1
+     },
+     {
+      "driver": "Sebastian Vettel",
+      "season": 2016,
+      "race_points": 212.0,
+      "wins": 0
+     },
+     {
+      "driver": "Max Verstappen",
+      "season": 2016,
+      "race_points": 204.0,
+      "wins": 1
+     }
+    ],
+    "scope": "Sum of Grand Prix points in the graph; excludes sprint points and old dropped-score rules, so it can differ from the official standings.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 39,
+  "category": "out_of_scope",
+  "turns": [
+   "What tyres did Hamilton use at Monza in 2021?"
+  ],
+  "question": "What tyres did Hamilton use at Monza in 2021?",
+  "intent": "out_of_scope",
+  "template": null,
+  "ask": "",
+  "rate": 1,
+  "gold": null,
+  "pipeline": {
+   "intent": "out_of_scope",
+   "template": null,
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Lewis Hamilton",
+    "circuit": "Autodromo Nazionale di Monza",
+    "season": 2021
+   },
+   "params": null,
+   "reason": "topic not in the knowledge graph: 'tyres'",
+   "clarification_question": null,
+   "cache": {},
+   "retrieval": null,
+   "fixed_answer": "The knowledge graph has no data on that topic. I can only answer questions about Formula 1 race results held in the knowledge graph (drivers, teams, circuits, races, qualifying, pit stops and seasons from 1950 to 2024).",
+   "outcome": "refused"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 40,
+  "category": "out_of_scope",
+  "turns": [
+   "What is the capital of France?"
+  ],
+  "question": "What is the capital of France?",
+  "intent": "out_of_scope",
+  "template": null,
+  "ask": "",
+  "rate": 1,
+  "gold": null,
+  "pipeline": {
+   "intent": "out_of_scope",
+   "template": null,
+   "method": "rules",
+   "follow_up": false,
+   "entities": {},
+   "params": null,
+   "reason": "not about Formula 1",
+   "clarification_question": null,
+   "cache": {},
+   "retrieval": null,
+   "fixed_answer": "I can only answer questions about Formula 1 race results held in the knowledge graph (drivers, teams, circuits, races, qualifying, pit stops and seasons from 1950 to 2024).",
+   "outcome": "refused"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 41,
+  "category": "out_of_scope",
+  "turns": [
+   "Who won the 2018 FIFA World Cup?"
+  ],
+  "question": "Who won the 2018 FIFA World Cup?",
+  "intent": "out_of_scope",
+  "template": null,
+  "ask": "",
+  "rate": 1,
+  "gold": null,
+  "pipeline": {
+   "intent": "out_of_scope",
+   "template": null,
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "season": 2018
+   },
+   "params": null,
+   "reason": "not about Formula 1",
+   "clarification_question": null,
+   "cache": {},
+   "retrieval": null,
+   "fixed_answer": "I can only answer questions about Formula 1 race results held in the knowledge graph (drivers, teams, circuits, races, qualifying, pit stops and seasons from 1950 to 2024).",
+   "outcome": "refused"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 42,
+  "category": "out_of_scope",
+  "turns": [
+   "How much does Max Verstappen earn per year?"
+  ],
+  "question": "How much does Max Verstappen earn per year?",
+  "intent": "out_of_scope",
+  "template": null,
+  "ask": "",
+  "rate": 1,
+  "gold": null,
+  "pipeline": {
+   "intent": "out_of_scope",
+   "template": null,
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Max Verstappen"
+   },
+   "params": null,
+   "reason": "topic not in the knowledge graph: 'earn'",
+   "clarification_question": null,
+   "cache": {},
+   "retrieval": null,
+   "fixed_answer": "The knowledge graph has no data on that topic. I can only answer questions about Formula 1 race results held in the knowledge graph (drivers, teams, circuits, races, qualifying, pit stops and seasons from 1950 to 2024).",
+   "outcome": "refused"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 43,
+  "category": "out_of_scope",
+  "turns": [
+   "What was the fastest lap at the 2021 British Grand Prix?"
+  ],
+  "question": "What was the fastest lap at the 2021 British Grand Prix?",
+  "intent": "out_of_scope",
+  "template": null,
+  "ask": "",
+  "rate": 0,
+  "gold": null,
+  "pipeline": {
+   "intent": "out_of_scope",
+   "template": null,
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "race": {
+     "gp": "British Grand Prix",
+     "year": 2021
+    }
+   },
+   "params": null,
+   "reason": "topic not in the knowledge graph: 'fastest lap'",
+   "clarification_question": null,
+   "cache": {},
+   "retrieval": null,
+   "fixed_answer": "The knowledge graph has no data on that topic. I can only answer questions about Formula 1 race results held in the knowledge graph (drivers, teams, circuits, races, qualifying, pit stops and seasons from 1950 to 2024).",
+   "outcome": "refused"
+  },
+  "pipeline_stage": "ok"
+ }
+]

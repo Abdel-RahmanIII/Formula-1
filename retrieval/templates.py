@@ -305,4 +305,9 @@ MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)
 RETURN ra.raceId AS id, ra.name AS name, toInteger(ra.year) AS year, toString(ra.date) AS date, c.circuitId AS circuit_id
 ORDER BY date
 """,
+    # connection check for the app header (no user input)
+    "graph_status": """
+MATCH (r:Result)
+RETURN count(r) AS results
+""",
 }

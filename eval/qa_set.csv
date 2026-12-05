@@ -1,0 +1,44 @@
+id,category,turns,intent,template,gold_params,ask,rate
+1,standard,How many podiums did Charles Leclerc get in 2022?,driver_season_stats,driver_season_stats,"{""driver_id"": ""Charles Leclerc"", ""season"": 2022}",podiums,1
+2,standard,What was Fernando Alonso's points total in 2023?,driver_season_stats,driver_season_stats,"{""driver_id"": ""Fernando Alonso"", ""season"": 2023}",points,1
+3,follow_up,How many wins did Max Verstappen have in 2023? || And in 2021?,driver_season_stats,driver_season_stats,"{""driver_id"": ""Max Verstappen"", ""season"": 2021}",wins,1
+4,ambiguous,How many points did Schumacher score in 2004? || Michael,driver_season_stats,driver_season_stats,"{""driver_id"": ""Michael Schumacher"", ""season"": 2004}",points,1
+5,empty,How many points did Lando Norris score in 2015?,driver_season_stats,driver_season_stats,"{""driver_id"": ""Lando Norris"", ""season"": 2015}",,0
+6,standard,How many wins did Lewis Hamilton have at Silverstone before 2020?,driver_circuit_record,driver_circuit_record,"{""driver_id"": ""Lewis Hamilton"", ""circuit_id"": ""Silverstone"", ""start_year"": 1950, ""end_year"": 2019}",wins,1
+7,standard,What is Sebastian Vettel's record at Suzuka?,driver_circuit_record,driver_circuit_record,"{""driver_id"": ""Sebastian Vettel"", ""circuit_id"": ""Suzuka""}",starts;wins;podiums,1
+8,standard,How many podiums has Fernando Alonso had at the Hungaroring?,driver_circuit_record,driver_circuit_record,"{""driver_id"": ""Fernando Alonso"", ""circuit_id"": ""Hungaroring""}",podiums,1
+9,follow_up,How many wins did Michael Schumacher have at Spa? || And at Monza?,driver_circuit_record,driver_circuit_record,"{""driver_id"": ""Michael Schumacher"", ""circuit_id"": ""Monza""}",wins,1
+10,ambiguous,How many wins did Hamilton have at Silverstone before 2020? || Lewis,driver_circuit_record,driver_circuit_record,"{""driver_id"": ""Lewis Hamilton"", ""circuit_id"": ""Silverstone"", ""start_year"": 1950, ""end_year"": 2019}",wins,0
+11,standard,How reliable was Williams between 2014 and 2021?,constructor_performance,constructor_performance,"{""constructor_id"": ""Williams"", ""start_year"": 2014, ""end_year"": 2021}",finish_rate_pct,1
+12,standard,How many wins did Ferrari get from 2000 to 2004?,constructor_performance,constructor_performance,"{""constructor_id"": ""Ferrari"", ""start_year"": 2000, ""end_year"": 2004}",wins,1
+13,standard,How many points did McLaren score between 2010 and 2012?,constructor_performance,constructor_performance,"{""constructor_id"": ""McLaren"", ""start_year"": 2010, ""end_year"": 2012}",points,1
+14,follow_up,How reliable was Red Bull between 2010 and 2013? || And Mercedes?,constructor_performance,constructor_performance,"{""constructor_id"": ""Mercedes"", ""start_year"": 2010, ""end_year"": 2013}",finish_rate_pct,1
+15,standard,"Who finished ahead more often, Norris or Ricciardo at McLaren?",head_to_head,head_to_head,"{""driver_a"": ""Lando Norris"", ""driver_b"": ""Daniel Ricciardo"", ""constructor_id"": ""McLaren""}",a_ahead;b_ahead,1
+16,standard,Verstappen vs Hamilton in 2021,head_to_head,head_to_head,"{""driver_a"": ""Max Verstappen"", ""driver_b"": ""Lewis Hamilton"", ""start_year"": 2021, ""end_year"": 2021}",a_ahead;b_ahead,1
+17,standard,How often did Alonso beat Massa when they were teammates at Ferrari?,head_to_head,head_to_head,"{""driver_a"": ""Fernando Alonso"", ""driver_b"": ""Felipe Massa"", ""constructor_id"": ""Ferrari""}",a_ahead,1
+18,standard,Compare Sebastian Vettel and Mark Webber at Red Bull,head_to_head,head_to_head,"{""driver_a"": ""Sebastian Vettel"", ""driver_b"": ""Mark Webber"", ""constructor_id"": ""Red Bull""}",a_ahead;b_ahead,1
+19,empty,Juan Manuel Fangio versus Max Verstappen head to head,head_to_head,head_to_head,"{""driver_a"": ""Juan Fangio"", ""driver_b"": ""Max Verstappen""}",,0
+20,standard,Who won the 2019 German Grand Prix?,race_circuit_facts,race_podium,"{""race_name"": ""German Grand Prix"", ""year"": 2019}",driver[position=1],1
+21,standard,Who was on the podium at the 2021 Abu Dhabi Grand Prix?,race_circuit_facts,race_podium,"{""race_name"": ""Abu Dhabi Grand Prix"", ""year"": 2021}",driver,1
+22,standard,Where is Monza and how many races were held there?,race_circuit_facts,circuit_facts,"{""circuit_id"": ""Monza""}",location;country;races_held,1
+23,follow_up,Who won the 2019 German Grand Prix? || And in 2018?,race_circuit_facts,race_podium,"{""race_name"": ""German Grand Prix"", ""year"": 2018}",driver[position=1],1
+24,ambiguous,Who won the Brazilian Grand Prix in 2022?,race_circuit_facts,race_podium,"{""race_name"": ""São Paulo Grand Prix"", ""year"": 2022}",driver[position=1],0
+25,standard,Which driver gained the most places from the grid at Monza in 2021?,qualifying_grid,grid_gains_in_race,"{""race_name"": ""Italian Grand Prix"", ""year"": 2021}",driver[0];places_gained[0],1
+26,standard,How many pole positions did Max Verstappen get in 2023?,qualifying_grid,driver_qualifying_record,"{""driver_id"": ""Max Verstappen"", ""start_year"": 2023, ""end_year"": 2023}",pole_positions,1
+27,follow_up,How many pole positions did Max Verstappen get in 2023? || And in 2022?,qualifying_grid,driver_qualifying_record,"{""driver_id"": ""Max Verstappen"", ""start_year"": 2022, ""end_year"": 2022}",pole_positions,1
+28,standard,How many times did Fernando Alonso reach Q3 between 2015 and 2018?,qualifying_grid,driver_qualifying_record,"{""driver_id"": ""Fernando Alonso"", ""start_year"": 2015, ""end_year"": 2018}",q3_appearances,1
+29,empty,How many pole positions did Juan Manuel Fangio take?,qualifying_grid,driver_qualifying_record,"{""driver_id"": ""Juan Fangio""}",,0
+30,standard,What was the fastest pit stop at the 2023 Qatar Grand Prix?,pit_stops,fastest_pit_stops,"{""race_name"": ""Qatar Grand Prix"", ""year"": 2023}",driver[0];pit_lane_seconds[0],1
+31,standard,How many stops per race did Lewis Hamilton make in 2021?,pit_stops,stops_per_driver,"{""driver_id"": ""Lewis Hamilton"", ""year"": 2021}",avg_stops_per_race,1
+32,standard,Who had the quickest pit stops at the 2021 Monaco Grand Prix?,pit_stops,fastest_pit_stops,"{""race_name"": ""Monaco Grand Prix"", ""year"": 2021}",driver[0];pit_lane_seconds[0],1
+33,standard,How many pit stops per race did Charles Leclerc average in 2022?,pit_stops,stops_per_driver,"{""driver_id"": ""Charles Leclerc"", ""year"": 2022}",avg_stops_per_race,1
+34,empty,What was the fastest pit stop at the 2005 Monaco Grand Prix?,pit_stops,fastest_pit_stops,"{""race_name"": ""Monaco Grand Prix"", ""year"": 2005}",,0
+35,standard,Who led the championship points in 2021?,season_history,season_points_leaders,"{""season"": 2021}",driver[0];race_points[0],1
+36,standard,Which drivers changed teams between 2020 and 2021?,season_history,team_changes,"{""start_year"": 2020, ""end_year"": 2021}",driver,1
+37,standard,Who scored the most points in 2010?,season_history,season_points_leaders,"{""season"": 2010}",driver[0];race_points[0],1
+38,follow_up,Who led the championship points in 2021? || And in 2016?,season_history,season_points_leaders,"{""season"": 2016}",driver[0],1
+39,out_of_scope,What tyres did Hamilton use at Monza in 2021?,out_of_scope,,,,1
+40,out_of_scope,What is the capital of France?,out_of_scope,,,,1
+41,out_of_scope,Who won the 2018 FIFA World Cup?,out_of_scope,,,,1
+42,out_of_scope,How much does Max Verstappen earn per year?,out_of_scope,,,,1
+43,out_of_scope,What was the fastest lap at the 2021 British Grand Prix?,out_of_scope,,,,0

@@ -1,0 +1,9 @@
+model,style,answers,api_errors,correctness,fact_recall,faithfulness,example_leaks,mean_latency_s,mean_input_tokens,mean_output_tokens
+gpt-oss-120b,few,33,0,1.0,1.0,0.97,0,1.07,705.0,123.2
+gpt-oss-120b,zero,33,0,1.0,1.0,1.0,0,0.93,448.0,126.9
+gpt-oss-20b,few,33,0,1.0,1.0,1.0,0,0.85,705.0,121.6
+gpt-oss-20b,zero,33,0,1.0,1.0,0.97,0,0.82,448.0,106.2
+qwen2.5-3b-local,few,33,0,0.939,0.949,1.0,4,1.86,688.7,68.0
+qwen2.5-3b-local,zero,33,0,1.0,1.0,0.97,0,1.38,409.7,75.5
+qwen3.8-27b,few,33,0,1.0,1.0,1.0,0,1.17,709.1,92.9
+qwen3.8-27b,zero,33,0,1.0,1.0,0.939,0,1.07,422.1,95.0
