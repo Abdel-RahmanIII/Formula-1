@@ -55,6 +55,6 @@ for conversation in CONVERSATIONS:
             print(f"  params={ {k: v for k, v in result['params'].items() if v is not None and k != 'race'} }")
             if RUN_GRAPH and result["intent"] != "podium_prediction":
                 from retrieval.graph import run_template
-                rows = run_template(result["intent"], result["params"])["rows"]
+                rows = run_template(result["intent"], result["params"], result["template"])["rows"]
                 print(f"  rows: {rows[:2] if rows else 'NO ROWS: the knowledge graph has no data for that question'}")
         print(f"  cache={show(cache)} | intent={cache.get('intent')} template={cache.get('template')}")

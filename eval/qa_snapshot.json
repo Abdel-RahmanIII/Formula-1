@@ -4418,5 +4418,861 @@
    "outcome": "refused"
   },
   "pipeline_stage": "ok"
+ },
+ {
+  "id": 44,
+  "category": "standard",
+  "turns": [
+   "How many career podiums does Lewis Hamilton have?"
+  ],
+  "question": "How many career podiums does Lewis Hamilton have?",
+  "intent": "driver_season_stats",
+  "template": "driver_career_stats",
+  "ask": "podiums",
+  "rate": 0,
+  "gold": {
+   "template": "driver_career_stats",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE ($start_year IS NULL OR toInteger(s.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(s.year) <= $end_year)\nRETURN d.forename + ' ' + d.surname AS driver, min(toInteger(s.year)) AS first_season, max(toInteger(s.year)) AS last_season,\n       count(DISTINCT s) AS seasons, count(r) AS races,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish",
+   "params": {
+    "driver_id": 1,
+    "start_year": null,
+    "end_year": null
+   },
+   "rows": [
+    {
+     "driver": "Lewis Hamilton",
+     "first_season": 2007,
+     "last_season": 2024,
+     "seasons": 18,
+     "races": 356,
+     "points": 4820.5,
+     "wins": 105,
+     "podiums": 202,
+     "avg_finish": 5.02
+    }
+   ],
+   "scope": "Every Grand Prix result of the driver in the knowledge graph (1950 to 2024), or only the years asked; sprint races are not included.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "driver_season_stats",
+   "template": "driver_career_stats",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "driver": "Lewis Hamilton"
+   },
+   "params": {
+    "driver_id": 1,
+    "start_year": null,
+    "end_year": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 1,
+     "name": "Lewis Hamilton"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": null,
+    "year_range": null,
+    "grid": null,
+    "intent": "driver_season_stats",
+    "template": "driver_career_stats",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_career_stats",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE ($start_year IS NULL OR toInteger(s.year) >= $start_year)\n  AND ($end_year IS NULL OR toInteger(s.year) <= $end_year)\nRETURN d.forename + ' ' + d.surname AS driver, min(toInteger(s.year)) AS first_season, max(toInteger(s.year)) AS last_season,\n       count(DISTINCT s) AS seasons, count(r) AS races,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish",
+    "params": {
+     "driver_id": 1,
+     "start_year": null,
+     "end_year": null
+    },
+    "rows": [
+     {
+      "driver": "Lewis Hamilton",
+      "first_season": 2007,
+      "last_season": 2024,
+      "seasons": 18,
+      "races": 356,
+      "points": 4820.5,
+      "wins": 105,
+      "podiums": 202,
+      "avg_finish": 5.02
+     }
+    ],
+    "scope": "Every Grand Prix result of the driver in the knowledge graph (1950 to 2024), or only the years asked; sprint races are not included.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 45,
+  "category": "follow_up",
+  "turns": [
+   "How many career wins does Fernando Alonso have?",
+   "And in 2006?"
+  ],
+  "question": "And in 2006?",
+  "intent": "driver_season_stats",
+  "template": "driver_season_stats",
+  "ask": "wins",
+  "rate": 0,
+  "gold": {
+   "template": "driver_season_stats",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       count(r) AS races,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish",
+   "params": {
+    "driver_id": 4,
+    "season": 2006
+   },
+   "rows": [
+    {
+     "driver": "Fernando Alonso",
+     "season": 2006,
+     "races": 18,
+     "points": 134.0,
+     "wins": 7,
+     "podiums": 14,
+     "avg_finish": 3.56
+    }
+   ],
+   "scope": "Grand Prix results in the knowledge graph only; sprint races are not included.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "driver_season_stats",
+   "template": "driver_season_stats",
+   "method": "rules",
+   "follow_up": true,
+   "entities": {
+    "season": 2006
+   },
+   "params": {
+    "driver_id": 4,
+    "season": 2006
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 4,
+     "name": "Fernando Alonso"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": 2006,
+    "year_range": null,
+    "grid": null,
+    "intent": "driver_season_stats",
+    "template": "driver_season_stats",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_season_stats",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       count(r) AS races,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish",
+    "params": {
+     "driver_id": 4,
+     "season": 2006
+    },
+    "rows": [
+     {
+      "driver": "Fernando Alonso",
+      "season": 2006,
+      "races": 18,
+      "points": 134.0,
+      "wins": 7,
+      "podiums": 14,
+      "avg_finish": 3.56
+     }
+    ],
+    "scope": "Grand Prix results in the knowledge graph only; sprint races are not included.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 46,
+  "category": "standard",
+  "turns": [
+   "Which drivers raced in the 2021 season?"
+  ],
+  "question": "Which drivers raced in the 2021 season?",
+  "intent": "season_history",
+  "template": "season_drivers",
+  "ask": "drivers_in_season",
+  "rate": 0,
+  "gold": {
+   "template": "season_drivers",
+   "cypher": "MATCH (r:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season), (r)-[:BY_DRIVER]->(d:Driver),\n      (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE toInteger(s.year) = $season AND ($constructor_id IS NULL OR c.constructorId = $constructor_id)\nWITH d, collect(DISTINCT c.constructor_name) AS teams, count(r) AS races\nORDER BY races DESC, d.surname\nWITH collect({driver: d.forename + ' ' + d.surname, teams: teams, races: races}) AS everyone\nUNWIND everyone[0..30] AS row\nRETURN size(everyone) AS drivers_in_season, $season AS season, row.driver AS driver, row.teams AS teams,\n       row.races AS races\nLIMIT 30",
+   "params": {
+    "season": 2021,
+    "constructor_id": null
+   },
+   "rows": [
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Fernando Alonso",
+     "teams": [
+      "Alpine F1 Team"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Valtteri Bottas",
+     "teams": [
+      "Mercedes"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Pierre Gasly",
+     "teams": [
+      "AlphaTauri"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Antonio Giovinazzi",
+     "teams": [
+      "Alfa Romeo"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Lewis Hamilton",
+     "teams": [
+      "Mercedes"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Nicholas Latifi",
+     "teams": [
+      "Williams"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Charles Leclerc",
+     "teams": [
+      "Ferrari"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Nikita Mazepin",
+     "teams": [
+      "Haas F1 Team"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Lando Norris",
+     "teams": [
+      "McLaren"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Esteban Ocon",
+     "teams": [
+      "Alpine F1 Team"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Sergio Pérez",
+     "teams": [
+      "Red Bull"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Daniel Ricciardo",
+     "teams": [
+      "McLaren"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "George Russell",
+     "teams": [
+      "Williams"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Carlos Sainz",
+     "teams": [
+      "Ferrari"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Mick Schumacher",
+     "teams": [
+      "Haas F1 Team"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Lance Stroll",
+     "teams": [
+      "Aston Martin"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Yuki Tsunoda",
+     "teams": [
+      "AlphaTauri"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Max Verstappen",
+     "teams": [
+      "Red Bull"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Sebastian Vettel",
+     "teams": [
+      "Aston Martin"
+     ],
+     "races": 22
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Kimi Räikkönen",
+     "teams": [
+      "Alfa Romeo"
+     ],
+     "races": 20
+    },
+    {
+     "drivers_in_season": 21,
+     "season": 2021,
+     "driver": "Robert Kubica",
+     "teams": [
+      "Alfa Romeo"
+     ],
+     "races": 2
+    }
+   ],
+   "scope": "Drivers with at least one Grand Prix result that season (for the team, if one was named); the list shows at most 30 drivers, drivers_in_season is the full count.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "season_history",
+   "template": "season_drivers",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "season": 2021
+   },
+   "params": {
+    "season": 2021,
+    "constructor_id": null
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": 2021,
+    "year_range": null,
+    "grid": null,
+    "intent": "season_history",
+    "template": "season_drivers",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "season_drivers",
+    "cypher": "MATCH (r:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season), (r)-[:BY_DRIVER]->(d:Driver),\n      (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE toInteger(s.year) = $season AND ($constructor_id IS NULL OR c.constructorId = $constructor_id)\nWITH d, collect(DISTINCT c.constructor_name) AS teams, count(r) AS races\nORDER BY races DESC, d.surname\nWITH collect({driver: d.forename + ' ' + d.surname, teams: teams, races: races}) AS everyone\nUNWIND everyone[0..30] AS row\nRETURN size(everyone) AS drivers_in_season, $season AS season, row.driver AS driver, row.teams AS teams,\n       row.races AS races\nLIMIT 30",
+    "params": {
+     "season": 2021,
+     "constructor_id": null
+    },
+    "rows": [
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Fernando Alonso",
+      "teams": [
+       "Alpine F1 Team"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Valtteri Bottas",
+      "teams": [
+       "Mercedes"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Pierre Gasly",
+      "teams": [
+       "AlphaTauri"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Antonio Giovinazzi",
+      "teams": [
+       "Alfa Romeo"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Lewis Hamilton",
+      "teams": [
+       "Mercedes"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Nicholas Latifi",
+      "teams": [
+       "Williams"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Charles Leclerc",
+      "teams": [
+       "Ferrari"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Nikita Mazepin",
+      "teams": [
+       "Haas F1 Team"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Lando Norris",
+      "teams": [
+       "McLaren"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Esteban Ocon",
+      "teams": [
+       "Alpine F1 Team"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Sergio Pérez",
+      "teams": [
+       "Red Bull"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Daniel Ricciardo",
+      "teams": [
+       "McLaren"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "George Russell",
+      "teams": [
+       "Williams"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Carlos Sainz",
+      "teams": [
+       "Ferrari"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Mick Schumacher",
+      "teams": [
+       "Haas F1 Team"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Lance Stroll",
+      "teams": [
+       "Aston Martin"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Yuki Tsunoda",
+      "teams": [
+       "AlphaTauri"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Max Verstappen",
+      "teams": [
+       "Red Bull"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Sebastian Vettel",
+      "teams": [
+       "Aston Martin"
+      ],
+      "races": 22
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Kimi Räikkönen",
+      "teams": [
+       "Alfa Romeo"
+      ],
+      "races": 20
+     },
+     {
+      "drivers_in_season": 21,
+      "season": 2021,
+      "driver": "Robert Kubica",
+      "teams": [
+       "Alfa Romeo"
+      ],
+      "races": 2
+     }
+    ],
+    "scope": "Drivers with at least one Grand Prix result that season (for the team, if one was named); the list shows at most 30 drivers, drivers_in_season is the full count.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 47,
+  "category": "standard",
+  "turns": [
+   "Who drove for McLaren in 2020?"
+  ],
+  "question": "Who drove for McLaren in 2020?",
+  "intent": "season_history",
+  "template": "season_drivers",
+  "ask": "driver",
+  "rate": 0,
+  "gold": {
+   "template": "season_drivers",
+   "cypher": "MATCH (r:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season), (r)-[:BY_DRIVER]->(d:Driver),\n      (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE toInteger(s.year) = $season AND ($constructor_id IS NULL OR c.constructorId = $constructor_id)\nWITH d, collect(DISTINCT c.constructor_name) AS teams, count(r) AS races\nORDER BY races DESC, d.surname\nWITH collect({driver: d.forename + ' ' + d.surname, teams: teams, races: races}) AS everyone\nUNWIND everyone[0..30] AS row\nRETURN size(everyone) AS drivers_in_season, $season AS season, row.driver AS driver, row.teams AS teams,\n       row.races AS races\nLIMIT 30",
+   "params": {
+    "season": 2020,
+    "constructor_id": 1
+   },
+   "rows": [
+    {
+     "drivers_in_season": 2,
+     "season": 2020,
+     "driver": "Lando Norris",
+     "teams": [
+      "McLaren"
+     ],
+     "races": 17
+    },
+    {
+     "drivers_in_season": 2,
+     "season": 2020,
+     "driver": "Carlos Sainz",
+     "teams": [
+      "McLaren"
+     ],
+     "races": 17
+    }
+   ],
+   "scope": "Drivers with at least one Grand Prix result that season (for the team, if one was named); the list shows at most 30 drivers, drivers_in_season is the full count.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "season_history",
+   "template": "season_drivers",
+   "method": "rules",
+   "follow_up": false,
+   "entities": {
+    "constructor": "McLaren",
+    "season": 2020
+   },
+   "params": {
+    "season": 2020,
+    "constructor_id": 1
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": null,
+    "driver_b": null,
+    "constructor": {
+     "id": 1,
+     "name": "McLaren"
+    },
+    "circuit": null,
+    "race": null,
+    "season": 2020,
+    "year_range": null,
+    "grid": null,
+    "intent": "season_history",
+    "template": "season_drivers",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "season_drivers",
+    "cypher": "MATCH (r:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season), (r)-[:BY_DRIVER]->(d:Driver),\n      (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE toInteger(s.year) = $season AND ($constructor_id IS NULL OR c.constructorId = $constructor_id)\nWITH d, collect(DISTINCT c.constructor_name) AS teams, count(r) AS races\nORDER BY races DESC, d.surname\nWITH collect({driver: d.forename + ' ' + d.surname, teams: teams, races: races}) AS everyone\nUNWIND everyone[0..30] AS row\nRETURN size(everyone) AS drivers_in_season, $season AS season, row.driver AS driver, row.teams AS teams,\n       row.races AS races\nLIMIT 30",
+    "params": {
+     "season": 2020,
+     "constructor_id": 1
+    },
+    "rows": [
+     {
+      "drivers_in_season": 2,
+      "season": 2020,
+      "driver": "Lando Norris",
+      "teams": [
+       "McLaren"
+      ],
+      "races": 17
+     },
+     {
+      "drivers_in_season": 2,
+      "season": 2020,
+      "driver": "Carlos Sainz",
+      "teams": [
+       "McLaren"
+      ],
+      "races": 17
+     }
+    ],
+    "scope": "Drivers with at least one Grand Prix result that season (for the team, if one was named); the list shows at most 30 drivers, drivers_in_season is the full count.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
+ },
+ {
+  "id": 48,
+  "category": "ambiguous",
+  "turns": [
+   "How many podiums did Leclerc get in 2022?",
+   "What about Verstappen?",
+   "Max"
+  ],
+  "question": "Max",
+  "intent": "driver_season_stats",
+  "template": "driver_season_stats",
+  "ask": "podiums",
+  "rate": 0,
+  "gold": {
+   "template": "driver_season_stats",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       count(r) AS races,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish",
+   "params": {
+    "driver_id": 830,
+    "season": 2022
+   },
+   "rows": [
+    {
+     "driver": "Max Verstappen",
+     "season": 2022,
+     "races": 22,
+     "points": 433.0,
+     "wins": 15,
+     "podiums": 17,
+     "avg_finish": 3.5
+    }
+   ],
+   "scope": "Grand Prix results in the knowledge graph only; sprint races are not included.",
+   "missing": [],
+   "is_graph": false,
+   "n_nodes": 0,
+   "n_edges": 0
+  },
+  "pipeline": {
+   "intent": "driver_season_stats",
+   "template": "driver_season_stats",
+   "method": "rules",
+   "follow_up": true,
+   "entities": {
+    "driver": "Max Verstappen"
+   },
+   "params": {
+    "driver_id": 830,
+    "season": 2022
+   },
+   "reason": null,
+   "clarification_question": null,
+   "cache": {
+    "driver": {
+     "id": 830,
+     "name": "Max Verstappen"
+    },
+    "driver_b": null,
+    "constructor": null,
+    "circuit": null,
+    "race": null,
+    "season": 2022,
+    "year_range": null,
+    "grid": null,
+    "intent": "driver_season_stats",
+    "template": "driver_season_stats",
+    "_pending": null
+   },
+   "retrieval": {
+    "template": "driver_season_stats",
+    "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE toInteger(s.year) = $season\nRETURN d.forename + ' ' + d.surname AS driver, toInteger(s.year) AS season,\n       count(r) AS races,\n       sum(toFloat(r.points)) AS points,\n       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,\n       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,\n       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish",
+    "params": {
+     "driver_id": 830,
+     "season": 2022
+    },
+    "rows": [
+     {
+      "driver": "Max Verstappen",
+      "season": 2022,
+      "races": 22,
+      "points": 433.0,
+      "wins": 15,
+      "podiums": 17,
+      "avg_finish": 3.5
+     }
+    ],
+    "scope": "Grand Prix results in the knowledge graph only; sprint races are not included.",
+    "missing": [],
+    "is_graph": false,
+    "n_nodes": 0,
+    "n_edges": 0
+   },
+   "fixed_answer": null,
+   "outcome": "answer"
+  },
+  "pipeline_stage": "ok"
  }
 ]

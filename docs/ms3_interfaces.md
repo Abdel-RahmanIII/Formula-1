@@ -46,7 +46,7 @@ The cache also holds `intent`, `template` and `_pending`; show the entity slots 
 ## 2. Retrieval → `retrieval/` (Member 2)
 
 ```python
-run_template(intent: str, params: dict) -> {
+run_template(intent: str, params: dict, template: str | None = None) -> {
     "template": str,                # template name
     "cypher": str,                  # the query text (with $parameters)
     "params": dict,
@@ -56,6 +56,11 @@ run_template(intent: str, params: dict) -> {
     "edges": list[dict],            # [{"source", "target", "type"}]
 }
 ```
+
+Pass `template=classification["template"]`: two variants of an intent can take the same parameters (season points
+leaders and the drivers of a season both take `season`), so the parameters alone do not say which one was asked.
+Without `template`, the first variant whose parameters are present runs; `hint_only` variants (`driver_career_stats`,
+`season_drivers`) run only when named.
 
 ## 3. LLM layer → `llm/` (Member 3)
 

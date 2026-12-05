@@ -54,6 +54,24 @@ RETURN {_DRIVER_NAME} AS driver, toInteger(s.year) AS season,
        sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,
        round(avg(toFloat(r.positionOrder)), 2) AS avg_finish
 """,
+    }, {
+        # career totals ("career podiums", "all-time wins"), optionally within a year range ("before 2020")
+        "name": "driver_career_stats",
+        "required": ["driver_id"],
+        "optional": ["start_year", "end_year"],
+        "hint_only": True,
+        "graph": False,
+        "cypher": f"""
+MATCH (d:Driver {{driverId: $driver_id}})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)
+WHERE ($start_year IS NULL OR toInteger(s.year) >= $start_year)
+  AND ($end_year IS NULL OR toInteger(s.year) <= $end_year)
+RETURN {_DRIVER_NAME} AS driver, min(toInteger(s.year)) AS first_season, max(toInteger(s.year)) AS last_season,
+       count(DISTINCT s) AS seasons, count(r) AS races,
+       sum(toFloat(r.points)) AS points,
+       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,
+       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,
+       round(avg(toFloat(r.positionOrder)), 2) AS avg_finish
+""",
     }],
 
     # 2. Extra intent: driver record at a circuit (2 hops: Result -> Race -> Circuit; 2+ entities)
@@ -260,6 +278,26 @@ ORDER BY driver
 LIMIT 25
 """,
         },
+        {
+            # drivers of a season (optionally of one team): "Which drivers raced in 2021?", "Who drove for McLaren in 2020?"
+            "name": "season_drivers",
+            "required": ["season"],
+            "optional": ["constructor_id"],
+            "hint_only": True,
+            "graph": False,
+            "cypher": """
+MATCH (r:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season), (r)-[:BY_DRIVER]->(d:Driver),
+      (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)
+WHERE toInteger(s.year) = $season AND ($constructor_id IS NULL OR c.constructorId = $constructor_id)
+WITH d, collect(DISTINCT c.constructor_name) AS teams, count(r) AS races
+ORDER BY races DESC, d.surname
+WITH collect({driver: d.forename + ' ' + d.surname, teams: teams, races: races}) AS everyone
+UNWIND everyone[0..30] AS row
+RETURN size(everyone) AS drivers_in_season, $season AS season, row.driver AS driver, row.teams AS teams,
+       row.races AS races
+LIMIT 30
+""",
+        },
     ],
 }
 
@@ -270,6 +308,8 @@ ALL_INTENTS = list(TEMPLATES) + NON_GRAPH_INTENTS
 # What each template's numbers cover; passed to the LLM so it can state the scope (Section 3a).
 SCOPE_NOTES = {
     "driver_season_stats": "Grand Prix results in the knowledge graph only; sprint races are not included.",
+    "driver_career_stats": "Every Grand Prix result of the driver in the knowledge graph (1950 to 2024), or only the years asked; sprint races are not included.",
+    "season_drivers": "Drivers with at least one Grand Prix result that season (for the team, if one was named); the list shows at most 30 drivers, drivers_in_season is the full count.",
     "season_points_leaders": "Sum of Grand Prix points in the graph; excludes sprint points and old dropped-score rules, so it can differ from the official standings.",
     "constructor_performance": "Finish rate counts results with status 'Finished' or '+N Laps' as classified finishes.",
     "fastest_pit_stops": "Pit-lane time from entry to exit, not the stationary time; pit stop data exists from 2011.",

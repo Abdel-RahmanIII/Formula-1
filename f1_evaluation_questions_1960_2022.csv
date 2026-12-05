@@ -1,0 +1,41 @@
+id,intent,question,pattern
+1,driver_season_stats,How many wins did Nigel Mansell achieve in 1992?,Single-turn (Season wins)
+2,driver_season_stats,What was Kimi Räikkönen's points total in 2007?,Single-turn (Season points)
+3,driver_season_stats,How many podiums did Ayrton Senna get in 1988? || And in 1991?,Multi-turn follow-up
+4,driver_season_stats,How many races did Hill win in 1996? || Damon,Entity disambiguation
+5,driver_circuit_record,How many wins did Ayrton Senna have at Monaco?,Single-turn (Track wins)
+6,driver_circuit_record,What is Alain Prost's record at Silverstone?,Single-turn (Full track record)
+7,driver_circuit_record,How many podiums did Lewis Hamilton get at Interlagos before 2020?,Single-turn (Year-bounded)
+8,driver_circuit_record,How many wins did Sebastian Vettel have at Singapore? || And at Monza?,Multi-turn follow-up
+9,constructor_performance,How reliable was McLaren between 1988 and 1991?,Single-turn (Finish rate)
+10,constructor_performance,How many wins did Mercedes get from 2014 to 2016?,Single-turn (Era wins)
+11,constructor_performance,How many points did Renault score between 2005 and 2006?,Single-turn (Era points)
+12,constructor_performance,How reliable was Ferrari between 2000 and 2004? || And Williams?,Multi-turn comparison
+13,head_to_head,"Who finished ahead more often, Hamilton or Rosberg at Mercedes?",Single-turn (Teammates)
+14,head_to_head,Senna vs Prost in 1989,Single-turn (Season rivalry)
+15,head_to_head,How often did Leclerc beat Sainz when they were teammates at Ferrari up to 2022?,Single-turn (Teammates)
+16,head_to_head,Compare Mika Häkkinen and David Coulthard at McLaren,Single-turn (Overall comparison)
+17,race_circuit_facts,Who won the 2008 Brazilian Grand Prix?,Single-turn (Race winner)
+18,race_circuit_facts,Who was on the podium at the 2012 European Grand Prix?,Single-turn (Podium finishers)
+19,race_circuit_facts,Where is Spa-Francorchamps and how many races were held there?,Single-turn (Circuit metadata)
+20,race_circuit_facts,Who won the 1998 Belgian Grand Prix? || And in 2000?,Multi-turn follow-up
+21,qualifying_grid,Which driver gained the most places from the grid at Interlagos in 2019?,Single-turn (Positions gained)
+22,qualifying_grid,How many pole positions did Lewis Hamilton get in 2016?,Single-turn (Season poles)
+23,qualifying_grid,How many pole positions did Sebastian Vettel get in 2011? || And in 2013?,Multi-turn follow-up
+24,qualifying_grid,How many times did Daniel Ricciardo reach Q3 between 2014 and 2018?,Single-turn (Qualifying stage)
+25,pit_stops,What was the fastest pit stop at the 2019 Brazilian Grand Prix?,Single-turn (Fastest stop)
+26,pit_stops,How many stops per race did Max Verstappen make in 2021?,Single-turn (Season average)
+27,pit_stops,Who had the quickest pit stops at the 2022 Dutch Grand Prix?,Single-turn (Race quickest)
+28,pit_stops,How many pit stops per race did Sebastian Vettel average in 2017?,Single-turn (Season average)
+29,season_history,Who led the championship points in 1994?,Single-turn (Champion/leader)
+30,season_history,Which drivers changed teams between 2014 and 2015?,Single-turn (Driver transfers)
+31,season_history,Who scored the most points in 1976?,Single-turn (Top scorer)
+32,season_history,Who led the championship points in 2007? || And in 2008?,Multi-turn follow-up
+33,out_of_scope,What tyre compound did Vettel start on at Suzuka in 2019?,Out-of-scope (Missing F1 attr)
+34,out_of_scope,Who won the 2022 NBA Finals?,Out-of-scope (Other sport)
+35,out_of_scope,What is the tallest mountain in the world?,Out-of-scope (General trivia)
+36,out_of_scope,How much was Lewis Hamilton's salary in 2020?,Out-of-scope (Financial data)
+37,driver_season_stats,How many wins did Niki Lauda get in 1975?,Single-turn (Classic era)
+38,driver_circuit_record,How many wins did Jim Clark have at Silverstone?,Single-turn (Classic era)
+39,constructor_performance,How many wins did Lotus get from 1963 to 1968?,Single-turn (Classic era)
+40,season_history,Which drivers changed teams between 1995 and 1996?,Single-turn (Classic transfers)

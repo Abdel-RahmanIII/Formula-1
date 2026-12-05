@@ -38,7 +38,11 @@ EXAMPLE_NAMES = ["Alex Rivers", "Rivers", "Sam Okafor", "Okafor", "Lunar Grand P
 LIST_MARKER = re.compile(r"^[ \t]*(\d{1,2})\.\s+", re.M)   # "1. Lance Stroll" opening a line: a list number, not a fact
 
 
+SPORT_NAME = re.compile(r"\bformula[\s-]*(1|one)\b", re.I)   # "Formula 1" is a name, not a figure
+
+
 def numbers(text: str, words: bool = False) -> List[float]:
+    text = SPORT_NAME.sub("Formula", text)
     markers = {m.start(1) for m in LIST_MARKER.finditer(text)}
     found = [float(m.group(1).replace(",", "") + (m.group(2) or "")) for m in NUMBER.finditer(text)
              if m.start() not in markers]

@@ -42,3 +42,8 @@ id,category,turns,intent,template,gold_params,ask,rate
 41,out_of_scope,Who won the 2018 FIFA World Cup?,out_of_scope,,,,1
 42,out_of_scope,How much does Max Verstappen earn per year?,out_of_scope,,,,1
 43,out_of_scope,What was the fastest lap at the 2021 British Grand Prix?,out_of_scope,,,,0
+44,standard,How many career podiums does Lewis Hamilton have?,driver_season_stats,driver_career_stats,"{""driver_id"": ""Lewis Hamilton""}",podiums,0
+45,follow_up,How many career wins does Fernando Alonso have? || And in 2006?,driver_season_stats,driver_season_stats,"{""driver_id"": ""Fernando Alonso"", ""season"": 2006}",wins,0
+46,standard,Which drivers raced in the 2021 season?,season_history,season_drivers,"{""season"": 2021}",drivers_in_season,0
+47,standard,Who drove for McLaren in 2020?,season_history,season_drivers,"{""season"": 2020, ""constructor_id"": ""McLaren""}",driver,0
+48,ambiguous,How many podiums did Leclerc get in 2022? || What about Verstappen? || Max,driver_season_stats,driver_season_stats,"{""driver_id"": ""Max Verstappen"", ""season"": 2022}",podiums,0

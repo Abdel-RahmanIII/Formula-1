@@ -5,118 +5,118 @@
     {
       "model": "gpt-oss-120b",
       "style": "few",
-      "answers": 33,
+      "answers": 38,
       "api_errors": 0,
       "correctness": 1.0,
       "fact_recall": 1.0,
-      "faithfulness": 0.97,
+      "faithfulness": 0.974,
       "example_leaks": 0,
-      "mean_latency_s": 1.07,
-      "mean_input_tokens": 705.0,
-      "mean_output_tokens": 123.2
+      "mean_latency_s": 1.03,
+      "mean_input_tokens": 718.8,
+      "mean_output_tokens": 122.4
     },
     {
       "model": "gpt-oss-120b",
       "style": "zero",
-      "answers": 33,
+      "answers": 38,
       "api_errors": 0,
       "correctness": 1.0,
       "fact_recall": 1.0,
       "faithfulness": 1.0,
       "example_leaks": 0,
-      "mean_latency_s": 0.93,
-      "mean_input_tokens": 448.0,
-      "mean_output_tokens": 126.9
+      "mean_latency_s": 0.91,
+      "mean_input_tokens": 461.8,
+      "mean_output_tokens": 125.9
     },
     {
       "model": "gpt-oss-20b",
       "style": "few",
-      "answers": 33,
+      "answers": 38,
       "api_errors": 0,
       "correctness": 1.0,
       "fact_recall": 1.0,
       "faithfulness": 1.0,
       "example_leaks": 0,
-      "mean_latency_s": 0.85,
-      "mean_input_tokens": 705.0,
-      "mean_output_tokens": 121.6
+      "mean_latency_s": 0.84,
+      "mean_input_tokens": 718.8,
+      "mean_output_tokens": 121.7
     },
     {
       "model": "gpt-oss-20b",
       "style": "zero",
-      "answers": 33,
+      "answers": 38,
       "api_errors": 0,
       "correctness": 1.0,
       "fact_recall": 1.0,
-      "faithfulness": 0.97,
+      "faithfulness": 0.974,
       "example_leaks": 0,
-      "mean_latency_s": 0.82,
-      "mean_input_tokens": 448.0,
-      "mean_output_tokens": 106.2
+      "mean_latency_s": 0.81,
+      "mean_input_tokens": 461.8,
+      "mean_output_tokens": 106.0
     },
     {
       "model": "qwen2.5-3b-local",
       "style": "few",
-      "answers": 33,
+      "answers": 38,
       "api_errors": 0,
-      "correctness": 0.939,
-      "fact_recall": 0.949,
+      "correctness": 0.947,
+      "fact_recall": 0.956,
       "faithfulness": 1.0,
-      "example_leaks": 4,
-      "mean_latency_s": 1.86,
-      "mean_input_tokens": 688.7,
-      "mean_output_tokens": 68.0
+      "example_leaks": 6,
+      "mean_latency_s": 1.89,
+      "mean_input_tokens": 703.6,
+      "mean_output_tokens": 67.3
     },
     {
       "model": "qwen2.5-3b-local",
       "style": "zero",
-      "answers": 33,
+      "answers": 38,
       "api_errors": 0,
       "correctness": 1.0,
       "fact_recall": 1.0,
-      "faithfulness": 0.97,
+      "faithfulness": 0.974,
       "example_leaks": 0,
-      "mean_latency_s": 1.38,
-      "mean_input_tokens": 409.7,
-      "mean_output_tokens": 75.5
+      "mean_latency_s": 1.54,
+      "mean_input_tokens": 424.6,
+      "mean_output_tokens": 76.2
     },
     {
       "model": "qwen3.8-27b",
       "style": "few",
-      "answers": 33,
+      "answers": 38,
       "api_errors": 0,
       "correctness": 1.0,
       "fact_recall": 1.0,
       "faithfulness": 1.0,
       "example_leaks": 0,
-      "mean_latency_s": 1.17,
-      "mean_input_tokens": 709.1,
-      "mean_output_tokens": 92.9
+      "mean_latency_s": 1.13,
+      "mean_input_tokens": 723.9,
+      "mean_output_tokens": 91.0
     },
     {
       "model": "qwen3.8-27b",
       "style": "zero",
-      "answers": 33,
+      "answers": 38,
       "api_errors": 0,
       "correctness": 1.0,
       "fact_recall": 1.0,
-      "faithfulness": 0.939,
+      "faithfulness": 0.947,
       "example_leaks": 0,
-      "mean_latency_s": 1.07,
-      "mean_input_tokens": 422.1,
-      "mean_output_tokens": 95.0
+      "mean_latency_s": 1.08,
+      "mean_input_tokens": 436.9,
+      "mean_output_tokens": 93.6
     }
   ],
   "pipeline": {
-    "items": 43,
-    "answerable_items": 33,
+    "items": 48,
+    "answerable_items": 38,
     "out_of_scope_refused": "5/5",
     "false_refusals": [
       37
     ],
     "empty_results_answered_no_data": "4/4",
-    "ambiguous_resolved": "3/3",
-    "retrieval_matches_gold": "42/43",
+    "ambiguous_resolved": "4/4",
+    "retrieval_matches_gold": "47/48",
     "pipeline_failures": {
       "37": "intent"
     }

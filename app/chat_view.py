@@ -109,7 +109,7 @@ def run_turn(question: str) -> dict:
         ss.view = "Predictor"
     else:
         try:
-            retrieval = run_template(intent, classification["params"])
+            retrieval = run_template(intent, classification["params"], classification["template"])
         except Exception as error:                                 # Neo4j paused, network, credentials
             turn.update(kind="graph_error", text=GRAPH_ERROR, debug=f"{type(error).__name__}: {error}")
             log_turn(question, classification, cache, None, {"answer": GRAPH_ERROR, "error": "graph unavailable"})

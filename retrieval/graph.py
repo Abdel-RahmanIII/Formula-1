@@ -1,7 +1,7 @@
 """Run the Cypher templates against the Milestone 2 graph (Section 2b).
 
     from retrieval.graph import run_template
-    result = run_template("driver_season_stats", {"driver_id": 844, "season": 2022})
+    result = run_template("driver_season_stats", {"driver_id": 844, "season": 2022}, template=None)
 
 Returns the retrieval format of docs/ms3_interfaces.md:
     {template, cypher, params, rows, is_graph, nodes, edges, missing, scope}
@@ -38,9 +38,15 @@ def _database() -> Optional[str]:
     return os.getenv("NEO4J_DATABASE") or None
 
 
-def pick_variant(intent: str, params: Dict[str, Any]) -> Optional[dict]:
-    """First variant of the intent whose required parameters (and one of its one_of) are present."""
+def pick_variant(intent: str, params: Dict[str, Any], template: Optional[str] = None) -> Optional[dict]:
+    """The named variant (the classifier's choice) if its parameters are present; otherwise the first variant whose
+    required parameters (and one of its one_of) are present. hint_only variants (career totals, drivers of a season)
+    are only used when named, because they take the same parameters as the default variant."""
     for variant in TEMPLATES.get(intent, []):
+        if template is not None and variant["name"] != template:
+            continue
+        if template is None and variant.get("hint_only"):
+            continue
         has_required = all(params.get(p) is not None for p in variant["required"])
         one_of = variant.get("one_of", [])
         has_one_of = not one_of or any(params.get(p) is not None for p in one_of)
@@ -86,8 +92,9 @@ def _collect_graph(paths: List[GraphPath], nodes: Dict[str, dict], edges: Dict[s
             })
 
 
-def run_template(intent: str, params: Dict[str, Any]) -> Dict[str, Any]:
-    variant = pick_variant(intent, params)
+def run_template(intent: str, params: Dict[str, Any], template: Optional[str] = None) -> Dict[str, Any]:
+    """Run the template `template` of the intent (the classifier's choice), or the first one the params fit."""
+    variant = pick_variant(intent, params, template)
     if variant is None:
         return {"template": None, "cypher": None, "params": params, "rows": [], "is_graph": False,
                 "nodes": [], "edges": [], "missing": missing_params(intent, params), "scope": None}

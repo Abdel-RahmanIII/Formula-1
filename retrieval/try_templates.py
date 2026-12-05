@@ -65,10 +65,17 @@ CASES = [
     ("Empty result check: pit stops at the 1990 Italian Grand Prix (before 2011)", "pit_stops",
      {"race_name": "Italian Grand Prix", "year": 1990}),
     ("Missing-slot check: points leaders without a season", "season_history", {}),
+    ("How many career podiums does Lewis Hamilton have?", "driver_season_stats",
+     {"driver_id": driver("Hamilton", "Lewis")}, "driver_career_stats"),
+    ("How many wins did Alonso have before 2010?", "driver_season_stats",
+     {"driver_id": driver("Alonso", "Fernando"), "start_year": 1950, "end_year": 2009}, "driver_career_stats"),
+    ("Which drivers raced in the 2021 season?", "season_history", {"season": 2021}, "season_drivers"),
+    ("Who drove for McLaren in 2020?", "season_history", {"season": 2020, "constructor_id": constructor("McLaren")},
+     "season_drivers"),
 ]
 
-for question, intent, params in CASES:
-    result = run_template(intent, params)
+for question, intent, params, *template in CASES:
+    result = run_template(intent, params, template[0] if template else None)
     print(f"\n=== {question}\n    intent={intent} template={result['template']} graph={result['is_graph']}")
     if result["missing"]:
         print("    MISSING:", result["missing"])

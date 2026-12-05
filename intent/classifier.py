@@ -147,7 +147,9 @@ def choose_variant(intent: str, message: str, params: dict, cached_template: Opt
         return by_name[hint]
     if cached_template in by_name:
         return by_name[cached_template]
-    return next((v for v in variants if _requirements_met(v, params)), variants[0])
+    # without a cue word, cue-only variants (career totals, drivers of a season) are not chosen
+    usable = [v for v in variants if not v.get("hint_only")]
+    return next((v for v in usable if _requirements_met(v, params)), usable[0])
 
 
 def build_params(variant: dict, params: dict) -> Dict[str, object]:
@@ -239,7 +241,7 @@ def classify(message: str, cache: Optional[dict] = None, method: str = DEPLOYED_
     content = _content_words(message, extracted["spans"])
     answered_pending = bool(pending and pending.get("candidates") and entities.get(pending["slot"]))
     is_follow_up = cached_intent and (answered_pending or (
-        _fits_intent(cached_intent, entities) and (
+        _fits_intent(cached_intent, scoring) and (
             (method == "rules" and intent is None)
             or (FOLLOW_UP_CUE.search(fold(message)) and len(content) <= 2)
             or not content)))
@@ -273,7 +275,10 @@ def classify(message: str, cache: Optional[dict] = None, method: str = DEPLOYED_
 
     # 6. template variant and its parameters; ask for anything still missing
     params = candidate_params(merged)
-    variant = choose_variant(intent, message, params, cache.get("template") if result["follow_up"] else None)
+    cached_template = cache.get("template") if result["follow_up"] else None
+    if cached_template == "driver_career_stats" and entities.get("season"):
+        cached_template = None          # "career podiums?" then "And in 2020?" -> that season, not the career
+    variant = choose_variant(intent, message, params, cached_template)
     result["template"], result["params"] = variant["name"], build_params(variant, params)
     missing = missing_slots(variant, params)
     if missing:

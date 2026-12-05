@@ -27,7 +27,7 @@ QUESTIONS = [
 for question in QUESTIONS:
     result = classify(question, {})
     cache = update_cache({}, result)
-    retrieval = run_template(result["intent"], result["params"])
+    retrieval = run_template(result["intent"], result["params"], result["template"])
     print(f"\n=== {question}  [{result['intent']} / {retrieval['template']}, {len(retrieval['rows'])} rows]")
     for model in client.MODELS:
         reply = answer(question, result["intent"], cache, retrieval, model, few_shot=FEW_SHOT)

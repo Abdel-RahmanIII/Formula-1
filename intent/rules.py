@@ -73,6 +73,9 @@ INTENT_PATTERNS: Dict[str, List[Tuple[str, float]]] = {
         (r"\b(championship|champion|title|standings|leader|led|leading|top(ped)? (of )?the (points )?table|points table|most points)\b", 2.5),
         (r"\b(changed|switch\w*|moved|swap\w*|joined|left|new team|transfer\w*|change of team|team changes?|line[- ]?ups?)\b.{0,30}\b(teams?|constructors?|between|from|to)?\b", 2.0),
         (r"\b(drivers? (who|that) changed|who moved|who switched)\b", 2.0),
+        # drivers of a season: "Which drivers raced in 2021?", "Who drove for McLaren in 2020?", "the 2021 line-up"
+        (r"\b(which|what|how many|list( the| all)?|all( the)?) drivers\b|\bwho (raced|drove|competed|was racing|were the drivers)\b"
+         r"|\b(entry list|driver line[- ]?ups?|drivers (raced|competed|took part|were there))\b", 3.0),
     ],
 }
 
@@ -159,8 +162,13 @@ VARIANT_HINTS: Dict[str, List[Tuple[str, str]]] = {
         (r"\b(fastest|quickest|shortest|slowest|best)\b", "fastest_pit_stops"),
         (r"\b(how many|average|per race|number of|stops did|times did)\b", "stops_per_driver"),
     ],
+    "driver_season_stats": [
+        (r"\b(career|all[- ]time|ever|in total|overall|altogether|so far|in his career|in her career)\b", "driver_career_stats"),
+    ],
     "season_history": [
         (r"\b(changed|switch\w*|moved|swap\w*|joined|left|new team|transfer\w*|change of team|team changes?)\b", "team_changes"),
+        (r"\b(which|what|how many|list( the| all)?|all( the)?) drivers\b|\bwho (raced|drove|competed|was racing|were the drivers)\b"
+         r"|\b(entry list|driver line[- ]?ups?|drivers (raced|competed|took part|were there))\b", "season_drivers"),
         (r"\b(championship|champion|title|standings|leader|led|leading|most points|points)\b", "season_points_leaders"),
     ],
 }

@@ -99,7 +99,7 @@ def run_pipeline(turns: list) -> dict:
     elif result["intent"] == "podium_prediction":
         out.update(outcome="prediction")
     else:
-        retrieval = slim(run_template(result["intent"], result["params"]))
+        retrieval = slim(run_template(result["intent"], result["params"], result["template"]))
         out["retrieval"] = retrieval
         if retrieval["rows"]:
             out["outcome"] = "answer"
@@ -131,7 +131,7 @@ def main() -> None:
         gold = None
         if row["intent"] in TEMPLATES:
             params = resolve(json.loads(row["gold_params"]))
-            gold = slim(run_template(row["intent"], params))
+            gold = slim(run_template(row["intent"], params, row["template"]))
             assert gold["template"] == row["template"], f"item {row['id']}: gold ran {gold['template']}, expected {row['template']}"
             assert bool(gold["rows"]) == (row["category"] != "empty"), f"item {row['id']}: gold has {len(gold['rows'])} rows"
         pipeline = run_pipeline(turns)

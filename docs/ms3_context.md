@@ -51,16 +51,16 @@ Step 1 foundations (Nov 26-28) · 2 retrieval (Nov 28-Dec 1) · 3 intent/entitie
 | `docs/graph_schema.md` | generated | Live Milestone 2 schema (section 6) |
 | `prediction/predictor.py` | **working, tested** | `PodiumPredictor().predict(row)` |
 | `prediction/feature_spec.py` | working, starter ranges | Form fields, ranges, validation |
-| `retrieval/templates.py` | **working, tested on the live graph** | 8 graph intents (13 variants), scope notes, lookups (incl. `races`) |
+| `retrieval/templates.py` | **working, tested on the live graph** | 8 graph intents (15 variants, incl. `driver_career_stats` and `season_drivers`), scope notes, lookups (incl. `races`, `graph_status`) |
 | `retrieval/graph.py` | written | `run_template(intent, params)`, `run_lookup(name)`, subgraph extraction |
-| `retrieval/try_templates.py` | check script | 17 cases: every variant, empty results, a missing slot. All pass (5 Dec) |
+| `retrieval/try_templates.py` | check script | 21 cases: every variant, empty results, a missing slot. All pass (6 Dec) |
 | `retrieval/inspect_schema.py` | working | Regenerates `docs/graph_schema.md` |
 | `app/` | **chat view working** | `streamlit_app.py` (header, routing, prediction view), `chat_view.py`, `subgraph.py`, `theme.py`; check script `app/try_app.py` |
 | `eval/check_predictor.py` | working | Smoke test of the model artifacts |
 | `intent/` | **working** | `classifier.classify(message, cache, method)` + `update_cache`; `entities.py` (names, aliases, years, ambiguity), `rules.py`, `embedding.py` (all-MiniLM-L6-v2), `examples.py`, `lookups.py` (cache in `state/lookups.json`), check script `intent/try_intent.py` |
 | `eval/intent_set.csv`, `eval/eval_intent.py` | working | 64 labelled questions (6+ per intent); accuracy + confusion matrices to `eval/results/` |
 | `llm/` | **working** | `client.py` (4 models: gpt-oss-120b, gpt-oss-20b, qwen3.8-27b on Groq; qwen2.5:3b on Ollama), `prompts.py` (zero-/few-shot), `answer.py`, `turn_log.py`, check script `llm/try_llm.py` |
-| `eval/qa_set.csv`, `eval/make_qa_snapshot.py` | working | 43 Q&A items (8 intents, 4 follow-ups, 3 ambiguous, 4 empty, 5 out of scope); gold params by name; snapshot of pipeline + gold rows frozen in `eval/qa_snapshot.json` |
+| `eval/qa_set.csv`, `eval/make_qa_snapshot.py` | working | 48 Q&A items (8 intents, 5 follow-ups, 4 ambiguous, 4 empty, 5 out of scope); gold params by name; snapshot of pipeline + gold rows frozen in `eval/qa_snapshot.json` |
 | `eval/eval_llm.py`, `eval/llm_metrics.py` | working | All models x zero/few-shot on the snapshot (Groq paced at 7k tokens/min/model); deterministic correctness, faithfulness, example-leak, stage labels; `--resume`, `--rescore` |
 | `eval/rating_sheet.py` | working | Blind 4-per-intent sheet (models as letters A-D, key file); `--score` summarises the filled sheet |
 | `logs/` | empty | `turns.jsonl` goes here (git-ignored) |
@@ -163,4 +163,10 @@ Remaining:
    (tyres/sprint) in the 3B model. Scorer flags were all checked by hand. Item 17's `ask` was corrected to `a_ahead` only
    (the question asks one direction). Still to do: before/after improvement run (`--tag after`), rating by two raters
    (`rating_sheet_baseline.csv`), 4 podium_prediction rating items, 5+ prediction cases, held-out intent set.
+   6 Dec fixes (brief's own example question types that failed): "career podiums" asked for a season, and "Which drivers
+   raced in 2021?" asked for a driver. Added the `driver_career_stats` and `season_drivers` variants (cue words only, so
+   "How many podiums did Leclerc get?" still asks "Which season?"), `run_template(..., template)` (the classifier's
+   choice is now honoured; before, the parameters alone picked the variant), and an ambiguous name in a follow-up
+   ("What about Verstappen?") now asks Max or Jos instead of "please rephrase". QA items 44-48 cover them; the baseline was
+   extended with `--resume` (same prompt, 40 new calls) and items 1-43 are unchanged. Intent accuracy unchanged.
 7. README (how to run, how pre-race features are computed, schema unchanged, refused question types), report, rename branch, submit.
