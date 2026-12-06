@@ -50,9 +50,14 @@ Step 1 foundations (Nov 26-28) · 2 retrieval (Nov 28-Dec 1) · 3 intent/entitie
 | `docs/ms3_interfaces.md` | agreed | Dict formats each part returns. Keep in sync if you change one |
 | `docs/graph_schema.md` | generated | Live Milestone 2 schema (section 6) |
 | `prediction/predictor.py` | **working, tested** | `PodiumPredictor().predict(row)` |
-| `prediction/feature_spec.py` | working, starter ranges | Form fields, ranges, validation |
-| `retrieval/templates.py` | **working, tested on the live graph** | 8 graph intents (15 variants, incl. `driver_career_stats` and `season_drivers`), scope notes, lookups (incl. `races`, `graph_status`) |
-| `retrieval/graph.py` | written | `run_template(intent, params)`, `run_lookup(name)`, subgraph extraction |
+| `prediction/export_features.py` | working | Runs the notebook's own cleaning + Task 12 feature cells on `archive/` and writes `artifacts/feature_table.csv.gz` (24,482 rows, 1950-2024, 21 features + actual finish) and `artifacts/feature_ranges.json`. Self-check: the saved model on the exported test rows gives PR-AUC 0.7088 / ROC-AUC 0.9393, identical to `model_meta.json` |
+| `prediction/features.py` | **working** | `prefill(driver_id, race_id, grid, constructor_id)`: stored row of that driver in that race (grid from chat replaces the stored one; front_row, pit_start, teammate gap follow), or form computed from earlier races (driver not entered), or latest form (no race); actual finish |
+| `prediction/feature_spec.py` | **working, ranges from data** | Valid range = min-max over all seasons; default = training median; help text shows the 1st-99th percentile (`feature_ranges.json`) |
+| `prediction/explain.py` | **working** | Explanation context (feature values, top 3 up/down SHAP with size word and computed percentage-point effect, global importance, zero-weight features, pre-race graph facts), prompt, fallback text, fidelity metrics, SHAP plot |
+| `app/prediction_view.py` | **working** | Form (6 groups, gray defaults, source tags), start-from-data picker, refusal of missing/out-of-range values, probability / class / actual finish, SHAP plot beside the LLM explanation, context + graph facts with Cypher |
+| `eval/eval_explain.py`, `eval/explain_cases.csv` | working | 8 driver-and-race cases (3 predicted podiums, 2 non-podiums, misses, a pit-lane start, a what-if grid) x all models; fidelity, unsupported numbers, causal words, latency, tokens |
+| `retrieval/templates.py` | **working, tested on the live graph** | 9 graph intents (17 variants, incl. `retirements`), scope notes, lookups (incl. `races`, `graph_status`), `PREDICTION_FACTS` (3 pre-race fact queries, all restricted to `ra.date < $before_date`) |
+| `retrieval/graph.py` | written | `run_template(intent, params)`, `run_lookup(name)`, subgraph extraction. Graph results (nodes + edges) from 5 variants: `race_podium`, `driver_circuit_record`, `head_to_head`, `grid_gains_in_race`, `fastest_pit_stops` |
 | `retrieval/try_templates.py` | check script | 21 cases: every variant, empty results, a missing slot. All pass (6 Dec) |
 | `retrieval/inspect_schema.py` | working | Regenerates `docs/graph_schema.md` |
 | `app/` | **chat view working** | `streamlit_app.py` (header, routing, prediction view), `chat_view.py`, `subgraph.py`, `theme.py`; check script `app/try_app.py` |
@@ -62,6 +67,7 @@ Step 1 foundations (Nov 26-28) · 2 retrieval (Nov 28-Dec 1) · 3 intent/entitie
 | `llm/` | **working** | `client.py` (4 models: gpt-oss-120b, gpt-oss-20b, qwen3.8-27b on Groq; qwen2.5:3b on Ollama), `prompts.py` (zero-/few-shot), `answer.py`, `turn_log.py`, check script `llm/try_llm.py` |
 | `eval/qa_set.csv`, `eval/make_qa_snapshot.py` | working | 48 Q&A items (8 intents, 5 follow-ups, 4 ambiguous, 4 empty, 5 out of scope); gold params by name; snapshot of pipeline + gold rows frozen in `eval/qa_snapshot.json` |
 | `eval/eval_llm.py`, `eval/llm_metrics.py` | working | All models x zero/few-shot on the snapshot (Groq paced at 7k tokens/min/model); deterministic correctness, faithfulness, example-leak, stage labels; `--resume`, `--rescore` |
+| `eval/ask_bot.py` | working | Any question CSV (`question` or `turns` column) through the full chat pipeline and chosen models → `eval/results/bot_answers_<name>.csv/.md`; `--no-llm` for intent + graph only. `eval/questions_1960_2022.csv`: 40 extra questions by the team; all-model answers to it and the rating-sheet questions in `eval/results/chatbot_answers_all.csv` |
 | `eval/rating_sheet.py` | working | Blind 4-per-intent sheet (models as letters A-D, key file); `--score` summarises the filled sheet |
 | `logs/` | empty | `turns.jsonl` goes here (git-ignored) |
 | `.env.example` | template | Real values in `.env` (NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, NEO4J_DATABASE, LLM keys) |
@@ -79,12 +85,13 @@ Step 1 foundations (Nov 26-28) · 2 retrieval (Nov 28-Dec 1) · 3 intent/entitie
   missing_quali_flag. The explanation must not cite them as reasons.
 - LIME cannot take NaN; SHAP is the primary explainer.
 - Metrics (test 2022+): PR-AUC 0.709, ROC-AUC 0.939, F1 0.684. Splits: train ≤2019, validation 2020-21, test ≥2022.
-- Feature building lives in the notebook: `pre_race_features(race_id, driver_id, grid, quali_info, constructor_id)` and
-  `predict_podium(...)` (cells ~195-199), built on `add_grid_features`, `add_qualifying_features`, `add_driver_form`,
-  `add_constructor_form`, `add_standings`, `add_context_features`, `build_feature_table` (cells ~66-76). They depend on the
-  notebook's cleaned tables (`feature_base`, `qualifying_clean`, `cleaned_dataframes`). **TODO**: port these into
-  `prediction/features.py` (or export the cleaned tables from the notebook) so the chat → prediction pre-fill works.
-- `feature_spec.py` ranges come from `lime_background.csv` (4,027 training rows). **TODO**: recompute from the full training table and cite in the report.
+- Feature building lives in the notebook (`add_*` functions, Task 12). It is NOT re-implemented: `prediction/export_features.py`
+  executes those cells and exports the table, verified by reproducing the saved test metrics exactly. For a driver who did
+  not enter the race, `features.py` recomputes driver and team form with the notebook's definitions; checked against the
+  stored values on 300 random rows (1,672 values, 0 mismatches).
+- Form ranges (`feature_ranges.json`): valid = min-max over all seasons (24,482 rows; training alone would refuse
+  2023-24 rounds 22-24), default = training median (22,355 rows), "typical" = training 1st-99th percentile.
+  `q3_reached` defaults to "unknown" (missing in 74% of training rows).
 
 ## 6. Milestone 2 graph (Neo4j Aura, instance "ms2")
 
@@ -98,7 +105,7 @@ Race.raceId/name/year/round/date; Result.grid/positionOrder/positionText/points/
 No sprint results in the graph (season points differ from official standings from 2021).
 The Aura database is reachable from this Mac with `/Applications/anaconda3/bin/python` (Python 3.11.8, has neo4j); `python3` (Homebrew) lacks the packages.
 
-## 7. The 10 intents (retrieval/templates.py)
+## 7. The 11 intents (retrieval/templates.py)
 
 | Intent | Variants (picked by which params are present) | Hops / entities |
 | --- | --- | --- |
@@ -110,10 +117,12 @@ The Aura database is reachable from this Mac with `/Applications/anaconda3/bin/p
 | qualifying_grid | grid_gains_in_race (race) · driver_qualifying_record (driver) | |
 | pit_stops | fastest_pit_stops (race) · stops_per_driver (driver + year) | |
 | season_history | season_points_leaders (season) · team_changes (start_year + end_year) | |
+| retirements (new) | race_retirements (race, **graph result**) · driver_finish_record (driver, + season) | Result→Status, Race, Driver |
 | out_of_scope | refusal, no trace | |
 | podium_prediction | route to prediction view | |
 
-Still to confirm: at least 6 of the 10 must be new relative to the five Milestone 2 verification queries (ask the team for those queries).
+Still to confirm: at least 6 of the 11 must be new relative to the five Milestone 2 verification queries (ask the team for those queries). `retirements` is clearly new (uses the Status node, which no M2 query touches).
+Known limitation: "How many times did Hamilton retire at Silverstone?" (no year) routes to `driver_finish_record` and ignores the circuit.
 Known finding: surnames are ambiguous (Lewis/Duncan Hamilton, Max/Jos Verstappen, Schumacher): the entity extractor must ask.
 
 ## 8. Next steps, in order
@@ -146,8 +155,15 @@ Remaining:
    as "before" material for the evaluation: the 3B model copied a sentence from few-shot Example 2 (tyres) into an unrelated
    answer and denied the team-change rows were there; gpt-oss-20b called 320 car entries "320 races"; gpt-oss-120b misread the
    finish-rate scope note as excluding retirements.
-4. `prediction/features.py`: port the notebook's feature functions; actual-finish lookup; explanation prompt with graph facts
-   restricted to races before the scored race. `classify()` already returns `driver_id`, `race_id` and `grid` for the pre-fill.
+4. ~~Prediction view~~ done 6 Dec. Chat → `prefill_request` {driver_id, race_id, grid, constructor_id} → `features.prefill`
+   → form with every field filled from the race data (tag "from data"), the chat's grid ("from chat"), grid-derived fields
+   ("from grid"), the rest gray defaults. Predict → validate (missing/out-of-range refused, no probability) → saved model +
+   live SHAP (TreeExplainer, Milestone 1 setup) → probability, class, actual finish → SHAP plot beside the explanation of the
+   chosen model. Explanation context: values, top 3 up/down contributions with size words and "about N percentage points"
+   (one feature removed from the raw log-odds, then calibrated: computed, the model never calculates), global importance,
+   the 4 zero-weight features (never a reason), 3 graph fact queries before the race date. The model must name features by
+   their exact labels, so fidelity is measured without a judge. Found on the first test: the model read "last 20 car
+   starts" as "at Spa"; the fact labels now say "at any circuit". Check: `eval/check_ui.py` group 8 (19 checks).
 5. ~~`app/` chat view~~ done 5 Dec, design `docs/chatview.html` ("PIT WALL"). `app/chat_view.py` (turn pipeline, thread,
    entity-cache strip, quick questions, retrieval trace), `app/subgraph.py` (pyvis drawing + node/edge tables + relationship
    statements), `app/theme.py`, `.streamlit/config.toml`. Settings popover: two models, few/zero-shot, rules/embedding.
@@ -169,4 +185,23 @@ Remaining:
    choice is now honoured; before, the parameters alone picked the variant), and an ambiguous name in a follow-up
    ("What about Verstappen?") now asks Max or Jos instead of "please rephrase". QA items 44-48 cover them; the baseline was
    extended with `--resume` (same prompt, 40 new calls) and items 1-43 are unchanged. Intent accuracy unchanged.
+   6 Dec, second round (from the 40 team questions in `eval/questions_1960_2022.csv`, run with `eval/ask_bot.py`):
+   - "Who scored the most points in 2010/1976?" was refused (no F1 word): "most points", "points leader/tally/total" and
+     "scored the most" now count as F1 words. Other sports (NBA, FIFA, MotoGP, ...) are now refused by name
+     (`OTHER_SPORTS`), since "season" alone made "most points in the 2023 NBA season" look like F1.
+   - "Hill 1996 → Damon" was refused: a bare forename after an answer now swaps to the driver with the cached surname
+     (`EntityExtractor.same_surname`).
+   - "Lotus 1963-1968" gave no data (it matched the 2010-11 "Lotus"): constructors now carry first/last year
+     (`LOOKUPS["constructors"]`, refreshed `state/lookups.json`) and a team name follows the years asked
+     (`constructor_for_years`: Team Lotus in the 1960s, Lotus F1 in 2013).
+   - With a driver cached, "How many wins did Lotus get…" was read as the driver's stats: a team named without a driver or
+     "he/his" now scores as a team question.
+   - Subgraph shown for 4 more variants (`driver_circuit_record`: 8 best finishes; `head_to_head`: 6 latest shared races;
+     `grid_gains_in_race`; `fastest_pit_stops`); rows are unchanged (all gold rows of the snapshot re-checked identical).
+     `grid_gains_in_race` got a tie-break (`finish ASC`): tied drivers could swap order between runs.
+   - Answer cards and the log show the provider model id (`openai/gpt-oss-120b (groq)`), as the brief asks.
+   Checks: try_templates (expected 3 only), try_intent (no errors), eval_intent unchanged (rules 100%, embedding 87.5%),
+   try_llm OK, app/try_app 24/24; the 40 team questions now 40/40 right intent. `eval/qa_snapshot.json` is NOT regenerated
+   (it still shows #37 as refused): regenerate it at the start of the before/after run, and report the pipeline fixes
+   there as an improvement.
 7. README (how to run, how pre-race features are computed, schema unchanged, refused question types), report, rename branch, submit.

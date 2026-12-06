@@ -79,17 +79,19 @@ RETURN {_DRIVER_NAME} AS driver, min(toInteger(s.year)) AS first_season, max(toI
         "name": "driver_circuit_record",
         "required": ["driver_id", "circuit_id"],
         "optional": ["start_year", "end_year"],
-        "graph": False,
+        "graph": True,
         "cypher": f"""
-MATCH (d:Driver {{driverId: $driver_id}})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(c:Circuit {{circuitId: $circuit_id}})
+MATCH path = (d:Driver {{driverId: $driver_id}})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(c:Circuit {{circuitId: $circuit_id}})
 WHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)
   AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)
+WITH d, r, ra, c, path ORDER BY toInteger(r.positionOrder), ra.date DESC
 RETURN {_DRIVER_NAME} AS driver, c.circuit_name AS circuit,
        count(r) AS starts,
        sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,
        sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,
        round(avg(toFloat(r.positionOrder)), 2) AS avg_finish,
-       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year
+       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year,
+       collect(path)[0..8] AS _paths
 """,
     }],
 
@@ -120,20 +122,22 @@ RETURN con.constructor_name AS constructor, $start_year AS from_year, $end_year 
         "name": "head_to_head",
         "required": ["driver_a", "driver_b"],
         "optional": ["constructor_id", "start_year", "end_year"],
-        "graph": False,
+        "graph": True,
         "cypher": """
-MATCH (a:Driver {driverId: $driver_a})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)<-[:FOR_RACE]-(rb:Result)-[:BY_DRIVER]->(b:Driver {driverId: $driver_b})
+MATCH path = (a:Driver {driverId: $driver_a})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)<-[:FOR_RACE]-(rb:Result)-[:BY_DRIVER]->(b:Driver {driverId: $driver_b})
 MATCH (ra)-[:FOR_CONSTRUCTOR]->(ca:Constructor), (rb)-[:FOR_CONSTRUCTOR]->(cb:Constructor)
 WHERE ($constructor_id IS NULL OR (ca.constructorId = $constructor_id AND cb.constructorId = $constructor_id))
   AND ($start_year IS NULL OR toInteger(race.year) >= $start_year)
   AND ($end_year IS NULL OR toInteger(race.year) <= $end_year)
+WITH a, b, ra, rb, race, ca, cb, path ORDER BY race.date DESC
 RETURN a.forename + ' ' + a.surname AS driver_a, b.forename + ' ' + b.surname AS driver_b,
        collect(DISTINCT CASE WHEN ca = cb THEN ca.constructor_name END) AS shared_team,
        sum(CASE WHEN ca = cb THEN 1 ELSE 0 END) AS races_as_teammates,
        count(race) AS shared_races,
        sum(CASE WHEN toInteger(ra.positionOrder) < toInteger(rb.positionOrder) THEN 1 ELSE 0 END) AS a_ahead,
        sum(CASE WHEN toInteger(rb.positionOrder) < toInteger(ra.positionOrder) THEN 1 ELSE 0 END) AS b_ahead,
-       min(toInteger(race.year)) AS first_year, max(toInteger(race.year)) AS last_year
+       min(toInteger(race.year)) AS first_year, max(toInteger(race.year)) AS last_year,
+       collect(path)[0..6] AS _paths
 """,
     }],
 
@@ -179,14 +183,14 @@ RETURN c.circuit_name AS circuit, c.circuit_loc AS location, c.circuit_country A
             "required": ["year"],
             "one_of": ["race_name", "circuit_id"],
             "optional": [],
-            "graph": False,
+            "graph": True,
             "cypher": _RACE_MATCH + """
-MATCH (r:Result)-[:FOR_RACE]->(ra), (r)-[:BY_DRIVER]->(d:Driver)
+MATCH p1 = (r:Result)-[:FOR_RACE]->(ra), p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (ra)-[:AT_CIRCUIT]->(c)
 WHERE toInteger(r.grid) > 0 AND r.positionText =~ '[0-9]+'
 RETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,
        toInteger(r.grid) AS grid, toInteger(r.positionOrder) AS finish,
-       toInteger(r.grid) - toInteger(r.positionOrder) AS places_gained
-ORDER BY places_gained DESC
+       toInteger(r.grid) - toInteger(r.positionOrder) AS places_gained, [p1, p2, p3] AS _paths
+ORDER BY places_gained DESC, finish ASC
 LIMIT 5
 """,
         },
@@ -217,13 +221,13 @@ RETURN d.forename + ' ' + d.surname AS driver,
             "required": ["year"],
             "one_of": ["race_name", "circuit_id"],
             "optional": [],
-            "graph": False,
+            "graph": True,
             "cypher": _RACE_MATCH + """
-MATCH (p:PitStop)-[:FOR_RACE]->(ra), (p)-[:BY_DRIVER]->(d:Driver)
+MATCH p1 = (p:PitStop)-[:FOR_RACE]->(ra), p2 = (p)-[:BY_DRIVER]->(d:Driver)
 WHERE p.milliseconds IS NOT NULL
 RETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,
        toInteger(p.lap) AS lap, toInteger(p.stop) AS stop_number,
-       round(toFloat(p.milliseconds) / 1000.0, 3) AS pit_lane_seconds
+       round(toFloat(p.milliseconds) / 1000.0, 3) AS pit_lane_seconds, [p1, p2] AS _paths
 ORDER BY pit_lane_seconds ASC
 LIMIT 5
 """,
@@ -299,10 +303,95 @@ LIMIT 30
 """,
         },
     ],
+
+    # 9. Retirements and finishing status (Result -> Status; new relative to the Milestone 2 queries):
+    #    a race's retirements with the reason, or a driver's finishes / did-not-finish counts with the top reasons.
+    "retirements": [
+        {
+            "name": "race_retirements",
+            "required": ["year"],
+            "one_of": ["race_name", "circuit_id"],
+            "optional": ["driver_id"],
+            "graph": True,
+            "cypher": _RACE_MATCH + """
+MATCH p1 = (r:Result)-[:FOR_RACE]->(ra), p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:HAS_STATUS]->(st:Status)
+WHERE NOT (st.status = 'Finished' OR st.status STARTS WITH '+')
+  AND ($driver_id IS NULL OR d.driverId = $driver_id)
+RETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,
+       st.status AS reason, toInteger(r.laps) AS laps_completed, [p1, p2, p3] AS _paths
+ORDER BY laps_completed DESC, driver
+LIMIT 10
+""",
+        },
+        {
+            "name": "driver_finish_record",
+            "required": ["driver_id"],
+            "optional": ["start_year", "end_year"],
+            "graph": False,
+            "cypher": """
+MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race), (r)-[:HAS_STATUS]->(st:Status)
+WHERE ($start_year IS NULL OR toInteger(ra.year) >= $start_year)
+  AND ($end_year IS NULL OR toInteger(ra.year) <= $end_year)
+WITH d, st.status AS status, count(r) AS n, (st.status = 'Finished' OR st.status STARTS WITH '+') AS classified
+ORDER BY n DESC
+WITH d, collect({status: status, n: n, classified: classified}) AS groups
+RETURN d.forename + ' ' + d.surname AS driver,
+       reduce(s = 0, g IN groups | s + g.n) AS starts,
+       reduce(s = 0, g IN groups | s + CASE WHEN g.classified THEN g.n ELSE 0 END) AS finishes,
+       reduce(s = 0, g IN groups | s + CASE WHEN g.classified THEN 0 ELSE g.n END) AS did_not_finish,
+       [g IN groups WHERE NOT g.classified | g.status + ' (' + toString(g.n) + ')'][0..5] AS top_reasons
+""",
+        },
+    ],
+
 }
 
 # Not graph intents: routed elsewhere by the app.
 NON_GRAPH_INTENTS = ["out_of_scope", "podium_prediction"]
+
+# Pre-race facts for the podium explanation (Section 4c). Not chat intents: the prediction view runs all three for
+# the scored driver, team and circuit. Every one keeps only races whose date is STRICTLY BEFORE $before_date
+# (ISO 'YYYY-MM-DD'; compared as strings, which orders ISO dates correctly whether ra.date is a date or a string),
+# so nothing from the scored race or later can reach the explanation.
+PREDICTION_FACTS: Dict[str, dict] = {
+    "driver_at_circuit_before": {
+        "label": "Driver's record at this circuit in earlier races",
+        "required": ["driver_id", "circuit_id", "before_date"],
+        "cypher": """
+MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuit_id})
+WHERE toString(ra.date) < $before_date
+RETURN c.circuit_name AS circuit, count(r) AS starts,
+       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins,
+       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums,
+       min(toInteger(r.positionOrder)) AS best_finish, max(toInteger(ra.year)) AS last_year_raced_here
+""",
+    },
+    "constructor_reliability_before": {
+        "label": "Team reliability: its last 20 car starts at any circuit before this race",
+        "required": ["constructor_id", "before_date"],
+        "cypher": """
+MATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race),
+      (r)-[:HAS_STATUS]->(st:Status)
+WHERE toString(ra.date) < $before_date
+WITH c, r, ra, st ORDER BY ra.date DESC LIMIT 20
+WITH c, collect(st.status) AS statuses, min(toString(ra.date)) AS since
+RETURN c.constructor_name AS team, size(statuses) AS car_starts,
+       size([s IN statuses WHERE s = 'Finished' OR s STARTS WITH '+']) AS finishes,
+       size([s IN statuses WHERE NOT (s = 'Finished' OR s STARTS WITH '+')]) AS did_not_finish, since
+""",
+    },
+    "driver_season_before": {
+        "label": "Driver's season so far, before the race (Grand Prix results; sprint points not included)",
+        "required": ["driver_id", "season", "before_date"],
+        "cypher": """
+MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)
+WHERE toInteger(ra.year) = $season AND toString(ra.date) < $before_date
+RETURN $season AS season, count(r) AS races_so_far, sum(toFloat(r.points)) AS grand_prix_points_so_far,
+       sum(CASE WHEN toInteger(r.positionOrder) = 1 THEN 1 ELSE 0 END) AS wins_so_far,
+       sum(CASE WHEN toInteger(r.positionOrder) <= 3 THEN 1 ELSE 0 END) AS podiums_so_far
+""",
+    },
+}
 ALL_INTENTS = list(TEMPLATES) + NON_GRAPH_INTENTS
 
 # What each template's numbers cover; passed to the LLM so it can state the scope (Section 3a).
@@ -318,6 +407,8 @@ SCOPE_NOTES = {
     "head_to_head": "Only races where both drivers have a result; when a team is given, only races where both drove for it. Finishing order includes retirements (positionOrder).",
     "team_changes": "A team is matched by its name in each season, so a rebrand (e.g. Racing Point to Aston Martin, Renault to Alpine) counts as a change; drivers who raced in only one of the two seasons are not listed.",
     "driver_qualifying_record": "Qualifying data exists from 1994; Q3 exists from 2006, so Q3 appearances before then are 0.",
+    "race_retirements": "Results whose status is neither 'Finished' nor '+N Laps' (retirements and other non-finishes, with the status recorded for each); at most 10 are listed.",
+    "driver_finish_record": "A finish is a result with status 'Finished' or '+N Laps'; every other status counts as did_not_finish (retirements and other non-finishes). top_reasons are the 5 most common statuses.",
 }
 
 # ---- lookups used by intent/ to turn names into ids --------------------------------------
@@ -330,7 +421,9 @@ RETURN d.driverId AS id, d.forename AS forename, d.surname AS surname, d.code AS
 """,
     "constructors": """
 MATCH (c:Constructor)
-RETURN c.constructorId AS id, c.constructor_name AS name, c.constructorRef AS ref
+OPTIONAL MATCH (c)<-[:FOR_CONSTRUCTOR]-(:Result)-[:FOR_RACE]->(ra:Race)
+RETURN c.constructorId AS id, c.constructor_name AS name, c.constructorRef AS ref,
+       min(toInteger(ra.year)) AS first_year, max(toInteger(ra.year)) AS last_year
 """,
     "circuits": """
 MATCH (c:Circuit)

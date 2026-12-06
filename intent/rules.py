@@ -41,10 +41,18 @@ INTENT_PATTERNS: Dict[str, List[Tuple[str, float]]] = {
         (r"\b(ever|career|before|until|up to|over the years|all[- ]time)\b", 0.3),
     ],
     "constructor_performance": [
-        (r"\b(reliab\w*|finish(ing)? rate|dnfs?|retire\w*|breakdowns?|mechanical\w*|classified)\b", 3.0),
+        (r"\b(reliab\w*|finish(ing)? rate|classified)\b", 3.0),
         (r"\b(team|constructor|outfit|squad)\b", 0.5),
         (r"\bhow (did|well did|good was|strong was|reliable)\b", 0.5),
         (r"\b(points?|wins?|podiums?|perform\w*|results?)\b", 0.5),
+    ],
+    # retirements and finishing status: "retired", "DNF", "did not finish", "broke down" (a team asked about
+    # these without a driver or a race is a reliability question, see score_intents)
+    "retirements": [
+        (r"\b(retire[ds]?|retiring|retirements?|dnfs?|did not finish|didn'?t finish|didnt finish|not finish(ed)?|fail(s|ed)? to finish|"
+         r"never finished|broke down|breakdowns?|mechanical (failures?|problems?|issues?)|dropped out|pulled out|"
+         r"(went|going) out|why did .{0,40}(stop|retire))\b", 3.5),
+        (r"\b(reasons?|status|causes?)\b.{0,30}\b(retire\w*|dnfs?|not finish\w*|out)\b", 1.0),
     ],
     "head_to_head": [
         (r"\b(head[- ]to[- ]head|h2h|versus|vs\.?|against|compared?( to| with)?|comparison)\b", 2.5),
@@ -90,23 +98,36 @@ OUT_OF_SCOPE_TOPICS = re.compile(
 # Words that make a message about Formula 1 even when no driver, team or circuit is named.
 F1_WORDS = re.compile(
     r"\b(f1|formula (1|one)|grand prix|gp|race|races|raced|racing|driver|drivers|team|teams|constructors?|circuit|"
-    r"track|season|seasons|championship|champion|title|standings|points table|podiums?|pole|qualifying|grid|pit|lap|laps)\b")
+    r"track|season|seasons|championship|champion|title|standings|points table|podiums?|pole|qualifying|grid|pit|lap|laps|"
+    r"most points|points (leaders?|tally|totals?)|scored the most)\b")
+# Other sports and series: never Formula 1, even with "season", "points" or "champion" in the message.
+OTHER_SPORTS = re.compile(
+    r"\b(nba|nfl|nhl|mlb|fifa|uefa|world cup|premier league|la liga|champions league|super bowl|olympics?|"
+    r"football|soccer|basketball|baseball|tennis|cricket|golf|rugby|hockey|boxing|ufc|"
+    r"motogp|nascar|indycar|formula e|wec|wrc|rally)\b")
+
 # Generic sports words: about F1 only inside a conversation that already has a topic ("How many wins?"),
 # not on their own ("Who won the 2018 World Cup?").
-SPORT_WORDS = re.compile(r"\b(win|wins|won|winner|points|victor(y|ies)|finish\w*|results?|record|stops?)\b")
+SPORT_WORDS = re.compile(r"\b(win|wins|won|winner|points|victor(y|ies)|finish\w*|results?|record|stops?|"
+                         r"retire[ds]?|retirements?|dnfs?|did not finish|didn'?t finish)\b")
 
 
-def out_of_scope_reason(message: str, has_entities: bool, in_conversation: bool = False) -> Optional[str]:
+def out_of_scope_reason(message: str, has_entities: bool, in_conversation: bool = False,
+                        answering: bool = False) -> Optional[str]:
     """Why a message is out of scope by rule, or None. Shared by both classifiers.
 
     has_entities: a driver, team, circuit or race was named (a bare year only counts during a conversation).
     in_conversation: the session cache already has an intent.
+    answering: the last turn was our clarifying question, so a bare reply ("Nico") is not "not about F1".
     """
     text = fold(message)
+    if OTHER_SPORTS.search(text):
+        return "not about Formula 1"
     m = OUT_OF_SCOPE_TOPICS.search(text)
     if m:
         return f"topic not in the knowledge graph: '{m.group(0)}'"
-    if not has_entities and not F1_WORDS.search(text) and not (in_conversation and SPORT_WORDS.search(text)):
+    if not answering and not has_entities and not F1_WORDS.search(text) \
+            and not (in_conversation and SPORT_WORDS.search(text)):
         return "not about Formula 1"
     return None
 
@@ -119,7 +140,9 @@ def score_intents(message: str, entities: dict, cached_driver: bool = False) -> 
     text = fold(message)
     scores = {intent: sum(w for p, w in patterns if re.search(p, text)) for intent, patterns in INTENT_PATTERNS.items()}
     drivers = sum(1 for slot in ("driver", "driver_b") if entities.get(slot))
-    driver_available = drivers > 0 or cached_driver or re.search(r"\b(he|his|him|she|her)\b", text)
+    pronoun = re.search(r"\b(he|his|him|she|her)\b", text)
+    # a team named without a driver or "he/his" is a team question, even with a driver cached from before
+    driver_available = drivers > 0 or pronoun or (cached_driver and not entities.get("constructor"))
     if drivers == 2:
         scores["head_to_head"] += 2.0
     elif scores["head_to_head"] < 2.5:
@@ -128,6 +151,12 @@ def score_intents(message: str, entities: dict, cached_driver: bool = False) -> 
         scores["driver_circuit_record"] += 2.5
     elif not (drivers and entities.get("circuit")):
         scores["driver_circuit_record"] = 0.0
+    if scores["retirements"] > 0:
+        if entities.get("constructor") and not drivers and not entities.get("race"):
+            scores["constructor_performance"] += scores["retirements"]   # "How many Williams cars retired?": team reliability
+            scores["retirements"] = 0.0
+        elif not (driver_available or entities.get("race") or entities.get("circuit")):
+            scores["retirements"] *= 0.3          # retirements of whom, or at which race?
     if not driver_available:
         scores["driver_season_stats"] *= 0.3   # driver stats without a driver are usually race or team questions
     if entities.get("constructor") and not drivers:

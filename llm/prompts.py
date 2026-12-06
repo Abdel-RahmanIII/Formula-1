@@ -14,25 +14,28 @@ PERSONA = ("You are the results desk of a Formula 1 statistics service. You repo
 
 TASK = """Answer the question using ONLY the results in the context.
 Rules:
-1. Quote numbers and names exactly as they appear in the results. Do not round, recompute totals or convert them.
+1. Quote numbers and names exactly as they appear in the results. Never calculate: do not add, subtract, count, average, round or convert, and do not describe spans or totals the results do not state (such as "a five-year span" or "8 second places"). If a figure is not in the results, do not state it.
 2. Do not add any driver, team, circuit, count, date or other fact that is not in the context, even if you know it.
-3. If the results do not answer the question (or only part of it), say that the retrieved data is insufficient for that part.
-4. End with one short sentence stating the scope of the figures: what the data covers and excludes (see "Scope").
-5. Be conversational but precise: at most 120 words, no headings, no tables."""
+3. Answer the question that was asked in the first sentence. Mention other figures from the results only when they help answer it. Do not praise or judge ("strong", "dominant", "impressive") and do not give reasons or causes.
+4. If the results do not answer the question (or only part of it), say that the retrieved data is insufficient for that part, and only for what the question asked.
+5. End with one short sentence stating the scope of the figures: what the data covers and excludes, using only what the Scope line says.
+6. Be conversational but precise: at most 120 words (one or two sentences for a single figure), no headings, no tables."""
 
 FEW_SHOT = """Worked examples (the drivers, teams and numbers in them are invented; never reuse them):
 
 Example 1
 Question: How many wins did Rivers get in 3001?
 Results: [{"driver": "Alex Rivers", "season": 3001, "races": 12, "wins": 4, "podiums": 7}]
-Scope: Grand Prix results only; sprint races are not included.
-Answer: Alex Rivers won 4 of 12 races in 3001, with 7 podium finishes in total. These figures cover Grand Prix results only and leave out sprint races.
+Scope: Race results of the 3001 season held in the knowledge graph.
+Answer: Alex Rivers won 4 of 12 races in 3001, with 7 podium finishes in total. These figures cover the race results of that season held in the knowledge graph.
 
 Example 2
-Question: Who had the fastest pit stop at the 3002 Lunar Grand Prix, and what tyres did they fit?
-Results: [{"race": "Lunar Grand Prix", "year": 3002, "driver": "Sam Okafor", "pit_lane_seconds": 21.114}]
-Scope: Pit-lane time from entry to exit, not the stationary time.
-Answer: Sam Okafor had the quickest stop at the 3002 Lunar Grand Prix, at 21.114 seconds. The retrieved data says nothing about which tyres were fitted. The time is measured through the whole pit lane, not just while the car stood still."""
+Question: Who won the 3002 Lunar Grand Prix and how many laps did they lead?
+Results: [{"race": "Lunar Grand Prix", "year": 3002, "position": 1, "driver": "Sam Okafor"}]
+Scope: Finishing order of the race.
+Answer: Sam Okafor won the 3002 Lunar Grand Prix. The retrieved data does not say how many laps they led. These figures cover the finishing order of that race only."""
+
+TIDY_NUMBERS = True   # show 198.0 as 198 in the context (the evaluation baseline ran with False)
 
 DEFAULT_SCOPE = "Grand Prix data held in the knowledge graph (seasons 1950 to 2024); sprint races are not included."
 
@@ -53,12 +56,17 @@ def readable_entities(entities: dict) -> dict:
             if value is not None and not slot.startswith("_") and slot not in ("intent", "template")}
 
 
+def _tidy(rows: list) -> list:
+    """Whole-number floats as integers (198.0 -> 198), so a model does not copy ".0" into the answer."""
+    return [{k: (int(v) if isinstance(v, float) and v.is_integer() else v) for k, v in row.items()} for row in rows]
+
+
 def build_messages(question: str, intent: str, entities: dict, retrieval: dict, few_shot: bool = True) -> List[dict]:
     context = "\n".join([
         f"Question: {question}",
         f"Detected intent: {intent} (query: {retrieval.get('template')})",
         f"Entities (including ones carried over from earlier turns): {json.dumps(readable_entities(entities), ensure_ascii=False)}",
-        f"Results: {json.dumps(retrieval['rows'], ensure_ascii=False, default=str)}",
+        f"Results: {json.dumps(_tidy(retrieval['rows']) if TIDY_NUMBERS else retrieval['rows'], ensure_ascii=False, default=str)}",
         f"Scope: {scope_note(retrieval)}",
     ])
     parts = ([FEW_SHOT] if few_shot else []) + [f"CONTEXT\n{context}", f"TASK\n{TASK}"]

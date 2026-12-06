@@ -158,6 +158,56 @@ class EntityExtractor:
         d = self.drivers[did]
         return {"id": did, "name": self.driver_name(did), "years": [d["first_year"], d["last_year"]]}
 
+    COMPARISON = re.compile(r"\b(vs\.?|versus|compare[ds]?|comparing|against|beat|beaten|than|head to head)\b")
+
+    def _prefer_driver(self, entries: list, match, text: str, season, year_range) -> bool:
+        """A name that is both a team and a surname ("Prost", "McLaren", "Brabham", "Williams"): the driver when
+        the years asked fit the driver but not the team ("Senna vs Prost in 1989": the Prost team ran 1997-2001),
+        or when it is compared with another driver ("Senna vs Prost")."""
+        years = (season, season) if season else tuple(year_range) if year_range else None
+        if years:
+            team = any(self._team_active(p, years) for _, k, p in entries if k == "constructor")
+            driver = any(self._active(p, years) for _, k, p in entries if k == "surname")
+            if driver != team:
+                return driver
+        before, after = text[max(0, match.start() - 16):match.start()], text[match.end():match.end() + 12]
+        if re.search(r"\b(at|for|with|in|of|from|by|driving)\s+(the\s+)?$", before):
+            return False                      # "... at McLaren": the team
+        participant = re.search(r"\b(vs\.?|versus|against|than|compare|comparing|and|or|beat|between)\s+(the\s+)?$", before) \
+            or re.match(r"\s*(vs\.?|versus|against|and|or|,)(\s|$)", after)
+        if participant and self.COMPARISON.search(text):
+            others = [o for o in self.pattern.finditer(text) if o.span() != match.span()
+                      and {k for _, k, _ in self.phrases[o.group(0)]} & {"driver", "surname"}
+                      and "constructor" not in {k for _, k, _ in self.phrases[o.group(0)]}]
+            return bool(others)
+        return False
+
+    def same_surname(self, message: str, did: int) -> Optional[dict]:
+        """A bare forename after an answer about a driver: "Damon" after Hill -> Damon Hill (a different Hill)."""
+        surname, text = fold(self.drivers[did]["surname"]), fold(message)
+        hits = [i for i, d in self.drivers.items() if fold(d["surname"]) == surname
+                and re.search(rf"\b{re.escape(fold(d['forename'].split()[0]))}\b", text)]
+        return self.driver_ref(hits[0]) if len(hits) == 1 else None
+
+    def constructor_for_years(self, cid: int, season: Optional[int], year_range: Optional[list]) -> int:
+        """The team of that name that raced in the years asked: "Lotus" in 1963-1968 is "Team Lotus", not the
+        2010-2011 "Lotus". Kept as is when it raced then, when no years are given, or when no other team fits."""
+        years = (season, season) if season else tuple(year_range) if year_range else None
+        if years is None or self._team_active(cid, years):
+            return cid
+        word = fold(self.constructors[cid]["name"])
+        others = [c for c in self.constructors.values() if c["id"] != cid and self._team_active(c["id"], years)
+                  and re.search(rf"(?<![\w-]){re.escape(word)}(?![\w-])", fold(c["name"]))]
+        if not others:
+            return cid
+        # a works team ("Team Lotus") before a chassis-engine entry ("Lotus-Climax"), then the longest-running one
+        others.sort(key=lambda c: ("-" in c["name"], -((c["last_year"] or 0) - (c["first_year"] or 0))))
+        return others[0]["id"]
+
+    def _team_active(self, cid: int, years: Tuple[int, int]) -> bool:
+        c = self.constructors[cid]
+        return c.get("first_year") is not None and c["first_year"] <= years[1] and c["last_year"] >= years[0]
+
     def _active(self, did: int, years: Optional[Tuple[int, int]]) -> bool:
         if years is None:
             return True
@@ -215,6 +265,8 @@ class EntityExtractor:
         found: List[tuple] = []   # (start, end, kind, payloads)
         for m in self.pattern.finditer(text):
             entries = sorted(self.phrases[m.group(0)])
+            if {"constructor", "surname"} <= {k for _, k, _ in entries} and self._prefer_driver(entries, m, text, season, year_range):
+                entries = [e for e in entries if e[1] == "surname"]
             best = entries[0][0]
             kinds = [(k, p) for prio, k, p in entries if prio == best]
             kind = kinds[0][0]
@@ -247,7 +299,7 @@ class EntityExtractor:
             entities["circuit"] = {"id": cid, "name": self.circuits[cid]["name"]}
         constructor = next((f for f in found if f[2] == "constructor"), None)
         if constructor:
-            cid = constructor[3][0]
+            cid = self.constructor_for_years(constructor[3][0], season, year_range)
             entities["constructor"] = {"id": cid, "name": self.constructors[cid]["name"]}
 
         context_years: Optional[Tuple[int, int]] = None

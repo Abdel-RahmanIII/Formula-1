@@ -1,0 +1,236 @@
+{
+  "source": "valid range: model_df, all seasons 1950-2024 (24,482 rows); default and typical: training seasons <= 2019 (22,355 rows)",
+  "features": {
+    "grid": {
+      "min": 1.0,
+      "max": 34.0,
+      "train_min": 1.0,
+      "train_max": 34.0,
+      "p01": 1.0,
+      "p99": 26.0,
+      "median": 12.0,
+      "missing_share": 0.0,
+      "rows": 22355
+    },
+    "pit_start": {
+      "min": 0.0,
+      "max": 1.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "p01": 0.0,
+      "p99": 0.0,
+      "median": 0.0,
+      "missing_share": 0.0,
+      "rows": 22355
+    },
+    "front_row": {
+      "min": 0.0,
+      "max": 1.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "p01": 0.0,
+      "p99": 1.0,
+      "median": 0.0,
+      "missing_share": 0.0,
+      "rows": 22355
+    },
+    "teammate_grid_diff": {
+      "min": -26.0,
+      "max": 26.0,
+      "train_min": -26.0,
+      "train_max": 26.0,
+      "p01": -14.666666666666666,
+      "p99": 15.0,
+      "median": 0.0,
+      "missing_share": 0.0756,
+      "rows": 22355
+    },
+    "quali_position": {
+      "min": 1.0,
+      "max": 26.0,
+      "train_min": 1.0,
+      "train_max": 26.0,
+      "p01": 1.0,
+      "p99": 24.0,
+      "median": 11.0,
+      "missing_share": 0.6291,
+      "rows": 22355
+    },
+    "gap_to_pole": {
+      "min": 0.0,
+      "max": 45.59564946468022,
+      "train_min": 0.0,
+      "train_max": 37.7965359844932,
+      "p01": 0.0,
+      "p99": 11.45648811390402,
+      "median": 1.961168615761344,
+      "missing_share": 0.635,
+      "rows": 22355
+    },
+    "q3_reached": {
+      "min": 0.0,
+      "max": 1.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "p01": 0.0,
+      "p99": 1.0,
+      "median": 0.0,
+      "missing_share": 0.7449,
+      "rows": 22355
+    },
+    "missing_quali_flag": {
+      "min": 0.0,
+      "max": 1.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "p01": 0.0,
+      "p99": 1.0,
+      "median": 1.0,
+      "missing_share": 0.0,
+      "rows": 22355
+    },
+    "driver_rolling_podium_rate_5": {
+      "min": 0.0,
+      "max": 1.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "p01": 0.0,
+      "p99": 1.0,
+      "median": 0.0,
+      "missing_share": 0.0297,
+      "rows": 22355
+    },
+    "driver_rolling_avg_finish_5": {
+      "min": 1.0,
+      "max": 31.0,
+      "train_min": 1.0,
+      "train_max": 31.0,
+      "p01": 1.8,
+      "p99": 21.0,
+      "median": 12.0,
+      "missing_share": 0.0297,
+      "rows": 22355
+    },
+    "driver_career_podium_rate": {
+      "min": 0.0,
+      "max": 1.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "p01": 0.0,
+      "p99": 0.6086956521739131,
+      "median": 0.05,
+      "missing_share": 0.0297,
+      "rows": 22355
+    },
+    "constructor_rolling_podium_rate_5": {
+      "min": 0.0,
+      "max": 1.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "p01": 0.0,
+      "p99": 0.8,
+      "median": 0.0,
+      "missing_share": 0.0112,
+      "rows": 22355
+    },
+    "constructor_rolling_points_5": {
+      "min": 0.0,
+      "max": 0.7974137931034483,
+      "train_min": 0.0,
+      "train_max": 0.7974137931034483,
+      "p01": 0.0,
+      "p99": 0.5603448275862069,
+      "median": 0.048,
+      "missing_share": 0.0112,
+      "rows": 22355
+    },
+    "driver_pre_race_points": {
+      "min": 0.0,
+      "max": 1.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "p01": 0.0,
+      "p99": 1.0,
+      "median": 0.047619047619047616,
+      "missing_share": 0.0,
+      "rows": 22355
+    },
+    "driver_pre_race_rank": {
+      "min": 1.0,
+      "max": 102.0,
+      "train_min": 1.0,
+      "train_max": 102.0,
+      "p01": 1.0,
+      "p99": 42.0,
+      "median": 12.0,
+      "missing_share": 0.1223,
+      "rows": 22355
+    },
+    "constructor_pre_race_points": {
+      "min": 0.0,
+      "max": 1.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "p01": 0.0,
+      "p99": 1.0,
+      "median": 0.11403508771929824,
+      "missing_share": 0.0477,
+      "rows": 22355
+    },
+    "constructor_pre_race_rank": {
+      "min": 1.0,
+      "max": 20.0,
+      "train_min": 1.0,
+      "train_max": 20.0,
+      "p01": 1.0,
+      "p99": 16.0,
+      "median": 6.0,
+      "missing_share": 0.1209,
+      "rows": 22355
+    },
+    "field_size": {
+      "min": 6.0,
+      "max": 34.0,
+      "train_min": 6.0,
+      "train_max": 34.0,
+      "p01": 15.0,
+      "p99": 30.0,
+      "median": 22.0,
+      "missing_share": 0.0,
+      "rows": 22355
+    },
+    "round": {
+      "min": 1.0,
+      "max": 24.0,
+      "train_min": 1.0,
+      "train_max": 21.0,
+      "p01": 1.0,
+      "p99": 19.0,
+      "median": 8.0,
+      "missing_share": 0.0,
+      "rows": 22355
+    },
+    "is_home_race": {
+      "min": 0.0,
+      "max": 1.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "p01": 0.0,
+      "p99": 1.0,
+      "median": 0.0,
+      "missing_share": 0.0,
+      "rows": 22355
+    },
+    "circuit_historical_podium_rate": {
+      "min": 0.0,
+      "max": 1.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "p01": 0.0,
+      "p99": 1.0,
+      "median": 0.0,
+      "missing_share": 0.3144,
+      "rows": 22355
+    }
+  }
+}

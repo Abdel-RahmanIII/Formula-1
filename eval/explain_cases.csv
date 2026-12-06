@@ -1,0 +1,9 @@
+id,case,driver_id,race_id,grid,why
+1,predicted podium · finished P1,844,1128,,Leclerc from pole at Monaco 2024
+2,predicted podium · finished P1,830,1110,,Verstappen at Spa 2023 (started 6th after a gearbox penalty)
+3,predicted podium · finished P4 (miss),1,1110,3,the chat example: Hamilton at Spa 2023 with the grid given as P3
+4,predicted podium · finished P19 (miss),832,1092,,Sainz at Suzuka 2022 (crashed on lap 1)
+5,predicted no podium · finished P8,1,1080,,Hamilton at Monaco 2022 from 8th
+6,predicted no podium · won (miss),830,1141,,Verstappen at Interlagos 2024 from 17th
+7,pit-lane start,815,1100,0,Pérez at Melbourne 2023 from the pit lane
+8,what-if grid,846,1122,1,Norris at Jeddah 2024 if he had started from pole (he started 6th)

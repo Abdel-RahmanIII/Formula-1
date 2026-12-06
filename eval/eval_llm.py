@@ -46,7 +46,7 @@ print_lock = threading.Lock()
 
 def prompt_version() -> str:
     """Short hash of the prompt text, so a results file always says which prompt produced it."""
-    text = prompts.PERSONA + prompts.TASK + prompts.FEW_SHOT + prompts.DEFAULT_SCOPE
+    text = prompts.PERSONA + prompts.TASK + prompts.FEW_SHOT + prompts.DEFAULT_SCOPE + ("tidy" if prompts.TIDY_NUMBERS else "")
     return hashlib.sha1(text.encode()).hexdigest()[:8]
 
 
@@ -167,7 +167,13 @@ def main() -> None:
     parser.add_argument("--styles", nargs="+", default=list(STYLES), choices=list(STYLES))
     parser.add_argument("--resume", action="store_true", help="keep earlier successful calls, redo the rest")
     parser.add_argument("--rescore", action="store_true", help="only recompute the scores of an existing run")
+    parser.add_argument("--prompts", choices=["current", "baseline"], default="current",
+                        help="baseline = the frozen first prompt (llm/prompts_baseline.py), for the 'before' of before/after")
     args = parser.parse_args()
+    if args.prompts == "baseline":
+        from llm import prompts_baseline
+        prompts.PERSONA, prompts.TASK, prompts.FEW_SHOT = prompts_baseline.PERSONA, prompts_baseline.TASK, prompts_baseline.FEW_SHOT
+        prompts.TIDY_NUMBERS = False
     OUT.mkdir(parents=True, exist_ok=True)
     answers_file = OUT / f"llm_answers_{args.tag}.csv"
 
@@ -184,6 +190,7 @@ def main() -> None:
         if args.resume and answers_file.exists():
             done = pd.read_csv(answers_file, keep_default_na=False, na_values={"error": [""]})
             done = done[(done["error"].isna()) & (done["prompt_version"] == version)]
+            done = done[[by_id.get(i, {}).get("pipeline", {}).get("outcome") == o for i, o in zip(done["id"], done["outcome"])]]
         done_keys = set(zip(done.get("id", []), done.get("model", []), done.get("style", [])))
         answerable = [i for i in items if i["pipeline"]["outcome"] == "answer"]
         jobs = {m: [(i, s) for i in answerable for s in args.styles if (i["id"], m, s) not in done_keys]

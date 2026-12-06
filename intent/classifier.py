@@ -93,6 +93,7 @@ def update_cache(cache: dict, result: dict) -> dict:
         updated["intent"] = result["intent"]
         updated["template"] = result.get("template")
     updated["_pending"] = result.get("pending")
+    updated["_asked"] = bool(result.get("needs_clarification"))   # the next message may be the answer to our question
     return updated
 
 
@@ -182,6 +183,14 @@ def _fits_intent(intent: str, entities: dict) -> bool:
     return any(entities.get(slot) is not None and SLOT_PARAMS[slot] & used for slot in SLOT_PARAMS)
 
 
+def _foreign_slots(intent: str, entities: dict) -> List[str]:
+    """Slots named in the message that no template of the intent takes ("at Spielberg" after a driver-stats question)."""
+    if intent == "podium_prediction":
+        return []
+    used = {p for v in TEMPLATES[intent] for p in v["required"] + v.get("one_of", []) + v.get("optional", [])}
+    return [slot for slot in SLOT_PARAMS if entities.get(slot) is not None and not SLOT_PARAMS[slot] & used]
+
+
 def _content_words(message: str, spans: list) -> List[str]:
     for start, end, _ in sorted(spans, reverse=True):
         message = message[:start] + " " + message[end:]
@@ -211,13 +220,21 @@ def classify(message: str, cache: Optional[dict] = None, method: str = DEPLOYED_
         resolved = extractor.resolve_pending(message, pending["candidates"])
         if resolved:
             entities[pending["slot"]] = resolved
-            ambiguous = [a for a in ambiguous if a["slot"] != pending["slot"]]
+            ambiguous = [a for a in ambiguous if a["slot"] != pending["slot"]] + list(pending.get("queue") or [])
+
+    # a bare forename naming another driver with the cached surname ("Damon" after an answer about Hill)
+    if not (pending and pending.get("candidates")) and cache.get("driver") and not ambiguous \
+            and not entities.get("driver") and len(_content_words(message, extracted["spans"])) <= 3:
+        other = extractor.same_surname(message, cache["driver"]["id"])
+        if other:
+            entities["driver"] = other
 
     named = any(entities.get(s) is not None for s in ("driver", "driver_b", "constructor", "circuit", "race")) or bool(ambiguous)
     has_entities = named or ((entities.get("season") or entities.get("year_range")) is not None and bool(cache.get("intent")))
 
     # 2. out of scope by rule (never by similarity alone)
-    reason = out_of_scope_reason(message, has_entities, in_conversation=bool(cache.get("intent")))
+    reason = out_of_scope_reason(message, has_entities, in_conversation=bool(cache.get("intent")),
+                                 answering=bool(cache.get("_asked")))
     if reason and not (pending and pending.get("candidates") and entities.get(pending["slot"])):
         result.update(intent="out_of_scope", confidence=1.0, method="rules", reason=reason)
         return result
@@ -242,7 +259,7 @@ def classify(message: str, cache: Optional[dict] = None, method: str = DEPLOYED_
     answered_pending = bool(pending and pending.get("candidates") and entities.get(pending["slot"]))
     is_follow_up = cached_intent and (answered_pending or (
         _fits_intent(cached_intent, scoring) and (
-            (method == "rules" and intent is None)
+            (intent is None and not _foreign_slots(cached_intent, scoring))   # declined: no pattern / below score or margin
             or (FOLLOW_UP_CUE.search(fold(message)) and len(content) <= 2)
             or not content)))
     if is_follow_up:
@@ -262,7 +279,8 @@ def classify(message: str, cache: Optional[dict] = None, method: str = DEPLOYED_
         item = ambiguous[0]
         result.update(needs_clarification=True, clarification_question=_ambiguity_question(item),
                       pending={"slot": item["slot"], "candidates": item["candidates"], "intent": intent,
-                               "template": cache.get("template") if result["follow_up"] else None})
+                               "template": cache.get("template") if result["follow_up"] else None,
+                               "queue": ambiguous[1:]})      # a second ambiguous name is asked after this one
         return result
 
     merged = merge_entities(cache, entities)

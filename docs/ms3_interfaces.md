@@ -59,6 +59,8 @@ run_template(intent: str, params: dict, template: str | None = None) -> {
 
 Pass `template=classification["template"]`: two variants of an intent can take the same parameters (season points
 leaders and the drivers of a season both take `season`), so the parameters alone do not say which one was asked.
+`is_graph` is True for `race_podium`, `driver_circuit_record`, `head_to_head`, `grid_gains_in_race` and
+`fastest_pit_stops`; the subgraph is a small sample (best finishes, latest shared races), the rows are the full answer.
 Without `template`, the first variant whose parameters are present runs; `hint_only` variants (`driver_career_stats`,
 `season_drivers`) run only when named.
 
@@ -89,7 +91,31 @@ Log every turn with `llm.turn_log.log_turn(message, classification, entities, re
 `score`, `probability` (calibrated), `label`, `threshold`, `features`, `shap_values`, `base_value`,
 `top_positive`, `top_negative`.
 
-Form fields, ranges and validation: `prediction/feature_spec.py`.
+Form fields, ranges and validation: `prediction/feature_spec.py` (ranges from `artifacts/feature_ranges.json`).
+
+Chat → view: a `podium_prediction` turn sets `st.session_state.prefill_request = {driver_id, race_id, grid, constructor_id}`
+(any may be None; grid 0 = pit-lane start), `prefill_context` (display names) and bumps `prefill_version`.
+
+`prediction.features.prefill(driver_id, race_id=None, grid=None, constructor_id=None) -> dict`:
+```python
+{
+    "values": {feature: float},          # only the features that could be filled; the rest use the spec default
+    "source": {feature: "data" | "chat" | "derived"},
+    "race": {"id", "name", "year", "date", "circuit_id"} | None,
+    "driver_name": str | None, "constructor_id": int | None, "constructor_name": str | None,
+    "actual": {"position": int | None, "position_order": int, "podium": 0 | 1} | None,   # position None = not classified
+    "teammate_grids": [float],           # to keep teammate_grid_diff consistent when the grid is edited
+    "notes": [str],                      # shown above the form
+}
+```
+
+`retrieval.graph.run_prediction_facts({driver_id, constructor_id, circuit_id, season, before_date})`
+→ `[{name, label, cypher, params, rows, error?}]` (queries in `retrieval/templates.py: PREDICTION_FACTS`, all `< $before_date`).
+
+`prediction.explain`: `build_context(result, info, facts, predictor) -> {text, top_up, top_down, zero_weight, effects,
+probability, label}`, `explain(context, model) -> {text, model, model_id, error, latency_s, input_tokens, output_tokens}`
+(error = "API connection error" with the fallback wording), `score_explanation(text, context) -> {named, fidelity_recall,
+fidelity_precision, zero_weight_cited, unsupported_numbers, causal_words, words}`.
 
 ## 5. Log → `logs/turns.jsonl` (Member 4)
 

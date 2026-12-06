@@ -9,6 +9,11 @@ from typing import Optional
 LOG_PATH = Path(__file__).resolve().parents[1] / "logs" / "turns.jsonl"
 
 
+def _model_id(model: Optional[str]) -> Optional[str]:
+    from llm.client import MODELS
+    return MODELS[model]["id"] if model in MODELS else None
+
+
 def log_turn(message: str, classification: dict, entities: dict, retrieval: Optional[dict] = None,
              llm: Optional[dict] = None, path: Path = LOG_PATH) -> dict:
     """Append a turn. retrieval and llm are None for clarifications and refusals, which are logged too."""
@@ -19,7 +24,7 @@ def log_turn(message: str, classification: dict, entities: dict, retrieval: Opti
         "template": retrieval.get("template"), "cypher": retrieval.get("cypher"), "params": retrieval.get("params"),
         "rows": retrieval.get("rows"),
         "prompt": llm.get("prompt"), "answer": llm.get("answer") or classification.get("clarification_question"),
-        "model": llm.get("model"), "latency_s": llm.get("latency_s"), "input_tokens": llm.get("input_tokens"),
+        "model": llm.get("model"), "model_id": _model_id(llm.get("model")), "latency_s": llm.get("latency_s"), "input_tokens": llm.get("input_tokens"),
         "output_tokens": llm.get("output_tokens"), "error": llm.get("error"),
     }
     path.parent.mkdir(parents=True, exist_ok=True)

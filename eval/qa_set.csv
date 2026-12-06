@@ -47,3 +47,48 @@ id,category,turns,intent,template,gold_params,ask,rate
 46,standard,Which drivers raced in the 2021 season?,season_history,season_drivers,"{""season"": 2021}",drivers_in_season,0
 47,standard,Who drove for McLaren in 2020?,season_history,season_drivers,"{""season"": 2020, ""constructor_id"": ""McLaren""}",driver,0
 48,ambiguous,How many podiums did Leclerc get in 2022? || What about Verstappen? || Max,driver_season_stats,driver_season_stats,"{""driver_id"": ""Max Verstappen"", ""season"": 2022}",podiums,0
+49,standard,How many wins did Nigel Mansell achieve in 1992?,driver_season_stats,driver_season_stats,"{""driver_id"": ""Nigel Mansell"", ""season"": 1992}",wins,0
+50,standard,What was Kimi Räikkönen's points total in 2007?,driver_season_stats,driver_season_stats,"{""driver_id"": ""Kimi Räikkönen"", ""season"": 2007}",points,0
+51,follow_up,How many podiums did Ayrton Senna get in 1988? || And in 1991?,driver_season_stats,driver_season_stats,"{""driver_id"": ""Ayrton Senna"", ""season"": 1991}",podiums,0
+52,ambiguous,How many races did Hill win in 1996? || Damon,driver_season_stats,driver_season_stats,"{""driver_id"": ""Damon Hill"", ""season"": 1996}",wins,0
+53,standard,How many wins did Ayrton Senna have at Monaco?,driver_circuit_record,driver_circuit_record,"{""driver_id"": ""Ayrton Senna"", ""circuit_id"": ""Circuit de Monaco""}",wins,0
+54,standard,What is Alain Prost's record at Silverstone?,driver_circuit_record,driver_circuit_record,"{""driver_id"": ""Alain Prost"", ""circuit_id"": ""Silverstone""}",starts;wins;podiums,0
+55,standard,How many podiums did Lewis Hamilton get at Interlagos before 2020?,driver_circuit_record,driver_circuit_record,"{""driver_id"": ""Lewis Hamilton"", ""circuit_id"": ""Autódromo José Carlos Pace"", ""start_year"": 1950, ""end_year"": 2019}",podiums,0
+56,follow_up,How many wins did Sebastian Vettel have at Singapore? || And at Monza?,driver_circuit_record,driver_circuit_record,"{""driver_id"": ""Sebastian Vettel"", ""circuit_id"": ""Monza""}",wins,0
+57,standard,How reliable was McLaren between 1988 and 1991?,constructor_performance,constructor_performance,"{""constructor_id"": ""McLaren"", ""start_year"": 1988, ""end_year"": 1991}",finish_rate_pct,0
+58,standard,How many wins did Mercedes get from 2014 to 2016?,constructor_performance,constructor_performance,"{""constructor_id"": ""Mercedes"", ""start_year"": 2014, ""end_year"": 2016}",wins,0
+59,standard,How many points did Renault score between 2005 and 2006?,constructor_performance,constructor_performance,"{""constructor_id"": ""Renault"", ""start_year"": 2005, ""end_year"": 2006}",points,0
+60,follow_up,How reliable was Ferrari between 2000 and 2004? || And Williams?,constructor_performance,constructor_performance,"{""constructor_id"": ""Williams"", ""start_year"": 2000, ""end_year"": 2004}",finish_rate_pct,0
+61,ambiguous,"Who finished ahead more often, Hamilton or Rosberg at Mercedes? || Lewis || Nico",head_to_head,head_to_head,"{""driver_a"": ""Lewis Hamilton"", ""driver_b"": ""Nico Rosberg"", ""constructor_id"": ""Mercedes""}",a_ahead;b_ahead,0
+62,standard,Senna vs Prost in 1989,head_to_head,head_to_head,"{""driver_a"": ""Ayrton Senna"", ""driver_b"": ""Alain Prost"", ""start_year"": 1989, ""end_year"": 1989}",a_ahead;b_ahead,0
+63,standard,How often did Leclerc beat Sainz when they were teammates at Ferrari up to 2022?,head_to_head,head_to_head,"{""driver_a"": ""Charles Leclerc"", ""driver_b"": ""Carlos Sainz"", ""constructor_id"": ""Ferrari"", ""end_year"": 2022}",a_ahead,0
+64,standard,Compare Mika Häkkinen and David Coulthard at McLaren,head_to_head,head_to_head,"{""driver_a"": ""Mika Häkkinen"", ""driver_b"": ""David Coulthard"", ""constructor_id"": ""McLaren""}",a_ahead;b_ahead,0
+65,standard,Who won the 2008 Brazilian Grand Prix?,race_circuit_facts,race_podium,"{""race_name"": ""Brazilian Grand Prix"", ""year"": 2008}",driver[position=1],0
+66,standard,Who was on the podium at the 2012 European Grand Prix?,race_circuit_facts,race_podium,"{""race_name"": ""European Grand Prix"", ""year"": 2012}",driver,0
+67,standard,Where is Spa-Francorchamps and how many races were held there?,race_circuit_facts,circuit_facts,"{""circuit_id"": ""Spa-Francorchamps""}",location;country;races_held,0
+68,follow_up,Who won the 1998 Belgian Grand Prix? || And in 2000?,race_circuit_facts,race_podium,"{""race_name"": ""Belgian Grand Prix"", ""year"": 2000}",driver[position=1],0
+69,standard,Which driver gained the most places from the grid at Interlagos in 2019?,qualifying_grid,grid_gains_in_race,"{""race_name"": ""Brazilian Grand Prix"", ""year"": 2019}",driver[0];places_gained[0],0
+70,standard,How many pole positions did Lewis Hamilton get in 2016?,qualifying_grid,driver_qualifying_record,"{""driver_id"": ""Lewis Hamilton"", ""start_year"": 2016, ""end_year"": 2016}",pole_positions,0
+71,follow_up,How many pole positions did Sebastian Vettel get in 2011? || And in 2013?,qualifying_grid,driver_qualifying_record,"{""driver_id"": ""Sebastian Vettel"", ""start_year"": 2013, ""end_year"": 2013}",pole_positions,0
+72,standard,How many times did Daniel Ricciardo reach Q3 between 2014 and 2018?,qualifying_grid,driver_qualifying_record,"{""driver_id"": ""Daniel Ricciardo"", ""start_year"": 2014, ""end_year"": 2018}",q3_appearances,0
+73,standard,What was the fastest pit stop at the 2019 Brazilian Grand Prix?,pit_stops,fastest_pit_stops,"{""race_name"": ""Brazilian Grand Prix"", ""year"": 2019}",driver[0];pit_lane_seconds[0],0
+74,standard,How many stops per race did Max Verstappen make in 2021?,pit_stops,stops_per_driver,"{""driver_id"": ""Max Verstappen"", ""year"": 2021}",avg_stops_per_race,0
+75,standard,Who had the quickest pit stops at the 2022 Dutch Grand Prix?,pit_stops,fastest_pit_stops,"{""race_name"": ""Dutch Grand Prix"", ""year"": 2022}",driver[0];pit_lane_seconds[0],0
+76,standard,How many pit stops per race did Sebastian Vettel average in 2017?,pit_stops,stops_per_driver,"{""driver_id"": ""Sebastian Vettel"", ""year"": 2017}",avg_stops_per_race,0
+77,standard,Who led the championship points in 1994?,season_history,season_points_leaders,"{""season"": 1994}",driver[0];race_points[0],0
+78,standard,Which drivers changed teams between 2014 and 2015?,season_history,team_changes,"{""start_year"": 2014, ""end_year"": 2015}",driver,0
+79,standard,Who scored the most points in 1976?,season_history,season_points_leaders,"{""season"": 1976}",driver[0];race_points[0],0
+80,follow_up,Who led the championship points in 2007? || And in 2008?,season_history,season_points_leaders,"{""season"": 2008}",driver[0];race_points[0],0
+81,out_of_scope,What tyre compound did Vettel start on at Suzuka in 2019?,out_of_scope,,,,0
+82,out_of_scope,Who won the 2022 NBA Finals?,out_of_scope,,,,0
+83,out_of_scope,What is the tallest mountain in the world?,out_of_scope,,,,0
+84,out_of_scope,How much was Lewis Hamilton's salary in 2020?,out_of_scope,,,,0
+85,standard,How many wins did Niki Lauda get in 1975?,driver_season_stats,driver_season_stats,"{""driver_id"": ""Niki Lauda"", ""season"": 1975}",wins,0
+86,standard,How many wins did Jim Clark have at Silverstone?,driver_circuit_record,driver_circuit_record,"{""driver_id"": ""Jim Clark"", ""circuit_id"": ""Silverstone""}",wins,0
+87,standard,How many wins did Lotus get from 1963 to 1968?,constructor_performance,constructor_performance,"{""constructor_id"": ""Team Lotus"", ""start_year"": 1963, ""end_year"": 1968}",wins,0
+88,standard,Which drivers changed teams between 1995 and 1996?,season_history,team_changes,"{""start_year"": 1995, ""end_year"": 1996}",driver,0
+89,standard,How many races did Lewis Hamilton not finish in 2021?,retirements,driver_finish_record,"{""driver_id"": ""Lewis Hamilton"", ""start_year"": 2021, ""end_year"": 2021}",did_not_finish;starts,1
+90,standard,Who retired from the 2021 British Grand Prix?,retirements,race_retirements,"{""race_name"": ""British Grand Prix"", ""year"": 2021}",driver,1
+91,standard,How many DNFs did Fernando Alonso have in his career?,retirements,driver_finish_record,"{""driver_id"": ""Fernando Alonso""}",did_not_finish,1
+92,follow_up,How many podiums did Lewis Hamilton get in 2021? || How many times did he retire?,retirements,driver_finish_record,"{""driver_id"": ""Lewis Hamilton"", ""start_year"": 2021, ""end_year"": 2021}",did_not_finish,1
+93,standard,Why did Max Verstappen retire at the 2021 British Grand Prix?,retirements,race_retirements,"{""race_name"": ""British Grand Prix"", ""year"": 2021, ""driver_id"": ""Max Verstappen""}",reason,0

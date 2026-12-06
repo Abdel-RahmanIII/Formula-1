@@ -3,20 +3,25 @@
 One entry per model feature, in model order (artifacts/model_meta.json "features").
 The Streamlit form reads this to build each input and to validate it.
 
-STARTER VALUES: min/max/default below were read from artifacts/lime_background.csv
-(4,027 training rows). Before submission, recompute them from the full training table
-(model_df, seasons <= 2019) in formula-1.ipynb and cite that in the report as the
-justification for each range.
+Valid ranges and defaults come from the data, not by hand: artifacts/feature_ranges.json, written by
+prediction/export_features.py from the notebook's modelling table.
+    min / max   the smallest and largest value in the data, all seasons 1950-2024 (24,482 rows): a value outside
+                it is refused. (Training alone would refuse real races: 2023-24 have rounds 22-24, training stops
+                at 21. Beyond the training range the trees treat a value like the largest one they saw.)
+    default     the median on the training seasons (<= 2019, 22,355 rows), shown in gray in the form
+    typical     the 1st-99th percentile on the training seasons, shown in the help text so the user knows what is usual
 
 optional=True means the field may be left empty: the value is passed to the model as NaN
-(LightGBM routes missing values itself; do not impute). optional=False fields are refused
-when empty.
+(LightGBM routes missing values itself; do not impute). optional=False fields are refused when empty.
 """
 from __future__ import annotations
 
+import json
+import math
+from pathlib import Path
 from typing import Dict, List, Mapping, Optional, Tuple
 
-import math
+RANGES_FILE = Path(__file__).resolve().parents[1] / "artifacts" / "feature_ranges.json"
 
 FEATURE_SPEC: List[Dict] = [
     # ---- grid ---------------------------------------------------------------------
@@ -69,6 +74,24 @@ FEATURE_SPEC: List[Dict] = [
          default=0.0, unit="share", optional=True, help="Share of the driver's earlier races here that ended on the podium. (The model gives this no weight.)"),
 ]
 
+
+def _apply_data_ranges() -> str:
+    """Overwrite the placeholder min/max/default above with the training-data statistics."""
+    data = json.loads(RANGES_FILE.read_text(encoding="utf-8"))
+    for spec in FEATURE_SPEC:
+        stats = data["features"][spec["name"]]
+        whole = spec["kind"] in ("int", "bool")
+        spec["min"] = int(stats["min"]) if whole else round(stats["min"], 3)
+        spec["max"] = int(stats["max"]) if whole else round(stats["max"], 3)
+        spec["default"] = int(round(stats["median"])) if whole else round(stats["median"], 3)
+        if spec["kind"] == "bool" and spec["optional"]:
+            spec["default"] = None          # q3_reached: missing in 74% of training rows, so "unknown", not "no"
+        spec["typical"] = (stats["p01"], stats["p99"])
+        spec["missing_share"] = stats["missing_share"]
+    return data["source"]
+
+
+RANGES_SOURCE = _apply_data_ranges()
 SPEC_BY_NAME: Dict[str, Dict] = {spec["name"]: spec for spec in FEATURE_SPEC}
 
 

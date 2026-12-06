@@ -72,6 +72,10 @@ CASES = [
     ("Which drivers raced in the 2021 season?", "season_history", {"season": 2021}, "season_drivers"),
     ("Who drove for McLaren in 2020?", "season_history", {"season": 2020, "constructor_id": constructor("McLaren")},
      "season_drivers"),
+    ("How many races did Hamilton not finish in 2021?", "retirements",
+     {"driver_id": driver("Hamilton", "Lewis"), "start_year": 2021, "end_year": 2021}, "driver_finish_record"),
+    ("Who retired from the 2021 British Grand Prix?", "retirements",
+     {"race_name": "British Grand Prix", "year": 2021}, "race_retirements"),
 ]
 
 for question, intent, params, *template in CASES:

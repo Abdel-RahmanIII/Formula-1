@@ -78,6 +78,7 @@ header[data-testid="stHeader"]{background:transparent;height:0;}
 [class*="st-key-clarify-"] button{border-radius:999px}
 .pw-cardhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--pw-outline);padding-bottom:8px;
   font-family:var(--pw-mono);font-size:12px;color:var(--pw-text2);gap:8px}
+.pw-cardhead{gap:4px 12px}.pw-cardhead>span:last-child{white-space:nowrap}.pw-cardhead>span:first-child{min-width:0;overflow-wrap:anywhere}
 .pw-cardhead .tag{color:var(--pw-cyan)} .pw-cardhead .err{color:#fff;font-weight:600}
 .pw-statehead{display:flex;justify-content:space-between;font-family:var(--pw-label);font-size:12px;letter-spacing:.48px;
   text-transform:uppercase;color:var(--pw-text2)}

@@ -97,6 +97,18 @@ EXAMPLES: Dict[str, List[str]] = {
         "How many stops did Alonso make per race in 2012?",
         "What strategy did teams use in Bahrain 2024: how many stops?",
     ],
+    "retirements": [
+        "How many races did Hamilton retire from in 2021?",
+        "Why did Verstappen retire at the 2022 Australian Grand Prix?",
+        "Who failed to finish the 2021 British Grand Prix?",
+        "How many times did Alonso not finish a race in 2015?",
+        "What were the main reasons Massa retired from races?",
+        "Which drivers retired at Monza in 2019?",
+        "How many DNFs did Leclerc have in 2022?",
+        "Did Vettel finish the 2018 Italian Grand Prix?",
+        "How often did Raikkonen break down or crash out in his career?",
+        "Who dropped out of the 2020 Bahrain Grand Prix and why?",
+    ],
     "season_history": [
         "Who led the championship points in 2021?",
         "Which drivers changed teams between 2020 and 2021?",

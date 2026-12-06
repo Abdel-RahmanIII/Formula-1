@@ -18,7 +18,7 @@ from dotenv import load_dotenv
 from neo4j import GraphDatabase
 from neo4j.graph import Node, Path as GraphPath, Relationship
 
-from retrieval.templates import LOOKUPS, SCOPE_NOTES, TEMPLATES
+from retrieval.templates import LOOKUPS, PREDICTION_FACTS, SCOPE_NOTES, TEMPLATES
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
@@ -123,6 +123,27 @@ def run_template(intent: str, params: Dict[str, Any], template: Optional[str] = 
         "missing": [],
         "scope": SCOPE_NOTES.get(variant["name"]),
     }
+
+
+def run_prediction_facts(params: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Every PREDICTION_FACTS query whose parameters are all given: [{name, label, cypher, params, rows}].
+
+    params: driver_id, constructor_id, circuit_id, season, before_date ('YYYY-MM-DD', the scored race's date).
+    A query with a missing parameter is skipped; a query that fails is returned with an "error" instead of rows.
+    """
+    out = []
+    with get_driver().session(database=_database()) as session:
+        for name, spec in PREDICTION_FACTS.items():
+            if any(params.get(p) is None for p in spec["required"]):
+                continue
+            query_params = {p: params[p] for p in spec["required"]}
+            item = {"name": name, "label": spec["label"], "cypher": spec["cypher"].strip(), "params": query_params}
+            try:
+                item["rows"] = [dict(record) for record in session.run(spec["cypher"], query_params)]
+            except Exception as error:   # noqa: BLE001 - shown in the view, never fatal
+                item["rows"], item["error"] = [], type(error).__name__
+            out.append(item)
+    return out
 
 
 def run_lookup(name: str) -> List[dict]:

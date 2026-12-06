@@ -22,7 +22,9 @@ from typing import Iterable, List, Optional, Tuple
 
 from intent.entities import COMMON_WORD_SURNAMES, fold
 from intent.rules import OUT_OF_SCOPE_TOPICS
-from llm.prompts import FEW_SHOT
+from llm.prompts import FEW_SHOT as _FEW_SHOT_NOW
+from llm.prompts_baseline import FEW_SHOT as _FEW_SHOT_BASELINE
+FEW_SHOT = _FEW_SHOT_BASELINE + "\n" + _FEW_SHOT_NOW     # a leak of either version's example topics counts, so before and after compare
 
 ROOT = Path(__file__).resolve().parents[1]
 

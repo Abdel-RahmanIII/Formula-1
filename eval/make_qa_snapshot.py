@@ -11,7 +11,8 @@ For each item of eval/qa_set.csv:
   * gold: the correct template run with the gold parameters of the CSV (names resolved to ids here). The brief
     asks for gold facts taken from the correct template at evaluation time, not hand-written numbers.
   * stage: where the pipeline went wrong before any language model: intent (wrong intent or template, or an
-    unexpected refusal / clarification) or entity (right template, different rows). "ok" otherwise.
+    unexpected refusal / clarification), entity (right template, different parameters, so different rows) or
+    query (right template and the same parameters as the gold run, yet different rows). "ok" otherwise.
 """
 import json
 import sys
@@ -120,7 +121,11 @@ def pipeline_stage(item: dict, pipeline: dict, gold: dict | None) -> str:
         return "intent"
     if pipeline["retrieval"]["template"] != item["template"]:
         return "intent"
-    return "ok" if same_rows(pipeline["retrieval"]["rows"], gold["rows"]) else "entity"
+    if same_rows(pipeline["retrieval"]["rows"], gold["rows"]):
+        return "ok"
+    # different rows: a different parameter set means the wrong entity or year was extracted; the same parameters
+    # with different rows means the template itself returned the wrong thing (the brief's "query" stage)
+    return "query" if pipeline["retrieval"]["params"] == gold["params"] else "entity"
 
 
 def main() -> None:

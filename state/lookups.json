@@ -7754,1062 +7754,1486 @@
   {
    "id": 1,
    "name": "McLaren",
-   "ref": "mclaren"
+   "ref": "mclaren",
+   "first_year": 1968,
+   "last_year": 2024
   },
   {
    "id": 2,
    "name": "BMW Sauber",
-   "ref": "bmw_sauber"
+   "ref": "bmw_sauber",
+   "first_year": 2006,
+   "last_year": 2009
   },
   {
    "id": 3,
    "name": "Williams",
-   "ref": "williams"
+   "ref": "williams",
+   "first_year": 1975,
+   "last_year": 2024
   },
   {
    "id": 4,
    "name": "Renault",
-   "ref": "renault"
+   "ref": "renault",
+   "first_year": 1977,
+   "last_year": 2020
   },
   {
    "id": 5,
    "name": "Toro Rosso",
-   "ref": "toro_rosso"
+   "ref": "toro_rosso",
+   "first_year": 2006,
+   "last_year": 2019
   },
   {
    "id": 6,
    "name": "Ferrari",
-   "ref": "ferrari"
+   "ref": "ferrari",
+   "first_year": 1950,
+   "last_year": 2024
   },
   {
    "id": 7,
    "name": "Toyota",
-   "ref": "toyota"
+   "ref": "toyota",
+   "first_year": 2002,
+   "last_year": 2009
   },
   {
    "id": 8,
    "name": "Super Aguri",
-   "ref": "super_aguri"
+   "ref": "super_aguri",
+   "first_year": 2006,
+   "last_year": 2008
   },
   {
    "id": 9,
    "name": "Red Bull",
-   "ref": "red_bull"
+   "ref": "red_bull",
+   "first_year": 2005,
+   "last_year": 2024
   },
   {
    "id": 10,
    "name": "Force India",
-   "ref": "force_india"
+   "ref": "force_india",
+   "first_year": 2008,
+   "last_year": 2018
   },
   {
    "id": 11,
    "name": "Honda",
-   "ref": "honda"
+   "ref": "honda",
+   "first_year": 1964,
+   "last_year": 2008
   },
   {
    "id": 12,
    "name": "Spyker",
-   "ref": "spyker"
+   "ref": "spyker",
+   "first_year": 2007,
+   "last_year": 2007
   },
   {
    "id": 13,
    "name": "MF1",
-   "ref": "mf1"
+   "ref": "mf1",
+   "first_year": 2006,
+   "last_year": 2006
   },
   {
    "id": 14,
    "name": "Spyker MF1",
-   "ref": "spyker_mf1"
+   "ref": "spyker_mf1",
+   "first_year": 2006,
+   "last_year": 2006
   },
   {
    "id": 15,
    "name": "Sauber",
-   "ref": "sauber"
+   "ref": "sauber",
+   "first_year": 1993,
+   "last_year": 2024
   },
   {
    "id": 16,
    "name": "BAR",
-   "ref": "bar"
+   "ref": "bar",
+   "first_year": 1999,
+   "last_year": 2005
   },
   {
    "id": 17,
    "name": "Jordan",
-   "ref": "jordan"
+   "ref": "jordan",
+   "first_year": 1991,
+   "last_year": 2005
   },
   {
    "id": 18,
    "name": "Minardi",
-   "ref": "minardi"
+   "ref": "minardi",
+   "first_year": 1985,
+   "last_year": 2005
   },
   {
    "id": 19,
    "name": "Jaguar",
-   "ref": "jaguar"
+   "ref": "jaguar",
+   "first_year": 2000,
+   "last_year": 2004
   },
   {
    "id": 20,
    "name": "Prost",
-   "ref": "prost"
+   "ref": "prost",
+   "first_year": 1997,
+   "last_year": 2001
   },
   {
    "id": 21,
    "name": "Arrows",
-   "ref": "arrows"
+   "ref": "arrows",
+   "first_year": 1978,
+   "last_year": 2002
   },
   {
    "id": 22,
    "name": "Benetton",
-   "ref": "benetton"
+   "ref": "benetton",
+   "first_year": 1986,
+   "last_year": 2001
   },
   {
    "id": 23,
    "name": "Brawn",
-   "ref": "brawn"
+   "ref": "brawn",
+   "first_year": 2009,
+   "last_year": 2009
   },
   {
    "id": 24,
    "name": "Stewart",
-   "ref": "stewart"
+   "ref": "stewart",
+   "first_year": 1997,
+   "last_year": 1999
   },
   {
    "id": 25,
    "name": "Tyrrell",
-   "ref": "tyrrell"
+   "ref": "tyrrell",
+   "first_year": 1970,
+   "last_year": 1998
   },
   {
    "id": 26,
    "name": "Lola",
-   "ref": "lola"
+   "ref": "lola",
+   "first_year": 1962,
+   "last_year": 1997
   },
   {
    "id": 27,
    "name": "Ligier",
-   "ref": "ligier"
+   "ref": "ligier",
+   "first_year": 1976,
+   "last_year": 1996
   },
   {
    "id": 28,
    "name": "Forti",
-   "ref": "forti"
+   "ref": "forti",
+   "first_year": 1995,
+   "last_year": 1996
   },
   {
    "id": 29,
    "name": "Footwork",
-   "ref": "footwork"
+   "ref": "footwork",
+   "first_year": 1991,
+   "last_year": 1996
   },
   {
    "id": 30,
    "name": "Pacific",
-   "ref": "pacific"
+   "ref": "pacific",
+   "first_year": 1994,
+   "last_year": 1995
   },
   {
    "id": 31,
    "name": "Simtek",
-   "ref": "simtek"
+   "ref": "simtek",
+   "first_year": 1994,
+   "last_year": 1995
   },
   {
    "id": 32,
    "name": "Team Lotus",
-   "ref": "team_lotus"
+   "ref": "team_lotus",
+   "first_year": 1958,
+   "last_year": 1994
   },
   {
    "id": 33,
    "name": "Larrousse",
-   "ref": "larrousse"
+   "ref": "larrousse",
+   "first_year": 1987,
+   "last_year": 1994
   },
   {
    "id": 34,
    "name": "Brabham",
-   "ref": "brabham"
+   "ref": "brabham",
+   "first_year": 1962,
+   "last_year": 1992
   },
   {
    "id": 35,
    "name": "Dallara",
-   "ref": "dallara"
+   "ref": "dallara",
+   "first_year": 1988,
+   "last_year": 1992
   },
   {
    "id": 36,
    "name": "Fondmetal",
-   "ref": "fondmetal"
+   "ref": "fondmetal",
+   "first_year": 1991,
+   "last_year": 1992
   },
   {
    "id": 37,
    "name": "March",
-   "ref": "march"
+   "ref": "march",
+   "first_year": 1970,
+   "last_year": 1992
   },
   {
    "id": 38,
    "name": "Andrea Moda",
-   "ref": "moda"
+   "ref": "moda",
+   "first_year": 1992,
+   "last_year": 1992
   },
   {
    "id": 39,
    "name": "AGS",
-   "ref": "ags"
+   "ref": "ags",
+   "first_year": 1986,
+   "last_year": 1991
   },
   {
    "id": 40,
    "name": "Lambo",
-   "ref": "lambo"
+   "ref": "lambo",
+   "first_year": 1991,
+   "last_year": 1991
   },
   {
    "id": 41,
    "name": "Leyton House",
-   "ref": "leyton"
+   "ref": "leyton",
+   "first_year": 1990,
+   "last_year": 1991
   },
   {
    "id": 42,
    "name": "Coloni",
-   "ref": "coloni"
+   "ref": "coloni",
+   "first_year": 1987,
+   "last_year": 1991
   },
   {
    "id": 44,
    "name": "Euro Brun",
-   "ref": "eurobrun"
+   "ref": "eurobrun",
+   "first_year": 1988,
+   "last_year": 1990
   },
   {
    "id": 45,
    "name": "Osella",
-   "ref": "osella"
+   "ref": "osella",
+   "first_year": 1980,
+   "last_year": 1990
   },
   {
    "id": 46,
    "name": "Onyx",
-   "ref": "onyx"
+   "ref": "onyx",
+   "first_year": 1989,
+   "last_year": 1990
   },
   {
    "id": 47,
    "name": "Life",
-   "ref": "life"
+   "ref": "life",
+   "first_year": 1990,
+   "last_year": 1990
   },
   {
    "id": 48,
    "name": "Rial",
-   "ref": "rial"
+   "ref": "rial",
+   "first_year": 1988,
+   "last_year": 1989
   },
   {
    "id": 49,
    "name": "Zakspeed",
-   "ref": "zakspeed"
+   "ref": "zakspeed",
+   "first_year": 1985,
+   "last_year": 1989
   },
   {
    "id": 50,
    "name": "RAM",
-   "ref": "ram"
+   "ref": "ram",
+   "first_year": 1983,
+   "last_year": 1985
   },
   {
    "id": 51,
    "name": "Alfa Romeo",
-   "ref": "alfa"
+   "ref": "alfa",
+   "first_year": 1950,
+   "last_year": 2023
   },
   {
    "id": 52,
    "name": "Spirit",
-   "ref": "spirit"
+   "ref": "spirit",
+   "first_year": 1983,
+   "last_year": 1985
   },
   {
    "id": 53,
    "name": "Toleman",
-   "ref": "toleman"
+   "ref": "toleman",
+   "first_year": 1981,
+   "last_year": 1985
   },
   {
    "id": 54,
    "name": "ATS",
-   "ref": "ats"
+   "ref": "ats",
+   "first_year": 1963,
+   "last_year": 1984
   },
   {
    "id": 55,
    "name": "Theodore",
-   "ref": "theodore"
+   "ref": "theodore",
+   "first_year": 1978,
+   "last_year": 1983
   },
   {
    "id": 56,
    "name": "Fittipaldi",
-   "ref": "fittipaldi"
+   "ref": "fittipaldi",
+   "first_year": 1975,
+   "last_year": 1982
   },
   {
    "id": 57,
    "name": "Ensign",
-   "ref": "ensign"
+   "ref": "ensign",
+   "first_year": 1973,
+   "last_year": 1982
   },
   {
    "id": 58,
    "name": "Shadow",
-   "ref": "shadow"
+   "ref": "shadow",
+   "first_year": 1973,
+   "last_year": 1980
   },
   {
    "id": 59,
    "name": "Wolf",
-   "ref": "wolf"
+   "ref": "wolf",
+   "first_year": 1976,
+   "last_year": 1979
   },
   {
    "id": 60,
    "name": "Merzario",
-   "ref": "merzario"
+   "ref": "merzario",
+   "first_year": 1978,
+   "last_year": 1979
   },
   {
    "id": 61,
    "name": "Kauhsen",
-   "ref": "kauhsen"
+   "ref": "kauhsen",
+   "first_year": 1979,
+   "last_year": 1979
   },
   {
    "id": 62,
    "name": "Rebaque",
-   "ref": "rebaque"
+   "ref": "rebaque",
+   "first_year": 1979,
+   "last_year": 1979
   },
   {
    "id": 63,
    "name": "Surtees",
-   "ref": "surtees"
+   "ref": "surtees",
+   "first_year": 1970,
+   "last_year": 1978
   },
   {
    "id": 64,
    "name": "Hesketh",
-   "ref": "hesketh"
+   "ref": "hesketh",
+   "first_year": 1974,
+   "last_year": 1978
   },
   {
    "id": 65,
    "name": "Martini",
-   "ref": "martini"
+   "ref": "martini",
+   "first_year": 1978,
+   "last_year": 1978
   },
   {
    "id": 66,
    "name": "BRM",
-   "ref": "brm"
+   "ref": "brm",
+   "first_year": 1951,
+   "last_year": 1977
   },
   {
    "id": 67,
    "name": "Penske",
-   "ref": "penske"
+   "ref": "penske",
+   "first_year": 1974,
+   "last_year": 1977
   },
   {
    "id": 68,
    "name": "LEC",
-   "ref": "lec"
+   "ref": "lec",
+   "first_year": 1977,
+   "last_year": 1977
   },
   {
    "id": 69,
    "name": "McGuire",
-   "ref": "mcguire"
+   "ref": "mcguire",
+   "first_year": 1977,
+   "last_year": 1977
   },
   {
    "id": 70,
    "name": "Boro",
-   "ref": "boro"
+   "ref": "boro",
+   "first_year": 1976,
+   "last_year": 1977
   },
   {
    "id": 71,
    "name": "Apollon",
-   "ref": "apollon"
+   "ref": "apollon",
+   "first_year": 1977,
+   "last_year": 1977
   },
   {
    "id": 72,
    "name": "Kojima",
-   "ref": "kojima"
+   "ref": "kojima",
+   "first_year": 1976,
+   "last_year": 1977
   },
   {
    "id": 73,
    "name": "Parnelli",
-   "ref": "parnelli"
+   "ref": "parnelli",
+   "first_year": 1974,
+   "last_year": 1976
   },
   {
    "id": 74,
    "name": "Maki",
-   "ref": "maki"
+   "ref": "maki",
+   "first_year": 1974,
+   "last_year": 1976
   },
   {
    "id": 75,
    "name": "Embassy Hill",
-   "ref": "hill"
+   "ref": "hill",
+   "first_year": 1975,
+   "last_year": 1975
   },
   {
    "id": 76,
    "name": "Lyncar",
-   "ref": "lyncar"
+   "ref": "lyncar",
+   "first_year": 1974,
+   "last_year": 1975
   },
   {
    "id": 77,
    "name": "Trojan",
-   "ref": "trojan"
+   "ref": "trojan",
+   "first_year": 1974,
+   "last_year": 1974
   },
   {
    "id": 78,
    "name": "Amon",
-   "ref": "amon"
+   "ref": "amon",
+   "first_year": 1974,
+   "last_year": 1974
   },
   {
    "id": 79,
    "name": "Token",
-   "ref": "token"
+   "ref": "token",
+   "first_year": 1974,
+   "last_year": 1974
   },
   {
    "id": 80,
    "name": "Iso Marlboro",
-   "ref": "iso_marlboro"
+   "ref": "iso_marlboro",
+   "first_year": 1973,
+   "last_year": 1974
   },
   {
    "id": 81,
    "name": "Tecno",
-   "ref": "tecno"
+   "ref": "tecno",
+   "first_year": 1972,
+   "last_year": 1973
   },
   {
    "id": 82,
    "name": "Matra",
-   "ref": "matra"
+   "ref": "matra",
+   "first_year": 1967,
+   "last_year": 1972
   },
   {
    "id": 83,
    "name": "Politoys",
-   "ref": "politoys"
+   "ref": "politoys",
+   "first_year": 1972,
+   "last_year": 1972
   },
   {
    "id": 84,
    "name": "Connew",
-   "ref": "connew"
+   "ref": "connew",
+   "first_year": 1972,
+   "last_year": 1972
   },
   {
    "id": 85,
    "name": "Bellasi",
-   "ref": "bellasi"
+   "ref": "bellasi",
+   "first_year": 1970,
+   "last_year": 1971
   },
   {
    "id": 86,
    "name": "De Tomaso",
-   "ref": "tomaso"
+   "ref": "tomaso",
+   "first_year": 1962,
+   "last_year": 1970
   },
   {
    "id": 87,
    "name": "Cooper",
-   "ref": "cooper"
+   "ref": "cooper",
+   "first_year": 1950,
+   "last_year": 1962
   },
   {
    "id": 88,
    "name": "Eagle",
-   "ref": "eagle"
+   "ref": "eagle",
+   "first_year": null,
+   "last_year": null
   },
   {
    "id": 89,
    "name": "LDS",
-   "ref": "lds"
+   "ref": "lds",
+   "first_year": 1962,
+   "last_year": 1968
   },
   {
    "id": 90,
    "name": "Protos",
-   "ref": "protos"
+   "ref": "protos",
+   "first_year": 1967,
+   "last_year": 1967
   },
   {
    "id": 91,
    "name": "Shannon",
-   "ref": "shannon"
+   "ref": "shannon",
+   "first_year": 1966,
+   "last_year": 1966
   },
   {
    "id": 92,
    "name": "Scirocco",
-   "ref": "scirocco"
+   "ref": "scirocco",
+   "first_year": 1963,
+   "last_year": 1964
   },
   {
    "id": 93,
    "name": "RE",
-   "ref": "re"
+   "ref": "re",
+   "first_year": 1965,
+   "last_year": 1965
   },
   {
    "id": 94,
    "name": "BRP",
-   "ref": "brp"
+   "ref": "brp",
+   "first_year": 1963,
+   "last_year": 1964
   },
   {
    "id": 95,
    "name": "Porsche",
-   "ref": "porsche"
+   "ref": "porsche",
+   "first_year": 1957,
+   "last_year": 1964
   },
   {
    "id": 96,
    "name": "Derrington",
-   "ref": "derrington"
+   "ref": "derrington",
+   "first_year": 1964,
+   "last_year": 1964
   },
   {
    "id": 97,
    "name": "Gilby",
-   "ref": "gilby"
+   "ref": "gilby",
+   "first_year": 1961,
+   "last_year": 1963
   },
   {
    "id": 98,
    "name": "Stebro",
-   "ref": "stebro"
+   "ref": "stebro",
+   "first_year": 1963,
+   "last_year": 1963
   },
   {
    "id": 99,
    "name": "Emeryson",
-   "ref": "emeryson"
+   "ref": "emeryson",
+   "first_year": 1956,
+   "last_year": 1962
   },
   {
    "id": 100,
    "name": "ENB",
-   "ref": "enb"
+   "ref": "enb",
+   "first_year": 1962,
+   "last_year": 1962
   },
   {
    "id": 101,
    "name": "JBW",
-   "ref": "jbw"
+   "ref": "jbw",
+   "first_year": 1959,
+   "last_year": 1961
   },
   {
    "id": 102,
    "name": "Ferguson",
-   "ref": "ferguson"
+   "ref": "ferguson",
+   "first_year": 1961,
+   "last_year": 1961
   },
   {
    "id": 103,
    "name": "MBM",
-   "ref": "mbm"
+   "ref": "mbm",
+   "first_year": 1961,
+   "last_year": 1961
   },
   {
    "id": 104,
    "name": "Behra-Porsche",
-   "ref": "behra-porsche"
+   "ref": "behra-porsche",
+   "first_year": 1960,
+   "last_year": 1960
   },
   {
    "id": 105,
    "name": "Maserati",
-   "ref": "maserati"
+   "ref": "maserati",
+   "first_year": 1950,
+   "last_year": 1960
   },
   {
    "id": 106,
    "name": "Scarab",
-   "ref": "scarab"
+   "ref": "scarab",
+   "first_year": 1960,
+   "last_year": 1960
   },
   {
    "id": 107,
    "name": "Watson",
-   "ref": "watson"
+   "ref": "watson",
+   "first_year": 1950,
+   "last_year": 1960
   },
   {
    "id": 108,
    "name": "Epperly",
-   "ref": "epperly"
+   "ref": "epperly",
+   "first_year": 1955,
+   "last_year": 1960
   },
   {
    "id": 109,
    "name": "Phillips",
-   "ref": "phillips"
+   "ref": "phillips",
+   "first_year": 1954,
+   "last_year": 1960
   },
   {
    "id": 110,
    "name": "Lesovsky",
-   "ref": "lesovsky"
+   "ref": "lesovsky",
+   "first_year": 1950,
+   "last_year": 1960
   },
   {
    "id": 111,
    "name": "Trevis",
-   "ref": "trevis"
+   "ref": "trevis",
+   "first_year": 1951,
+   "last_year": 1960
   },
   {
    "id": 112,
    "name": "Meskowski",
-   "ref": "meskowski"
+   "ref": "meskowski",
+   "first_year": 1960,
+   "last_year": 1960
   },
   {
    "id": 113,
    "name": "Kurtis Kraft",
-   "ref": "kurtis_kraft"
+   "ref": "kurtis_kraft",
+   "first_year": 1950,
+   "last_year": 1960
   },
   {
    "id": 114,
    "name": "Kuzma",
-   "ref": "kuzma"
+   "ref": "kuzma",
+   "first_year": 1951,
+   "last_year": 1960
   },
   {
    "id": 115,
    "name": "Christensen",
-   "ref": "vhristensen"
+   "ref": "vhristensen",
+   "first_year": 1959,
+   "last_year": 1960
   },
   {
    "id": 116,
    "name": "Ewing",
-   "ref": "ewing"
+   "ref": "ewing",
+   "first_year": 1950,
+   "last_year": 1960
   },
   {
    "id": 117,
    "name": "Aston Martin",
-   "ref": "aston_martin"
+   "ref": "aston_martin",
+   "first_year": 1959,
+   "last_year": 2024
   },
   {
    "id": 118,
    "name": "Vanwall",
-   "ref": "vanwall"
+   "ref": "vanwall",
+   "first_year": 1954,
+   "last_year": 1960
   },
   {
    "id": 119,
    "name": "Moore",
-   "ref": "moore"
+   "ref": "moore",
+   "first_year": 1950,
+   "last_year": 1959
   },
   {
    "id": 120,
    "name": "Dunn",
-   "ref": "dunn"
+   "ref": "dunn",
+   "first_year": 1957,
+   "last_year": 1959
   },
   {
    "id": 121,
    "name": "Elder",
-   "ref": "elder"
+   "ref": "elder",
+   "first_year": 1959,
+   "last_year": 1959
   },
   {
    "id": 122,
    "name": "Sutton",
-   "ref": "sutton"
+   "ref": "sutton",
+   "first_year": 1959,
+   "last_year": 1959
   },
   {
    "id": 123,
    "name": "Fry",
-   "ref": "fry"
+   "ref": "fry",
+   "first_year": 1959,
+   "last_year": 1959
   },
   {
    "id": 124,
    "name": "Tec-Mec",
-   "ref": "tec-mec"
+   "ref": "tec-mec",
+   "first_year": 1959,
+   "last_year": 1959
   },
   {
    "id": 125,
    "name": "Connaught",
-   "ref": "connaught"
+   "ref": "connaught",
+   "first_year": 1952,
+   "last_year": 1959
   },
   {
    "id": 126,
    "name": "Alta",
-   "ref": "alta"
+   "ref": "alta",
+   "first_year": 1950,
+   "last_year": 1952
   },
   {
    "id": 127,
    "name": "OSCA",
-   "ref": "osca"
+   "ref": "osca",
+   "first_year": 1951,
+   "last_year": 1958
   },
   {
    "id": 128,
    "name": "Gordini",
-   "ref": "gordini"
+   "ref": "gordini",
+   "first_year": 1952,
+   "last_year": 1956
   },
   {
    "id": 129,
    "name": "Stevens",
-   "ref": "stevens"
+   "ref": "stevens",
+   "first_year": 1950,
+   "last_year": 1956
   },
   {
    "id": 130,
    "name": "Bugatti",
-   "ref": "bugatti"
+   "ref": "bugatti",
+   "first_year": 1956,
+   "last_year": 1956
   },
   {
    "id": 131,
    "name": "Mercedes",
-   "ref": "mercedes"
+   "ref": "mercedes",
+   "first_year": 1954,
+   "last_year": 2024
   },
   {
    "id": 132,
    "name": "Lancia",
-   "ref": "lancia"
+   "ref": "lancia",
+   "first_year": 1954,
+   "last_year": 1955
   },
   {
    "id": 133,
    "name": "HWM",
-   "ref": "hwm"
+   "ref": "hwm",
+   "first_year": 1951,
+   "last_year": 1955
   },
   {
    "id": 134,
    "name": "Schroeder",
-   "ref": "schroeder"
+   "ref": "schroeder",
+   "first_year": 1951,
+   "last_year": 1955
   },
   {
    "id": 135,
    "name": "Pawl",
-   "ref": "pawl"
+   "ref": "pawl",
+   "first_year": 1951,
+   "last_year": 1955
   },
   {
    "id": 136,
    "name": "Pankratz",
-   "ref": "pankratz"
+   "ref": "pankratz",
+   "first_year": 1954,
+   "last_year": 1955
   },
   {
    "id": 137,
    "name": "Arzani-Volpini",
-   "ref": "arzani-volpini"
+   "ref": "arzani-volpini",
+   "first_year": 1955,
+   "last_year": 1955
   },
   {
    "id": 138,
    "name": "Nichels",
-   "ref": "nichels"
+   "ref": "nichels",
+   "first_year": 1950,
+   "last_year": 1954
   },
   {
    "id": 139,
    "name": "Bromme",
-   "ref": "bromme"
+   "ref": "bromme",
+   "first_year": 1951,
+   "last_year": 1954
   },
   {
    "id": 140,
    "name": "Klenk",
-   "ref": "klenk"
+   "ref": "klenk",
+   "first_year": 1954,
+   "last_year": 1954
   },
   {
    "id": 141,
    "name": "Simca",
-   "ref": "simca"
+   "ref": "simca",
+   "first_year": 1950,
+   "last_year": 1953
   },
   {
    "id": 142,
    "name": "Turner",
-   "ref": "turner"
+   "ref": "turner",
+   "first_year": 1953,
+   "last_year": 1953
   },
   {
    "id": 143,
    "name": "Del Roy",
-   "ref": "del_roy"
+   "ref": "del_roy",
+   "first_year": 1953,
+   "last_year": 1953
   },
   {
    "id": 144,
    "name": "Veritas",
-   "ref": "veritas"
+   "ref": "veritas",
+   "first_year": 1951,
+   "last_year": 1953
   },
   {
    "id": 145,
    "name": "BMW",
-   "ref": "bmw"
+   "ref": "bmw",
+   "first_year": 1952,
+   "last_year": 1953
   },
   {
    "id": 146,
    "name": "EMW",
-   "ref": "emw"
+   "ref": "emw",
+   "first_year": 1953,
+   "last_year": 1953
   },
   {
    "id": 147,
    "name": "AFM",
-   "ref": "afm"
+   "ref": "afm",
+   "first_year": 1952,
+   "last_year": 1953
   },
   {
    "id": 148,
    "name": "Frazer Nash",
-   "ref": "frazer_nash"
+   "ref": "frazer_nash",
+   "first_year": 1952,
+   "last_year": 1952
   },
   {
    "id": 149,
    "name": "Sherman",
-   "ref": "sherman"
+   "ref": "sherman",
+   "first_year": 1951,
+   "last_year": 1952
   },
   {
    "id": 150,
    "name": "Deidt",
-   "ref": "deidt"
+   "ref": "deidt",
+   "first_year": 1950,
+   "last_year": 1952
   },
   {
    "id": 151,
    "name": "ERA",
-   "ref": "era"
+   "ref": "era",
+   "first_year": 1950,
+   "last_year": 1952
   },
   {
    "id": 152,
    "name": "Aston Butterworth",
-   "ref": "butterworth"
+   "ref": "butterworth",
+   "first_year": 1952,
+   "last_year": 1952
   },
   {
    "id": 153,
    "name": "Cisitalia",
-   "ref": "cisitalia"
+   "ref": "cisitalia",
+   "first_year": 1952,
+   "last_year": 1952
   },
   {
    "id": 154,
    "name": "Talbot-Lago",
-   "ref": "lago"
+   "ref": "lago",
+   "first_year": 1950,
+   "last_year": 1951
   },
   {
    "id": 155,
    "name": "Hall",
-   "ref": "hall"
+   "ref": "hall",
+   "first_year": 1951,
+   "last_year": 1951
   },
   {
    "id": 156,
    "name": "Marchese",
-   "ref": "marchese"
+   "ref": "marchese",
+   "first_year": 1950,
+   "last_year": 1951
   },
   {
    "id": 157,
    "name": "Langley",
-   "ref": "langley"
+   "ref": "langley",
+   "first_year": 1950,
+   "last_year": 1950
   },
   {
    "id": 158,
    "name": "Rae",
-   "ref": "rae"
+   "ref": "rae",
+   "first_year": 1950,
+   "last_year": 1950
   },
   {
    "id": 159,
    "name": "Olson",
-   "ref": "olson"
+   "ref": "olson",
+   "first_year": 1950,
+   "last_year": 1950
   },
   {
    "id": 160,
    "name": "Wetteroth",
-   "ref": "wetteroth"
+   "ref": "wetteroth",
+   "first_year": 1950,
+   "last_year": 1950
   },
   {
    "id": 161,
    "name": "Adams",
-   "ref": "adams"
+   "ref": "adams",
+   "first_year": 1950,
+   "last_year": 1950
   },
   {
    "id": 162,
    "name": "Snowberger",
-   "ref": "snowberger"
+   "ref": "snowberger",
+   "first_year": 1950,
+   "last_year": 1950
   },
   {
    "id": 163,
    "name": "Milano",
-   "ref": "milano"
+   "ref": "milano",
+   "first_year": 1950,
+   "last_year": 1950
   },
   {
    "id": 164,
    "name": "HRT",
-   "ref": "hrt"
+   "ref": "hrt",
+   "first_year": 2010,
+   "last_year": 2012
   },
   {
    "id": 167,
    "name": "Cooper-Maserati",
-   "ref": "cooper-maserati"
+   "ref": "cooper-maserati",
+   "first_year": 1959,
+   "last_year": 1969
   },
   {
    "id": 166,
    "name": "Virgin",
-   "ref": "virgin"
+   "ref": "virgin",
+   "first_year": 2010,
+   "last_year": 2011
   },
   {
    "id": 168,
    "name": "Cooper-OSCA",
-   "ref": "cooper-osca"
+   "ref": "cooper-osca",
+   "first_year": 1959,
+   "last_year": 1959
   },
   {
    "id": 169,
    "name": "Cooper-Borgward",
-   "ref": "cooper-borgward"
+   "ref": "cooper-borgward",
+   "first_year": 1959,
+   "last_year": 1959
   },
   {
    "id": 170,
    "name": "Cooper-Climax",
-   "ref": "cooper-climax"
+   "ref": "cooper-climax",
+   "first_year": 1959,
+   "last_year": 1968
   },
   {
    "id": 171,
    "name": "Cooper-Castellotti",
-   "ref": "cooper-castellotti"
+   "ref": "cooper-castellotti",
+   "first_year": 1960,
+   "last_year": 1960
   },
   {
    "id": 172,
    "name": "Lotus-Climax",
-   "ref": "lotus-climax"
+   "ref": "lotus-climax",
+   "first_year": 1961,
+   "last_year": 1967
   },
   {
    "id": 173,
    "name": "Lotus-Maserati",
-   "ref": "lotus-maserati"
+   "ref": "lotus-maserati",
+   "first_year": 1961,
+   "last_year": 1963
   },
   {
    "id": 174,
    "name": "De Tomaso-Osca",
-   "ref": "de_tomaso-osca"
+   "ref": "de_tomaso-osca",
+   "first_year": 1961,
+   "last_year": 1962
   },
   {
    "id": 175,
    "name": "De Tomaso-Alfa Romeo",
-   "ref": "de_tomaso-alfa_romeo"
+   "ref": "de_tomaso-alfa_romeo",
+   "first_year": 1961,
+   "last_year": 1962
   },
   {
    "id": 176,
    "name": "Lotus-BRM",
-   "ref": "lotus-brm"
+   "ref": "lotus-brm",
+   "first_year": 1962,
+   "last_year": 1967
   },
   {
    "id": 177,
    "name": "Lotus-Borgward",
-   "ref": "lotus-borgward"
+   "ref": "lotus-borgward",
+   "first_year": 1962,
+   "last_year": 1963
   },
   {
    "id": 178,
    "name": "Cooper-Alfa Romeo",
-   "ref": "cooper-alfa_romeo"
+   "ref": "cooper-alfa_romeo",
+   "first_year": 1962,
+   "last_year": 1962
   },
   {
    "id": 179,
    "name": "De Tomaso-Ferrari",
-   "ref": "de_tomaso-ferrari"
+   "ref": "de_tomaso-ferrari",
+   "first_year": 1963,
+   "last_year": 1963
   },
   {
    "id": 180,
    "name": "Lotus-Ford",
-   "ref": "lotus-ford"
+   "ref": "lotus-ford",
+   "first_year": 1963,
+   "last_year": 1971
   },
   {
    "id": 181,
    "name": "Brabham-BRM",
-   "ref": "brabham-brm"
+   "ref": "brabham-brm",
+   "first_year": 1964,
+   "last_year": 1966
   },
   {
    "id": 182,
    "name": "Brabham-Ford",
-   "ref": "brabham-ford"
+   "ref": "brabham-ford",
+   "first_year": 1964,
+   "last_year": 1979
   },
   {
    "id": 183,
    "name": "Brabham-Climax",
-   "ref": "brabham-climax"
+   "ref": "brabham-climax",
+   "first_year": 1964,
+   "last_year": 1969
   },
   {
    "id": 184,
    "name": "LDS-Climax",
-   "ref": "lds-climax"
+   "ref": "lds-climax",
+   "first_year": 1965,
+   "last_year": 1967
   },
   {
    "id": 185,
    "name": "LDS-Alfa Romeo",
-   "ref": "lds-alfa_romeo"
+   "ref": "lds-alfa_romeo",
+   "first_year": 1965,
+   "last_year": 1965
   },
   {
    "id": 186,
    "name": "Cooper-Ford",
-   "ref": "cooper-ford"
+   "ref": "cooper-ford",
+   "first_year": 1965,
+   "last_year": 1965
   },
   {
    "id": 187,
    "name": "McLaren-Ford",
-   "ref": "mclaren-ford"
+   "ref": "mclaren-ford",
+   "first_year": 1966,
+   "last_year": 1970
   },
   {
    "id": 188,
    "name": "McLaren-Serenissima",
-   "ref": "mclaren-seren"
+   "ref": "mclaren-seren",
+   "first_year": 1966,
+   "last_year": 1966
   },
   {
    "id": 189,
    "name": "Eagle-Climax",
-   "ref": "eagle-climax"
+   "ref": "eagle-climax",
+   "first_year": 1966,
+   "last_year": 1969
   },
   {
    "id": 190,
    "name": "Eagle-Weslake",
-   "ref": "eagle-weslake"
+   "ref": "eagle-weslake",
+   "first_year": 1966,
+   "last_year": 1968
   },
   {
    "id": 191,
    "name": "Brabham-Repco",
-   "ref": "brabham-repco"
+   "ref": "brabham-repco",
+   "first_year": 1966,
+   "last_year": 1969
   },
   {
    "id": 192,
    "name": "Cooper-Ferrari",
-   "ref": "cooper-ferrari"
+   "ref": "cooper-ferrari",
+   "first_year": 1966,
+   "last_year": 1966
   },
   {
    "id": 193,
    "name": "Cooper-ATS",
-   "ref": "cooper-ats"
+   "ref": "cooper-ats",
+   "first_year": 1967,
+   "last_year": 1967
   },
   {
    "id": 194,
    "name": "McLaren-BRM",
-   "ref": "mclaren-brm"
+   "ref": "mclaren-brm",
+   "first_year": 1967,
+   "last_year": 1968
   },
   {
    "id": 195,
    "name": "Cooper-BRM",
-   "ref": "cooper-brm"
+   "ref": "cooper-brm",
+   "first_year": 1968,
+   "last_year": 1968
   },
   {
    "id": 196,
    "name": "Matra-Ford",
-   "ref": "matra-ford"
+   "ref": "matra-ford",
+   "first_year": 1968,
+   "last_year": 1969
   },
   {
    "id": 197,
    "name": "BRM-Ford",
-   "ref": "brm-ford"
+   "ref": "brm-ford",
+   "first_year": 1969,
+   "last_year": 1969
   },
   {
    "id": 198,
    "name": "McLaren-Alfa Romeo",
-   "ref": "mclaren-alfa_romeo"
+   "ref": "mclaren-alfa_romeo",
+   "first_year": 1970,
+   "last_year": 1970
   },
   {
    "id": 199,
    "name": "March-Alfa Romeo",
-   "ref": "march-alfa_romeo"
+   "ref": "march-alfa_romeo",
+   "first_year": 1971,
+   "last_year": 1971
   },
   {
    "id": 200,
    "name": "March-Ford",
-   "ref": "march-ford"
+   "ref": "march-ford",
+   "first_year": 1971,
+   "last_year": 1971
   },
   {
    "id": 201,
    "name": "Lotus-Pratt &amp; Whitney",
-   "ref": "lotus-pw"
+   "ref": "lotus-pw",
+   "first_year": 1971,
+   "last_year": 1971
   },
   {
    "id": 202,
    "name": "Shadow-Ford",
-   "ref": "shadow-ford"
+   "ref": "shadow-ford",
+   "first_year": 1975,
+   "last_year": 1975
   },
   {
    "id": 203,
    "name": "Shadow-Matra",
-   "ref": "shadow-matra"
+   "ref": "shadow-matra",
+   "first_year": 1975,
+   "last_year": 1975
   },
   {
    "id": 204,
    "name": "Brabham-Alfa Romeo",
-   "ref": "brabham-alfa_romeo"
+   "ref": "brabham-alfa_romeo",
+   "first_year": 1976,
+   "last_year": 1979
   },
   {
    "id": 205,
    "name": "Lotus",
-   "ref": "lotus_racing"
+   "ref": "lotus_racing",
+   "first_year": 2010,
+   "last_year": 2011
   },
   {
    "id": 206,
    "name": "Marussia",
-   "ref": "marussia"
+   "ref": "marussia",
+   "first_year": 2012,
+   "last_year": 2014
   },
   {
    "id": 207,
    "name": "Caterham",
-   "ref": "caterham"
+   "ref": "caterham",
+   "first_year": 2012,
+   "last_year": 2014
   },
   {
    "id": 208,
    "name": "Lotus F1",
-   "ref": "lotus_f1"
+   "ref": "lotus_f1",
+   "first_year": 2012,
+   "last_year": 2015
   },
   {
    "id": 209,
    "name": "Manor Marussia",
-   "ref": "manor"
+   "ref": "manor",
+   "first_year": 2015,
+   "last_year": 2016
   },
   {
    "id": 210,
    "name": "Haas F1 Team",
-   "ref": "haas"
+   "ref": "haas",
+   "first_year": 2016,
+   "last_year": 2024
   },
   {
    "id": 211,
    "name": "Racing Point",
-   "ref": "racing_point"
+   "ref": "racing_point",
+   "first_year": 2019,
+   "last_year": 2020
   },
   {
    "id": 213,
    "name": "AlphaTauri",
-   "ref": "alphatauri"
+   "ref": "alphatauri",
+   "first_year": 2020,
+   "last_year": 2023
   },
   {
    "id": 214,
    "name": "Alpine F1 Team",
-   "ref": "alpine"
+   "ref": "alpine",
+   "first_year": 2021,
+   "last_year": 2024
   },
   {
    "id": 215,
    "name": "RB F1 Team",
-   "ref": "rb"
+   "ref": "rb",
+   "first_year": 2024,
+   "last_year": 2024
   }
  ],
  "circuits": [

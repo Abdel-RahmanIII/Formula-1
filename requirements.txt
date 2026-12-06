@@ -19,3 +19,6 @@ python-dotenv
 httpx
 sentence-transformers
 pyvis
+
+# Optional dev tool only (eval/screenshot_ui.py), not needed to run the app:
+# websocket-client

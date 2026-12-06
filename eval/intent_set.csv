@@ -63,3 +63,9 @@ id,question,intent,kind
 62,Can you explain how photosynthesis works?,out_of_scope,not f1
 63,Who won the sprint race at Interlagos in 2023?,out_of_scope,f1 not in graph
 64,How old is Fernando Alonso?,out_of_scope,f1 not in graph
+65,How many races did Max Verstappen not finish in 2019?,retirements,standard
+66,Who retired from the 2022 Monaco Grand Prix?,retirements,standard
+67,Why did Alonso's car stop at the 2015 Australian Grand Prix?,retirements,reworded
+68,How many times has Lewis Hamilton failed to finish a Grand Prix?,retirements,reworded
+69,Which drivers dropped out of the 2021 Hungarian Grand Prix?,retirements,reworded
+70,What is Michael Schumacher's retirement count for 2003?,retirements,reworded

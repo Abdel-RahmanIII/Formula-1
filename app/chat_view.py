@@ -51,12 +51,13 @@ def init_state() -> None:
     ss.setdefault("model_b", DEFAULT_MODELS[1] if len(DEFAULT_MODELS) > 1 else DEFAULT_MODELS[0])
     ss.setdefault("prompt_style", "Few-shot")
     ss.setdefault("method", "rules")
-    ss.setdefault("prefill", {})
-    ss.setdefault("prefill_context", None)
+    ss.setdefault("prefill_request", None)   # {driver_id, race_id, grid, constructor_id} from a podium_prediction turn
+    ss.setdefault("prefill_context", None)   # the same, as display names for the "From chat" strip
+    ss.setdefault("prefill_version", 0)
 
 
 def reset_session() -> None:
-    for key in ("turns", "cache", "queued", "trace_turn", "prefill", "prefill_context"):
+    for key in ("turns", "cache", "queued", "trace_turn", "prefill_request", "prefill_context", "prediction"):
         st.session_state.pop(key, None)
     init_state()
 
@@ -94,17 +95,22 @@ def run_turn(question: str) -> dict:
         log_turn(question, classification, cache)
     elif intent == "podium_prediction":
         params = classification["params"] or {}
-        prefill, context = {}, {}
-        if params.get("grid") is not None:
-            prefill["grid"] = int(params["grid"])
+        request = {"driver_id": params.get("driver_id"), "race_id": params.get("race_id"),
+                   "grid": None if params.get("grid") is None else int(params["grid"]),
+                   "constructor_id": params.get("constructor_id")}
+        context = {}
         if cache.get("driver"):
             context["driver"] = cache["driver"]["name"]
         if params.get("race"):
             context["race"] = f"{params['race']['year']} {params['race']['name']}"
-        ss.prefill, ss.prefill_context = prefill, context
-        described = ", ".join(f"{k} {v}" for k, v in (context | {f"grid": prefill.get("grid")}).items() if v is not None)
+        if request["grid"] is not None:
+            context["grid"] = "pit lane" if request["grid"] == 0 else f"P{request['grid']}"
+        ss.prefill_request, ss.prefill_context = request, context
+        ss.prefill_version = ss.get("prefill_version", 0) + 1       # new widget keys: the form shows the new values
+        described = ", ".join(f"{k} {v}" for k, v in context.items())
         turn.update(kind="prediction", text=f"Opening the Podium Predictor with {described or 'default values'}. "
-                                            "Fields not taken from your message are filled with defaults (shown in gray).")
+                                            "Fields filled from your message and the race data are shown normally; "
+                                            "the rest start at defaults (shown in gray). Edit any value, then press Predict.")
         log_turn(question, classification, cache, None, {"answer": turn["text"]})
         ss.view = "Predictor"
     else:
@@ -179,15 +185,22 @@ def _user_bubble(text: str) -> None:
     st.html(f"<div class='pw-user'><div>{esc(text)}</div></div>")
 
 
+def model_label(model: str) -> str:
+    """The model id the provider serves ("openai/gpt-oss-120b", "qwen2.5:3b"), as the brief asks for each answer."""
+    spec = MODELS.get(model)
+    return f"{spec['id']} ({spec['provider']})" if spec else model
+
+
 def _model_card(index: int, slot: str, reply: dict) -> None:
     failed = bool(reply.get("error"))
     with st.container(key=f"{'errcard' if failed else 'card'}-{index}-{slot}"):
         tokens = f"{reply['input_tokens']}→{reply['output_tokens']} tok" if reply.get("input_tokens") else "no call"
+        model_id = model_label(reply["model"])
         if failed:
             head = (f"<span class='err'>ERR · {esc(reply['error'])}</span>"
-                    f"<span>MODEL {slot} · {esc(reply['model'])}</span>")
+                    f"<span>MODEL {slot} · {esc(model_id)}</span>")
         else:
-            head = (f"<span>MODEL {slot} · <span class='tag'>{esc(reply['model'])}</span></span>"
+            head = (f"<span>MODEL {slot} · <span class='tag'>{esc(model_id)}</span></span>"
                     f"<span>{reply['latency_s']:.2f}s · {tokens}</span>")
         st.html(f"<div class='pw-cardhead'>{head}</div>")
         st.markdown(md_safe(reply["answer"]))
