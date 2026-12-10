@@ -12,13 +12,10 @@ matplotlib==3.8.4
 seaborn==0.13.2
 notebook==7.0.8
 
-# Milestone 3 (versions to pin once the team agrees)
-streamlit
-neo4j
-python-dotenv
-httpx
-sentence-transformers
-pyvis
-
-# Optional dev tool only (eval/screenshot_ui.py), not needed to run the app:
-# websocket-client
+# Milestone 3
+streamlit>=1.68.0
+neo4j>=5.20.0
+python-dotenv>=1.0.1
+httpx>=0.27.0
+sentence-transformers>=3.0.0
+pyvis>=0.3.2

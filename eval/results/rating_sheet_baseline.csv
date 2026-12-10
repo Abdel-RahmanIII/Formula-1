@@ -183,3 +183,114 @@ These figures cover only the summed Grand Prix points for the season and do no
 42,out_of_scope,How much does Max Verstappen earn per year?,B,"The knowledge graph has no data on that topic. I can only answer questions about Formula 1 race results held in the knowledge graph (drivers, teams, circuits, races, qualifying, pit stops and seasons from 1950 to 2024).",5,5,N,N,
 42,out_of_scope,How much does Max Verstappen earn per year?,C,"The knowledge graph has no data on that topic. I can only answer questions about Formula 1 race results held in the knowledge graph (drivers, teams, circuits, races, qualifying, pit stops and seasons from 1950 to 2024).",5,5,N,N,
 42,out_of_scope,How much does Max Verstappen earn per year?,D,"The knowledge graph has no data on that topic. I can only answer questions about Formula 1 race results held in the knowledge graph (drivers, teams, circuits, races, qualifying, pit stops and seasons from 1950 to 2024).",5,5,N,N,
+89,retirements,How many races did Lewis Hamilton not finish in 2021?,A,"Lewis Hamilton did not finish 1 race in 2021. The data indicates he started 22 races and finished 21, with the single non-finish attributed to a collision. These figures cover Grand Prix results only, where a finish is defined as a result with status 'Finished' or '+N Laps', and every other status counts as a did_not_finish.",4,4,N,N,
+89,retirements,How many races did Lewis Hamilton not finish in 2021?,B,"Lewis Hamilton did not finish 1 race in 2021.  
+The figures cover all races in the season, counting any status other than “Finished” or “+N Laps” as a did‑not‑finish.",4,4,N,N,
+89,retirements,How many races did Lewis Hamilton not finish in 2021?,C,"Lewis Hamilton did not finish 1 race in 2021, according to the retrieved data. This figure covers all race starts and counts any status other than “Finished” or “+N Laps” as a non‑finish, and it does not include any other seasons or events.",4,4,N,N,
+89,retirements,How many races did Lewis Hamilton not finish in 2021?,D,"In 2021, Lewis Hamilton did not finish 1 race. The data shows he started 22 races and finished 21, with 1 race ending in a did_not_finish status due to a collision. This covers Grand Prix results only and excludes sprint races.",4,4,N,N,
+90,retirements,Who retired from the 2021 British Grand Prix?,A,"Two drivers retired from the 2021 British Grand Prix according to the data. Sebastian Vettel is listed with a status of ""Retired"" after completing 40 laps. Max Verstappen is listed with a status of ""Collision"" and completed 0 laps. These figures cover every driver who did not finish the race, excluding those who finished or were classified as lapped.",4,4,N,N,
+90,retirements,Who retired from the 2021 British Grand Prix?,B,"The results show that Sebastian Vettel retired from the 2021 British Grand Prix, completing 40 laps. Max Verstappen retired due to a collision, finishing 0 laps. This covers all retirements from the race. Scope: The data only includes retirements from the race, not finishing it, and does not cover other types of retirements like mechanical failures or accidents.",4,4,N,N,
+90,retirements,Who retired from the 2021 British Grand Prix?,C,"Sebastian Vettel and Max Verstappen both retired from the 2021 British Grand Prix. Vettel’s retirement status is listed simply as “Retired” after completing 40 laps, while Verstappen’s status is “Collision” with 0 laps completed. These figures cover all drivers who did not finish the race, regardless of the reason for retirement.",4,4,N,N,
+90,retirements,Who retired from the 2021 British Grand Prix?,D,"Sebastian Vettel retired from the 2021 British Grand Prix (status “Retired”, 40 laps completed), and Max Verstappen also failed to finish (status “Collision”, 0 laps completed). These figures cover every driver recorded as having retired from the race and exclude any drivers who finished or were classified with “+N Laps”.",4,4,N,N,
+91,retirements,How many DNFs did Fernando Alonso have in his career?,A,"Fernando Alonso had 79 did‑not‑finish results in his career. The data counts any status other than “Finished” or “+N Laps” as a DNF, and lists the five most common reasons: Engine (18), Gearbox (9), Collision (8), Accident (5) and Brakes (5). These figures cover all race finishes and retirements, excluding any non‑race events.",4,4,N,N,
+91,retirements,How many DNFs did Fernando Alonso have in his career?,B,"Fernando Alonso recorded 79 did‑not‑finish (DNF) results in his career, out of 404 starts and 325 finishes. The data also lists the five most common reasons for those DNFs. These figures cover all race‑finish records, counting any status other than “Finished” or “+N Laps” as a DNF, and exclude any non‑race events.",4,4,N,N,
+91,retirements,How many DNFs did Fernando Alonso have in his career?,C,"The results show Fernando Alonso had 79 DNFs in his career. The data covers his starts and finishes, but does not include other non-finish statuses like mechanical failures or accidents. Scope: This data covers starts and finishes, but does not include other non-finish statuses like retirements due to mechanical issues or accidents.",4,4,N,N,
+91,retirements,How many DNFs did Fernando Alonso have in his career?,D,"Fernando Alonso recorded 79 did-not-finish results across 404 career starts. The most common reasons for these non-finishes were Engine (18), Gearbox (9), Collision (8), Accident (5), and Brakes (5). These figures cover all race starts, where a finish is defined as a result with status 'Finished' or '+N Laps', and every other status counts as a did-not-finish.",4,4,N,N,
+92,retirements,How many podiums did Lewis Hamilton get in 2021? || How many times did he retire?,A,"Lewis Hamilton retired once during the 2021 season. The data shows he started 22 races and finished 21, with the single non-finish attributed to a collision. These figures cover all race starts, where a finish is defined as a result with status 'Finished' or '+N Laps', and every other status counts as a did_not_finish.",4,4,N,N,
+92,retirements,How many podiums did Lewis Hamilton get in 2021? || How many times did he retire?,B,"Lewis Hamilton retired 1 time in 2021. This data covers his starts and finishes, including retirements and did not finishes, but excludes other non-finish statuses like grid penalties or penalties. Scope: This data covers only the 2021 season and includes all types of retirements, not just specific reasons.",4,4,N,N,
+92,retirements,How many podiums did Lewis Hamilton get in 2021? || How many times did he retire?,C,"Lewis Hamilton retired 1 time in 2021, according to the retrieved data. This figure counts any non‑finished result (including retirements) and excludes finishes; it reflects the season’s finish‑record only.",4,4,N,N,
+92,retirements,How many podiums did Lewis Hamilton get in 2021? || How many times did he retire?,D,"Lewis Hamilton retired once in the 2021 season.  
+The figures cover all races in that season, counting any status other than “Finished” or “+N Laps” as a retirement.",4,4,N,N,
+101,podium_prediction,Predict Charles Leclerc at the 2024 Monaco Grand Prix,A,"podium probability 78%; predicted class: Podium. The model counts the following features in favour: ""Starting grid position"" (1) – strongly, about 50 percentage points; ""Team points share, last 5 races"" (28%) – slightly, about 8 percentage points; ""Driver podium rate, last 5 races"" (60%) – slightly, about 6 percentage points. No features are listed as pushing the probability down.  
+
+Background: Leclerc is starting from pole at Monaco, his season so far includes four podiums from seven races, and Ferrari has finished 18 of its last 20 starts overall.",4,4,N,N,
+101,podium_prediction,Predict Charles Leclerc at the 2024 Monaco Grand Prix,B,"The predicted podium probability is 78%, and the model predicts a podium. The main contributors are:
+- ""Starting grid position"" (1): strongly, about 50 percentage points
+- ""Team points share, last 5 races"" (28%): slightly, about 8 percentage points
+
+The model relies on these features in general:
+- ""Starting grid position"" 40%
+- ""Team points share, last 5 races"" 12%
+- ""Driver career podium rate"" 8%
+- ""Driver podium rate, last 5 races"" 8%
+- ""Driver points vs. leader"" 5%
+- ""Gap to pole"" 5%
+
+None of the features were pushed down. The pre-race graph facts show that the driver has a good record at this circuit and the team has a good reliability record.",4,4,N,N,
+101,podium_prediction,Predict Charles Leclerc at the 2024 Monaco Grand Prix,C,"The model predicts a 78 % chance that Charles Leclerc will finish on the podium, classifying the result as “Podium” (the model’s threshold for a podium is 41 %).
+
+The prediction is driven by three features that the model counts in favour. “Starting grid position” at 1 gives the strongest boost, about 50 percentage points. “Team points share, last 5 races” at 28 % adds a smaller lift, about 8 percentage points. “Driver podium rate, last 5 races” at 60 % contributes another modest increase, about 6 percentage points. No feature pushes the probability down.
+
+Background: Leclerc has already secured four podiums in the first seven races of the season, and Ferrari has shown strong reliability with only two retirements in their last 20 starts.",4,4,N,N,
+101,podium_prediction,Predict Charles Leclerc at the 2024 Monaco Grand Prix,D,"The model predicts a 78% podium probability, classifying Charles Leclerc as ""Podium"". The strongest factor pushing this probability up is ""Starting grid position"", which the model counts in favour by about 50 percentage points. This is followed by ""Team points share, last 5 races"", which weighs in favour by about 8 percentage points, and ""Driver podium rate, last 5 races"", adding about 6 percentage points. No features pushed the probability down. As background, Leclerc has not finished on the podium at Monaco in his previous five starts, with a best finish of fourth.",4,4,N,N,
+102,podium_prediction,Will Lewis Hamilton finish on the podium at the 2023 Belgian Grand Prix starting from P3?,A,"The model predicts a 58% podium probability, classifying Lewis Hamilton as ""Podium"".
+
+Three factors pushed this probability up. First, ""Starting grid position"" (3) strongly pushed the odds up by about 44 percentage points; the model counts this in favour. Second, ""Team points share, last 5 races"" (20%) slightly pushed the odds up by about 9 percentage points, which the model weighs in favour. Third, ""Driver podium rate, last 5 races"" (60%) slightly pushed the odds up by about 8 percentage points, also counted in favour. No features pushed the probability down.
+
+As background, these facts are not inputs of the model: Hamilton has 10 podiums in 16 starts at Spa-Francorchamps, and Mercedes finished 18 of its last 20 car starts.",4,4,N,N,
+102,podium_prediction,Will Lewis Hamilton finish on the podium at the 2023 Belgian Grand Prix starting from P3?,B,"The predicted podium probability is 58%, and the model predicts a podium. The main contributors are:
+- ""Starting grid position"" (3): strongly, about 44 percentage points
+- ""Team points share, last 5 races"" (20%): slightly, about 9 percentage points
+- ""Driver podium rate, last 5 races"" (60%): slightly, about 8 percentage points
+
+None of the features pushed it down. The model relies on these features in general:
+- ""Starting grid position"" 40%
+- ""Team points share, last 5 races"" 12%
+- ""Driver career podium rate"" 8%
+- ""Driver podium rate, last 5 races"" 8%
+- ""Driver points vs. leader"" 5%
+- ""Gap to pole"" 5%
+
+Background: Lewis Hamilton's record at Spa-Francorchamps is strong, with 10 podiums out of 16 starts. Mercedes has had a reliable record at this circuit, with 18 finishes out of 20 starts since 2023-03-19. Before this race, Hamilton has 131 points in 11 races, with 4 podiums.",4,4,N,N,
+102,podium_prediction,Will Lewis Hamilton finish on the podium at the 2023 Belgian Grand Prix starting from P3?,C,"The model predicts a 58 % chance that Lewis Hamilton will finish on the podium, classifying the result as “Podium” (the model’s threshold is 41 %).  
+
+The prediction is driven mainly by three features. “Starting grid position” at 3 gives the model a strong boost, adding about 44 percentage points. “Team points share, last 5 races” at 20 % contributes a smaller lift of about 9 percentage points. “Driver podium rate, last 5 races” at 60 % adds roughly 8 percentage points. No feature pulls the probability down.  
+
+Background: Hamilton has a solid track record at Spa, with 10 podiums in 16 starts, and Mercedes has shown good reliability, finishing 18 of 20 recent starts.",4,4,N,N,
+102,podium_prediction,Will Lewis Hamilton finish on the podium at the 2023 Belgian Grand Prix starting from P3?,D,"podium probability 58%; predicted class: Podium. The model counts the following features in favour: ""Starting grid position"" (3) – strongly, about 44 percentage points; ""Team points share, last 5 races"" (20%) – slightly, about 9 percentage points; ""Driver podium rate, last 5 races"" (60%) – slightly, about 8 percentage points. No features are listed as pushing the probability down.  
+
+Background: Hamilton has already earned four podiums in the first eleven races of the 2023 season, and Mercedes has finished 18 of its last 20 starts overall.",4,4,N,N,
+103,podium_prediction,Predict Lewis Hamilton at the 2022 Monaco Grand Prix,A,"Predicted podium probability: 8 %; predicted class: Not podium (the model says podium from 41 %).  
+The model counts the following in favour: “Team points share, last 5 races” (18 %) slightly, about 3 percentage points; “Starting grid position” (8) slightly, about 2 percentage points; “Driver career podium rate” (62 %) slightly, about 2 percentage points.  
+The model weighs these against: “Driver podium rate, last 5 races” (0 %) very slightly, about 2 percentage points; “Qualifying position” (8) very slightly, about 2 percentage points; “Reached Q3” (yes) very slightly, about 1 percentage point.  
+Background: Lewis Hamilton has a strong record at Monaco, with 3 wins and 7 podiums in 14 starts.",4,4,N,N,
+103,podium_prediction,Predict Lewis Hamilton at the 2022 Monaco Grand Prix,B,"The predicted podium probability is 8%, and the model predicts a ""Not podium"" result. The model counts ""Team points share, last 5 races"" (18%) and ""Starting grid position"" (8) in favor, while ""Driver podium rate, last 5 races"" (0%) and ""Qualifying position"" (8) weigh against it.
+
+""Team points share, last 5 races"" pushed it up slightly, about 3 percentage points. ""Starting grid position"" also pushed it up slightly, about 2 percentage points. ""Driver career podium rate"" (62%) pushed it up slightly, about 2 percentage points.
+
+""Driver podium rate, last 5 races"" (0%) pushed it down very slightly, about 2 percentage points. ""Qualifying position"" (8) pushed it down very slightly, about 2 percentage points. ""Reached Q3"" (yes) pushed it down very slightly, about 1 percentage point.
+
+The model relies on ""Starting grid position"" 40%, ""Team points share, last 5 races"" 12%, ""Driver career podium rate"" 8%, ""Driver podium rate, last 5 races"" 8%, ""Driver points vs. leader"" 5%, and ""Gap to pole"" 5% in general.",4,4,N,N,
+103,podium_prediction,Predict Lewis Hamilton at the 2022 Monaco Grand Prix,C,"The model predicts an 8% podium probability, classifying Lewis Hamilton as ""Not podium"".
+
+The model counts ""Team points share, last 5 races"" in favour, adding about 3 percentage points. It also weighs ""Starting grid position"" and ""Driver career podium rate"" in favour, each contributing about 2 percentage points.
+
+Conversely, the model weighs ""Driver podium rate, last 5 races"" against the prediction, subtracting about 2 percentage points. It also counts ""Qualifying position"" against, removing about 2 percentage points, and ""Reached Q3"" against, removing about 1 percentage point.
+
+As background, Hamilton has previously secured seven podiums at this circuit in fourteen starts.",4,4,N,N,
+103,podium_prediction,Predict Lewis Hamilton at the 2022 Monaco Grand Prix,D,"Podium probability 8%; predicted class Not podium.  
+
+The model counts “Team points share, last 5 races” (slightly, about 3 percentage points) and “Starting grid position” (slightly, about 2 percentage points) and “Driver career podium rate” (slightly, about 2 percentage points) in favour of a podium.  
+
+It weighs “Driver podium rate, last 5 races” (very slightly, about 2 percentage points) and “Qualifying position” (very slightly, about 2 percentage points) and “Reached Q3” (very slightly, about 1 percentage point) against a podium.  
+
+Background: Hamilton has a strong career podium rate of 62 % and a solid recent team points share, but his recent five‑race podium rate is 0 % and he qualified eighth, which the model discounts.",4,4,N,N,
+104,podium_prediction,Predict Sergio Pérez at the 2023 Australian Grand Prix starting from the pit lane,A,"The predicted podium probability is 19%, and the model predicts Sergio Pérez won't make the podium. The model relies on ""Team points share, last 5 races"" (36%) and ""Driver points vs. leader"" (98%) to push the probability up, each about 7 percentage points. ""Starting grid position"" (19) pushes it down, about 20 percentage points. Other factors like ""Driver podium rate, last 5 races"" (80%) and ""Driver career podium rate"" (12%) also play a role, but in a smaller way. The model doesn't consider ""Pit-lane start"", ""No qualifying record"", ""Home race"", or ""Driver podium rate at this circuit"" at all.
+
+Pre-race graph facts show Pérez has a good record at this circuit, but his team's reliability is strong. He's been performing well in the season so far, with 43 points and 2 podiums.",4,4,N,N,
+104,podium_prediction,Predict Sergio Pérez at the 2023 Australian Grand Prix starting from the pit lane,B,"The model predicts a 19% podium probability, classifying Sergio Pérez as ""Not podium"".
+
+Several factors push the probability up. The model counts ""Team points share, last 5 races"" in favour, contributing moderately, about 7 percentage points. It also weighs ""Driver points vs. leader"" and ""Driver podium rate, last 5 races"" in favour, each slightly, about 7 percentage points.
+
+Conversely, two features push the probability down. The model weighs ""Starting grid position"" against the prediction, contributing moderately, about 20 percentage points. It also weighs ""Qualifying position"" against, very slightly, about 2 percentage points.
+
+As background, these facts are not inputs of the model: Pérez has one podium in ten starts at Albert Park, and Red Bull has finished all twenty of its recent car starts.",4,4,N,N,
+104,podium_prediction,Predict Sergio Pérez at the 2023 Australian Grand Prix starting from the pit lane,C,"Podium probability: 19%; predicted class: Not podium (the model says podium from 41%).
+
+The model counts the following in favour: ""Team points share, last 5 races"" (36%) moderately, about 7 percentage points; ""Driver points vs. leader"" (98%) slightly, about 7 percentage points; ""Driver podium rate, last 5 races"" (80%) slightly, about 7 percentage points. It weighs against: ""Starting grid position"" (19) moderately, about 20 percentage points; ""Qualifying position"" (20) very slightly, about 2 percentage points.
+
+Background: The driver has already secured two podiums in the first two races of the season, showing strong early-season form.",4,4,N,N,
+104,podium_prediction,Predict Sergio Pérez at the 2023 Australian Grand Prix starting from the pit lane,D,"podium probability 19%; predicted class: Not podium.  
+The model counts “Team points share, last 5 races” (36%) in favour, moderately, about 7 percentage points, and also weighs “Driver points vs. leader” (98%) slightly, about 7 percentage points, plus “Driver podium rate, last 5 races” (80%) slightly, about 7 percentage points, up. It weighs “Starting grid position” (19) against the outcome, moderately, about 20 percentage points, and “Qualifying position” (20) very slightly, about 2 percentage points, down.  
+
+Background: Pérez has already secured two podiums in the first two races of the 2023 season, though his best finish at Albert Park previously was second.",4,4,N,N,

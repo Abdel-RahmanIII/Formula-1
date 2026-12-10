@@ -1,0 +1,52 @@
+{
+  "questions": 60,
+  "per_intent": {
+    "out_of_scope": 10,
+    "driver_season_stats": 5,
+    "driver_circuit_record": 5,
+    "constructor_performance": 5,
+    "head_to_head": 5,
+    "race_circuit_facts": 5,
+    "qualifying_grid": 5,
+    "pit_stops": 5,
+    "season_history": 5,
+    "retirements": 5,
+    "podium_prediction": 5
+  },
+  "rules": {
+    "accuracy": 0.9667,
+    "correct": 58,
+    "declined": 1,
+    "per_intent_accuracy": {
+      "constructor_performance": 1.0,
+      "driver_circuit_record": 1.0,
+      "driver_season_stats": 1.0,
+      "head_to_head": 1.0,
+      "out_of_scope": 0.9,
+      "pit_stops": 1.0,
+      "podium_prediction": 1.0,
+      "qualifying_grid": 1.0,
+      "race_circuit_facts": 1.0,
+      "retirements": 0.8,
+      "season_history": 1.0
+    }
+  },
+  "embedding": {
+    "accuracy": 0.85,
+    "correct": 51,
+    "declined": 7,
+    "per_intent_accuracy": {
+      "constructor_performance": 1.0,
+      "driver_circuit_record": 0.8,
+      "driver_season_stats": 0.8,
+      "head_to_head": 1.0,
+      "out_of_scope": 0.9,
+      "pit_stops": 1.0,
+      "podium_prediction": 1.0,
+      "qualifying_grid": 0.6,
+      "race_circuit_facts": 0.8,
+      "retirements": 0.8,
+      "season_history": 0.6
+    }
+  }
+}

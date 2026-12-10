@@ -156,7 +156,7 @@ Run the check for a module after changing it.
 
 | What | Command |
 | :--- | :--- |
-| Intent accuracy and confusion matrices, rules vs embedding (64 labelled questions) | `python eval/eval_intent.py` |
+| Intent accuracy and confusion matrices, rules vs embedding (70 dev questions; `--set eval/intent_heldout.csv --tag heldout` for the 60 held-out questions) | `python eval/eval_intent.py` |
 | Freeze the Q&A pipeline output (`eval/qa_snapshot.json`) | `python eval/make_qa_snapshot.py` |
 | LLM comparison: 4 models × zero/few-shot on the Q&A snapshot | `python eval/eval_llm.py --tag after` (`--resume` to redo failed calls, `--rescore` to score again without calls) |
 | Before/after prompt improvement | `python eval/eval_llm.py --tag baseline --prompts baseline` vs `--tag after` |

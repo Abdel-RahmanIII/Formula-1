@@ -1,0 +1,61 @@
+id,question,intent,kind,rules,embedding
+1,How many victories did Mika Hakkinen rack up in 1998?,driver_season_stats,reworded,driver_season_stats,driver_season_stats
+2,What was Sergio Perez's average finishing slot across the 2022 season?,driver_season_stats,reworded,driver_season_stats,driver_season_stats
+3,Total career Grand Prix wins for Jackie Stewart,driver_season_stats,career,driver_season_stats,(no label)
+4,How many points and podiums did Carlos Sainz collect in 2023?,driver_season_stats,standard,driver_season_stats,driver_season_stats
+5,How many races did Jenson Button enter during 2009?,driver_season_stats,reworded,driver_season_stats,driver_season_stats
+6,How many times did Michael Schumacher win at Magny-Cours?,driver_circuit_record,standard,driver_circuit_record,driver_circuit_record
+7,What is Lando Norris's finishing record around Zandvoort?,driver_circuit_record,reworded,driver_circuit_record,driver_circuit_record
+8,Count Max Verstappen's podium appearances at Spielberg up to 2023,driver_circuit_record,city alias,driver_circuit_record,(no label)
+9,How well has Charles Leclerc performed at Spa-Francorchamps over his career?,driver_circuit_record,reworded,driver_circuit_record,driver_circuit_record
+10,Average finish for Valtteri Bottas in Sochi,driver_circuit_record,city alias,driver_circuit_record,driver_circuit_record
+11,What share of races did Alpine finish between 2021 and 2023?,constructor_performance,reworded,constructor_performance,constructor_performance
+12,How many points did Aston Martin accumulate in 2023?,constructor_performance,standard,constructor_performance,constructor_performance
+13,Wins and podiums for Benetton from 1994 through 1995,constructor_performance,year range,constructor_performance,constructor_performance
+14,How dependable were McLaren's cars from 2005 to 2007?,constructor_performance,reworded,constructor_performance,constructor_performance
+15,How did Scuderia Ferrari fare between 2018 and 2020?,constructor_performance,alias,constructor_performance,constructor_performance
+16,Between Gasly and Tsunoda at AlphaTauri who finished ahead more often?,head_to_head,teammates,head_to_head,head_to_head
+17,Compare Nigel Mansell with Nelson Piquet in 1987,head_to_head,season rivalry,head_to_head,head_to_head
+18,Did George Russell beat Lewis Hamilton more times across 2022 and 2023?,head_to_head,year range,head_to_head,head_to_head
+19,Head-to-head race finishes: Hulkenberg vs Magnussen at Haas,head_to_head,teammates,head_to_head,head_to_head
+20,Who came out ahead more frequently when Button and Alonso shared a team?,head_to_head,reworded,head_to_head,head_to_head
+21,Who stood on the podium at the 2023 Las Vegas Grand Prix?,race_circuit_facts,standard,race_circuit_facts,race_circuit_facts
+22,Which driver took victory at the 2008 Italian Grand Prix?,race_circuit_facts,reworded,race_circuit_facts,race_circuit_facts
+23,In which city and country is Circuit Gilles Villeneuve situated?,race_circuit_facts,circuit location,race_circuit_facts,race_circuit_facts
+24,How many Grands Prix have taken place at Silverstone?,race_circuit_facts,races held,race_circuit_facts,race_circuit_facts
+25,Who won the Mexico race in 2023?,race_circuit_facts,renamed race,race_circuit_facts,(no label)
+26,How many times did George Russell qualify on pole in 2022?,qualifying_grid,standard,qualifying_grid,qualifying_grid
+27,Which driver climbed the most grid slots during the 2023 Qatar Grand Prix?,qualifying_grid,reworded,qualifying_grid,qualifying_grid
+28,How many Q3 appearances did Pierre Gasly manage from 2020 to 2022?,qualifying_grid,year range,qualifying_grid,qualifying_grid
+29,Who gained the highest number of positions from the start at Spa in 2022?,qualifying_grid,reworded,qualifying_grid,race_circuit_facts
+30,What was Ayrton Senna's career pole position tally?,qualifying_grid,career,qualifying_grid,(no label)
+31,Who recorded the shortest pit-lane time at the 2024 Bahrain Grand Prix?,pit_stops,reworded,pit_stops,pit_stops
+32,On average how many pit stops per race did Fernando Alonso make in 2023?,pit_stops,standard,pit_stops,pit_stops
+33,Fastest five pit stops during the 2022 British Grand Prix,pit_stops,standard,pit_stops,pit_stops
+34,How many times per Grand Prix did Sergio Perez pit in 2021?,pit_stops,reworded,pit_stops,pit_stops
+35,Which driver had the quickest pit service at Hungary in 2020?,pit_stops,reworded,pit_stops,pit_stops
+36,Who finished top of the championship points in 2009?,season_history,reworded,season_history,season_history
+37,Which drivers moved to a different team between 2023 and 2024?,season_history,reworded,season_history,season_history
+38,List all drivers who competed in the 2018 Formula 1 season,season_history,season drivers,season_history,(no label)
+39,Who drove for Ferrari during the 2007 campaign?,season_history,team lineup,season_history,(no label)
+40,Top scorers in the 1982 season standings,season_history,reworded,season_history,season_history
+41,How many times did Kimi Raikkonen fail to finish in 2005?,retirements,reworded,retirements,retirements
+42,Which cars retired from the 2023 Australian Grand Prix and why?,retirements,standard,retirements,retirements
+43,What were the most frequent causes of DNF in Rubens Barrichello's career?,retirements,reworded,retirements,retirements
+44,Did Carlos Sainz finish or retire at the 2022 Austrian Grand Prix?,retirements,single driver race,retirements,retirements
+45,Count Daniel Ricciardo's non-finishes across 2018,retirements,reworded,(no label),(no label)
+46,Predict Oscar Piastri at the 2024 Hungarian Grand Prix starting second,podium_prediction,standard,podium_prediction,podium_prediction
+47,What chance does the model give Alonso of a top-three finish at Monaco 2023 from P2?,podium_prediction,reworded,podium_prediction,podium_prediction
+48,Would Sainz make the podium at Monza 2023 if he starts on pole?,podium_prediction,reworded,podium_prediction,podium_prediction
+49,Podium odds for Verstappen at the 2024 Sao Paulo Grand Prix starting 17th,podium_prediction,reworded,podium_prediction,podium_prediction
+50,Could Norris win or finish on the podium at the 2024 Dutch Grand Prix from P1?,podium_prediction,win phrasing,podium_prediction,podium_prediction
+51,Who won the 24 Hours of Le Mans in 2023?,out_of_scope,other motorsport,race_circuit_facts,race_circuit_facts
+52,What was Max Verstappen's fastest lap time at Suzuka in 2023?,out_of_scope,f1 not in graph,out_of_scope,out_of_scope
+53,Did it rain during the 2008 British Grand Prix?,out_of_scope,f1 not in graph,out_of_scope,out_of_scope
+54,Who is the team principal of Red Bull Racing?,out_of_scope,f1 not in graph,out_of_scope,out_of_scope
+55,How many sprint wins did Verstappen get in 2023?,out_of_scope,f1 not in graph,out_of_scope,out_of_scope
+56,Which NBA team won the championship in 2023?,out_of_scope,other sport,out_of_scope,out_of_scope
+57,How do I reverse a linked list in Python?,out_of_scope,not f1,out_of_scope,out_of_scope
+58,What engine supplier powered McLaren in 2021?,out_of_scope,f1 not in graph,out_of_scope,out_of_scope
+59,How many time penalties did Ocon get in Austria 2023?,out_of_scope,f1 not in graph,out_of_scope,out_of_scope
+60,What is the population of Tokyo?,out_of_scope,not f1,out_of_scope,out_of_scope

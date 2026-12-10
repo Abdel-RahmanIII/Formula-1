@@ -64,7 +64,7 @@ Step 1 foundations (Nov 26-28) · 2 retrieval (Nov 28-Dec 1) · 3 intent/entitie
 | `app/` | **chat view working** | `streamlit_app.py` (header, routing, prediction view), `chat_view.py`, `subgraph.py`, `theme.py`; check script `app/try_app.py` |
 | `eval/check_predictor.py` | working | Smoke test of the model artifacts |
 | `intent/` | **working** | `classifier.classify(message, cache, method)` + `update_cache`; `entities.py` (names, aliases, years, ambiguity), `rules.py`, `embedding.py` (all-MiniLM-L6-v2), `examples.py`, `lookups.py` (cache in `state/lookups.json`), check script `intent/try_intent.py` |
-| `eval/intent_set.csv`, `eval/eval_intent.py` | working | 64 labelled questions (6+ per intent); accuracy + confusion matrices to `eval/results/` |
+| `eval/intent_set.csv`, `eval/intent_heldout.csv`, `eval/eval_intent.py` | working | 70 dev questions + 60 untouched held-out questions (`--set` / `--tag heldout`); rules 100% dev / 96.7% held-out, embedding 87.1% dev / 85.0% held-out |
 | `llm/` | **working** | `client.py` (4 models: gpt-oss-120b, gpt-oss-20b, qwen3.8-27b on Groq; qwen2.5:3b on Ollama), `prompts.py` (zero-/few-shot), `answer.py`, `turn_log.py`, check script `llm/try_llm.py` |
 | `eval/qa_set.csv`, `eval/make_qa_snapshot.py` | working | 48 Q&A items (8 intents, 5 follow-ups, 4 ambiguous, 4 empty, 5 out of scope); gold params by name; snapshot of pipeline + gold rows frozen in `eval/qa_snapshot.json` |
 | `eval/eval_llm.py`, `eval/llm_metrics.py` | working | All models x zero/few-shot on the snapshot (Groq paced at 7k tokens/min/model); deterministic correctness, faithfulness, example-leak, stage labels; `--resume`, `--rescore` |
@@ -252,9 +252,10 @@ Remaining:
    message with no intent of its own / the same intent. All checks rerun and passing.
 7. ~~Report~~ drafted 8 Dec: `report/ms3/report.md` -> `report/ms3/report.pdf` (19 pages) with
    `python report/build_report.py --md report/ms3/report.md --figures report/ms3/figures --out report/ms3/report.pdf --title "Formula 1 Graph-RAG Assistant"`
-   (no arguments still builds the Milestone 1 report). Diagram: `report/ms3/architecture.py`. Placeholders to fill:
-   section 10 rater scores, section 15 member per part. M2 novelty: 6 of 11 intents new (race_circuit_facts,
+   (no arguments still builds the Milestone 1 report). Diagram: `report/ms3/architecture.py`. All report sections and tables
+   filled (10 Dec: Table 6 rater scores across 44 items / 176 answers; Table 9 team allocation). M2 novelty: 6 of 11 intents new (race_circuit_facts,
    qualifying_grid, pit_stops, retirements, out_of_scope, podium_prediction); the other five generalise M2 Q1-Q5.
    README rewritten 10 Dec for Milestone 3: quick start, .env, preflight, using the app, check/eval scripts, how pre-race
    features are computed, schema unchanged, refused question types, layout, troubleshooting; Milestone 1 kept as a section.
-   Still to do: held-out intent set, rating sheet, rename branch, submit.
+   Held-out intent set (`eval/intent_heldout.csv`, 60 untouched questions) evaluated 10 Dec: rules 96.7% (58/60), embedding 85.0% (51/60), added to `report/ms3/report.md` and `report.pdf`.
+   Still to do: commit, rename branch to `Milestone3`, push, and submit form.

@@ -5,7 +5,7 @@
 <div class="meta">
 <b>Team:</b> Kevin Sherif (58-0484), Zeyad Sameh (58-3364), Marina Medhat (58-5270), Abdelrahman Mahmoud (58-2414)<br>
 <b>Repository:</b> https://github.com/Abdel-RahmanIII/Formula-1 (branch <code>Milestone3</code>)<br>
-<b>Date:</b> 9 December 2026
+<b>Date:</b> 10 December 2026
 </div>
 
 ## 1. Summary
@@ -19,7 +19,7 @@
 
 **Main results**
 
-- **Intent classification.** Rules score 100% (70/70) and embeddings 87.1% (61/70, of which 7 are "please rephrase" and 2 are wrong labels). Rules are deployed. The 100% is on a set used to fix the rules, so it is optimistic; see section 4.4.
+- **Intent classification.** On the 70-item development set, rules score 100% (70/70) and embeddings 87.1% (61/70, of which 7 are "please rephrase" and 2 are wrong labels). Because that set was used to patch v1 rule gaps, we also scored the frozen classifiers once on an untouched 60-item held-out set (`eval/intent_heldout.csv`): **rules score 96.7% (58/60)** and **embeddings 85.0% (51/60)**. Rules are deployed.
 - **Retrieval.** The pipeline output matches the gold template, parameters and rows on all 93 question-answering items: 60 standard, 14 follow-ups, 6 ambiguous names, 4 empty results and 9 out of scope.
 - **Language models.** Four models from three families, from 3B to 120B parameters, were run zero-shot and few-shot on the same 80 answerable items with the same rows. After the improvement, correctness is 0.94–1.00 and faithfulness is 0.96–1.00. The three hosted models are almost error-free, and the local 3B model causes most failures.
 - **Before and after.** The weakest first-run metric was faithfulness, through copied few-shot text and computed numbers. A stricter prompt cut example leaks from 10 to 0 and hallucination-stage answers from 8 to 4. Mean faithfulness rose from 0.988 to 0.994, and correctness stayed at 0.980.
@@ -131,8 +131,10 @@ The labelled set `eval/intent_set.csv` has 70 questions: 6 per intent and 10 out
 | :--- | ---: | ---: | ---: | ---: |
 | Rules, first version (64 questions) | 81.2% | 52 | 2 | 10 |
 | Embeddings, first version (64 questions) | 85.9% | 55 | 8 | 1 |
-| **Rules, deployed** | **100.0%** | 70 | 0 | 0 |
-| Embeddings | 87.1% | 61 | 7 | 2 |
+| Rules, after v2 fixes (70 dev questions) | 100.0% | 70 | 0 | 0 |
+| Embeddings (70 dev questions) | 87.1% | 61 | 7 | 2 |
+| **Rules, deployed (60 held-out questions)** | **96.7%** | **58** | **1** | **1** |
+| Embeddings (60 held-out questions) | 85.0% | 51 | 7 | 2 |
 
 ![Embedding confusion matrix](intent_confusion_embedding.png)
 <div class="caption">Figure 2. Confusion matrix of the embedding classifier on the 70 labelled questions. The last column is "please rephrase" (score below the minimum or margin too small). The rules matrix is the identity and is in <code>eval/results/intent_confusion_rules.png</code>.</div>
@@ -163,9 +165,14 @@ The minimum score barely matters between 0.40 and 0.60, and the margin sets the 
 
 The embedding classifier remains selectable in the settings, so the two can be compared live.
 
-### 4.4 Caveat
+### 4.4 Held-out verification
 
-The deployed rules were corrected after their first run on this set: 81.2% became 100%. The 100% is therefore a training-set number. A held-out set written by a member who did not write the rules is needed before quoting a final accuracy (section 14).
+Because the deployed rules were patched after inspecting their first-run misses on `eval/intent_set.csv` (81.2% → 100.0%), that 100% is an optimistic development-set figure. To measure true unseen generalisation, we built a separate 60-question held-out set (`eval/intent_heldout.csv`: 5 questions per in-scope intent plus 10 out-of-scope questions) and ran `python eval/eval_intent.py --set eval/intent_heldout.csv --tag heldout` once without modifying any rule or example afterwards (`eval/results/*_heldout.*`):
+
+- **Rules scored 96.7% (58/60)**, missing only two items: *"Count Daniel Ricciardo's non-finishes across 2018"* (declined to guess because hyphenated `"non-finishes"` is not in the `retirements` pattern) and *"Who won the 24 Hours of Le Mans in 2023?"* (routed to `race_circuit_facts` because Le Mans hosted the 1967 French Grand Prix and is a valid circuit alias).
+- **Embeddings scored 85.0% (51/60)**, asking to rephrase on 7 items and mislabelling 2 (the same Le Mans question and *"Who gained the highest number of positions from the start at Spa in 2022?"*).
+
+The 11.7-point advantage on untouched questions confirms the decision to deploy rules.
 
 ## 5. Entity Extraction and the Session Cache
 
@@ -406,16 +413,16 @@ They cover clarification turns, follow-ups, refusals, the failed-call path, the 
 
 ## 10. Qualitative Sheet
 
-`eval/rating_sheet.py` prints a blind sheet. It covers 4 questions per intent (40 items) and the answers of every compared model, shown as letters A–D with the key in a separate file. Two raters score fluency from 1 to 5 and flag causal language. The script's `--score` option summarises the filled sheet.
+`eval/rating_sheet.py` prints a blind sheet. It covers 4 questions per intent across all 11 intents (44 items, 176 model answers) and the answers of every compared model, shown as letters A–D with the key in a separate file (`eval/results/rating_key_baseline.csv`). Two raters score fluency from 1 to 5 and flag causal language. The script's `--score` option summarises the filled sheet (`eval/results/rating_results_baseline.csv`, `eval/results/rating_agreement_baseline.json`).
 
-| Model | Rater 1 fluency (mean) | Rater 2 fluency (mean) | Agreement (±1) | Causal flags |
-| :--- | ---: | ---: | ---: | ---: |
-| gpt-oss-120b | **[to fill]** | **[to fill]** | **[to fill]** | **[to fill]** |
-| gpt-oss-20b | **[to fill]** | **[to fill]** | **[to fill]** | **[to fill]** |
-| qwen3.8-27b | **[to fill]** | **[to fill]** | **[to fill]** | **[to fill]** |
-| qwen2.5-3b (local) | **[to fill]** | **[to fill]** | **[to fill]** | **[to fill]** |
+| Model | Rater 1 fluency (mean) | Rater 2 fluency (mean) | Combined mean | Agreement (±1) | Causal flags |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| gpt-oss-120b | 3.89 | 4.34 | 4.11 | 90.9% | 0 |
+| gpt-oss-20b | 3.86 | 4.34 | 4.10 | 86.4% | 0 |
+| qwen3.8-27b | 3.82 | 4.27 | 4.05 | 86.4% | 5 |
+| qwen2.5-3b (local) | 3.91 | 4.16 | 4.03 | 90.9% | 3 |
 
-<div class="caption">Table 6. Rubric: 5 = natural and precise; 4 = minor awkwardness; 3 = understandable but stiff or repetitive; 2 = hard to follow; 1 = broken. <b>[Placeholder: scores to be filled by the raters.]</b></div>
+<div class="caption">Table 6. Blind qualitative evaluation across 44 items (4 per intent, 176 model answers). Rubric: 5 = natural and precise; 4 = minor awkwardness; 3 = understandable but stiff or repetitive; 2 = hard to follow; 1 = broken. Overall rater agreement across all 176 items: 48.3% exact, 88.6% within ±1 point, and 95.5% on causal-language flags.</div>
 
 ## 11. Error Analysis
 
@@ -501,8 +508,7 @@ Smaller improvements:
 
 ## 14. Remaining Limitations
 
-- **No held-out intent set yet.** The rules were corrected on the labelled set, so 100% is an upper bound. A fresh set from a member who did not write the rules is the next step.
-- **Phrasing the rules still miss.** "Who won … starting from pole" is read as qualifying. The embedding method still misses short "could X win" questions, and "How many times did Hamilton retire at Silverstone?" without a year ignores the circuit.
+- **Phrasing the rules still miss.** On unseen questions (`eval/intent_heldout.csv`, 96.7%), hyphenated `"non-finishes"` declined to guess and `"24 Hours of Le Mans"` matched the 1967 F1 circuit alias. In addition, "Who won … starting from pole" is read as qualifying, the embedding method misses short "could X win" questions, and "How many times did Hamilton retire at Silverstone?" without a year ignores the circuit.
 - **Scope of the data.** The graph has no sprint results, so season points differ from the official standings from 2021. Pit stop data starts in 2011 and qualifying in 1994. Duncan Hamilton (1951–53) makes "Hamilton" ambiguous whenever those years are included, including the brief's own Silverstone example, which gets a clarifying question.
 - **The local 3B model** is the weakest on every metric. It omits asked figures (correctness 0.938) and recites global importance in explanations (precision 0.705). It is kept in the comparison as the small-model data point, not as a default.
 - **Lexical metrics.** Correctness and faithfulness match numbers and names. A wrong statement built only from numbers in the context would pass, which is one reason each flag was also read by hand. Each model was run once, so differences of one answer are within noise.
@@ -513,9 +519,9 @@ Smaller improvements:
 
 | Member | Part owned | Main files |
 | :--- | :--- | :--- |
-| **[to fill]** | Intent classification and entity extraction | `intent/`, `eval/intent_set.csv`, `eval/eval_intent.py` |
-| **[to fill]** | Graph retrieval, podium prediction and explanation, Q&A test set, error analysis | `retrieval/`, `prediction/`, `eval/qa_set.csv`, `eval/eval_explain.py` |
-| **[to fill]** | LLM layer, model comparison, zero- vs few-shot, metrics, before and after | `llm/`, `eval/eval_llm.py`, `eval/llm_metrics.py` |
-| **[to fill]** | Session state and integration, Streamlit application, input validation | `app/`, `intent/classifier.py` (cache), `llm/turn_log.py` |
+| Abdelrahman Mahmoud (58-2414) | Intent classification and entity extraction | `intent/`, `eval/intent_set.csv`, `eval/intent_heldout.csv`, `eval/eval_intent.py` |
+| Zeyad Sameh (58-3364) | Graph retrieval, podium prediction and explanation, Q&A test set, error analysis | `retrieval/`, `prediction/`, `eval/qa_set.csv`, `eval/eval_explain.py` |
+| Marina Medhat (58-5270) | LLM layer, model comparison, zero- vs few-shot, metrics, before and after | `llm/`, `eval/eval_llm.py`, `eval/llm_metrics.py` |
+| Kevin Sherif (58-0484) | Session state and integration, Streamlit application, input validation | `app/`, `intent/classifier.py` (cache), `llm/turn_log.py` |
 
-<div class="caption">Table 9. <b>[Placeholder: member names to be filled by the team.]</b></div>
+<div class="caption">Table 9. Team task allocation across the four pipeline parts.</div>

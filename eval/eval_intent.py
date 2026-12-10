@@ -29,12 +29,14 @@ OUT = ROOT / "eval" / "results"
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--tag", default="", help="suffix for the output files, e.g. 'before'")
+    parser.add_argument("--tag", default="", help="suffix for the output files, e.g. 'before' or 'heldout'")
+    parser.add_argument("--set", dest="dataset", default=str(ROOT / "eval" / "intent_set.csv"),
+                        help="labelled CSV to evaluate (default: eval/intent_set.csv)")
     args = parser.parse_args()
     suffix = f"_{args.tag}" if args.tag else ""
     OUT.mkdir(parents=True, exist_ok=True)
 
-    data = pd.read_csv(ROOT / "eval" / "intent_set.csv")
+    data = pd.read_csv(args.dataset)
     counts = data["intent"].value_counts()
     assert len(data) >= 50 and counts.min() >= 4 and set(counts.index) == set(ALL_INTENTS), counts.to_dict()
 

@@ -1,0 +1,6 @@
+{
+  "exact": 0.483,
+  "within_1": 0.886,
+  "spearman": 0.121,
+  "causal_flag_agreement": 0.955
+}
