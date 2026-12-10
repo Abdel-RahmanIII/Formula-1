@@ -71,6 +71,7 @@ Step 1 foundations (Nov 26-28) · 2 retrieval (Nov 28-Dec 1) · 3 intent/entitie
 | `eval/ask_bot.py` | working | Any question CSV (`question` or `turns` column) through the full chat pipeline and chosen models → `eval/results/bot_answers_<name>.csv/.md`; `--no-llm` for intent + graph only. `eval/questions_1960_2022.csv`: 40 extra questions by the team; all-model answers to it and the rating-sheet questions in `eval/results/chatbot_answers_all.csv` |
 | `eval/rating_sheet.py` | working | Blind 4-per-intent sheet (models as letters A-D, key file); `--score` summarises the filled sheet |
 | `logs/` | empty | `turns.jsonl` goes here (git-ignored) |
+| `README.md` | **Milestone 3, done 10 Dec** | How to run, features, schema, refusals (brief's submission list) |
 | `.env.example` | template | Real values in `.env` (NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, NEO4J_DATABASE, LLM keys) |
 
 ## 5. Milestone 1 model facts (artifacts/)
@@ -254,5 +255,6 @@ Remaining:
    (no arguments still builds the Milestone 1 report). Diagram: `report/ms3/architecture.py`. Placeholders to fill:
    section 10 rater scores, section 15 member per part. M2 novelty: 6 of 11 intents new (race_circuit_facts,
    qualifying_grid, pit_stops, retirements, out_of_scope, podium_prediction); the other five generalise M2 Q1-Q5.
-   Still to do: README (how to run, how pre-race features are computed, schema unchanged, refused question types),
-   held-out intent set, rating sheet, rename branch, submit.
+   README rewritten 10 Dec for Milestone 3: quick start, .env, preflight, using the app, check/eval scripts, how pre-race
+   features are computed, schema unchanged, refused question types, layout, troubleshooting; Milestone 1 kept as a section.
+   Still to do: held-out intent set, rating sheet, rename branch, submit.
