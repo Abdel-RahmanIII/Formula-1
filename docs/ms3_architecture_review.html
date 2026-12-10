@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milestone 3 Architecture Review · PIT WALL Graph-RAG Assistant</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #15151E;
+      --panel: #1E1E28;
+      --card: #262630;
+      --code-bg: #0B0B10;
+      --border: #2F2F3A;
+      --fg: #F4F4F6;
+      --muted: #A9A9B5;
+      --primary: #E10600;
+      --primary-fg: #FFFFFF;
+      --accent: #323240;
+      --link: #64C4FF;
+      --success: #3DDC84;
+      --warning: #FFB800;
+      --error: #FF5A5F;
+      --cyan: #27F4D2;
+      --purple: #A970FF;
+      --orange: #FF8000;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: "Titillium Web", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #F5F5F8;
+      --panel: #FFFFFF;
+      --card: #EEEEF3;
+      --code-bg: #EAEAEF;
+      --border: #D4D4DE;
+      --fg: #15151E;
+      --muted: #5B5B69;
+      --primary: #C70500;
+      --primary-fg: #FFFFFF;
+      --accent: #E2E2EA;
+      --link: #005FCC;
+      --success: #0A7D3B;
+      --warning: #9A6200;
+      --error: #C70500;
+      --cyan: #007A6E;
+      --purple: #6A35CC;
+      --orange: #C25E00;
+    }
+
+    * { box-sizing: border-box; min-width: 0; }
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      background: var(--bg);
+      color: var(--fg);
+      font: 14px/1.55 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    code, pre { font-family: var(--mono); font-size: 12px; }
+    code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--link);
+    }
+    pre {
+      margin: 0;
+      padding: 12px;
+      background: var(--code-bg);
+      color: var(--fg);
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    pre code { background: none; border: none; padding: 0; color: inherit; }
+
+    .container { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .surface { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .subcard { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .brand-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .f1-mark { display: inline-block; width: 10px; height: 18px; background: var(--primary); transform: skewX(-14deg); border-radius: 2px; }
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 5px;
+      background: var(--card); border: 1px solid var(--border); color: var(--fg); font-weight: 600;
+    }
+    h1 { margin: 6px 0 4px; font-size: clamp(20px, 2.8vw, 26px); line-height: 1.2; font-weight: 700; }
+    h2 { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+    h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+
+    .header-metrics { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+    .score-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 16px; text-align: center; min-width: 136px;
+    }
+    .score-num { font-family: var(--mono); font-size: 26px; font-weight: 700; color: var(--primary); line-height: 1.15; }
+    .score-num span { font-size: 13px; color: var(--muted); font-weight: 400; }
+    .stat-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px; font-size: 12px;
+    }
+    .stat-row { display: flex; justify-content: space-between; gap: 18px; }
+    .stat-val { font-family: var(--mono); font-weight: 700; }
+
+    /* Nav & Buttons */
+    .nav-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; white-space: nowrap; }
+    button {
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      padding: 8px 13px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card); color: var(--fg);
+      cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+    button:hover { border-color: var(--link); }
+    .tab-btn[aria-selected="true"], .filter-btn.active {
+      background: var(--primary); color: var(--primary-fg); border-color: var(--primary);
+    }
+    .scenario-btn { font-size: 12px; padding: 6px 11px; font-weight: 500; }
+    .scenario-btn[aria-pressed="true"] {
+      background: var(--accent); border-color: var(--primary); font-weight: 700;
+    }
+
+    /* Section Header */
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .scenario-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .scenario-summary {
+      background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--primary);
+      border-radius: 8px; padding: 11px 14px; font-size: 13px; margin-bottom: 14px;
+    }
+
+    /* Diagram Grid */
+    .diagram-scroll { overflow-x: auto; padding-bottom: 6px; }
+    .diagram-canvas { min-width: 780px; display: flex; flex-direction: column; gap: 12px; }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+    .col-3 { grid-column: span 3; }
+    .col-4 { grid-column: span 4; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+
+    .flow-node {
+      text-align: left; display: flex; flex-direction: column; justify-content: flex-start; gap: 5px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 11px 12px;
+      width: 100%; height: 100%;
+    }
+    .flow-node:hover { transform: translateY(-2px); }
+    .flow-dimmed { opacity: 0.36; }
+    .flow-active { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); opacity: 1 !important; }
+    .node-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; }
+    .node-title { font-size: 14px; font-weight: 700; color: var(--fg); }
+    .node-desc { font-size: 12px; color: var(--muted); font-weight: 400; line-height: 1.4; }
+
+    .conn-row { text-align: center; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .branch-pill {
+      border: 1px dashed var(--border); border-radius: 6px; padding: 5px 8px;
+      font-family: var(--mono); font-size: 12px; text-align: center;
+    }
+
+    /* Inspector */
+    .inspector-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .quote-block { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-top: 10px; }
+    .quote-title {
+      background: var(--card); padding: 6px 12px; font-family: var(--mono); font-size: 12px;
+      color: var(--muted); border-bottom: 1px solid var(--border);
+    }
+
+    /* Checklist */
+    .checklist { display: flex; flex-direction: column; gap: 10px; }
+    .check-item { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; }
+    .check-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .badge {
+      font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 2px 8px;
+      border-radius: 5px; background: var(--panel); border: 1px solid var(--border);
+    }
+    .b-done { color: var(--success); border-color: var(--success); }
+    .b-partial { color: var(--warning); border-color: var(--warning); }
+    .b-missing { color: var(--error); border-color: var(--error); }
+
+    /* Rating & Metrics Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .span-2 { grid-column: span 2; }
+    @media (max-width: 900px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .span-2 { grid-column: span 1; }
+    }
+
+    .bar-track {
+      width: 100%; height: 9px; border-radius: 999px;
+      background: var(--code-bg); border: 1px solid var(--border); overflow: hidden; margin: 4px 0;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .dual-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 3px; }
+    .mini-track { height: 7px; border-radius: 4px; background: var(--code-bg); overflow: hidden; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    td.mono { font-family: var(--mono); }
+
+    ul.clean { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .c-primary { color: var(--primary); }
+    .c-link { color: var(--link); }
+    .c-success { color: var(--success); }
+    .c-warning { color: var(--warning); }
+    .c-error { color: var(--error); }
+    .c-cyan { color: var(--cyan); }
+    .c-purple { color: var(--purple); }
+    .c-orange { color: var(--orange); }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="surface">
+      <div class="header-top">
+        <div>
+          <div class="brand-bar">
+            <span class="f1-mark"></span>
+            <span class="pill">CSEN 903 · MILESTONE 3</span>
+            <span>PIT WALL · Graph-RAG F1 Assistant</span>
+            <span>·</span>
+            <span>Audit Date: 8 Dec 2026</span>
+          </div>
+          <h1>Architecture Deep-Dive, MS3 Compliance Audit &amp; Design Review</h1>
+          <div class="muted small">
+            Self-contained shareable report verified against <code>docs/MS3-pdf.md</code>,
+            <code>docs/ms3_interfaces.md</code>, source modules, and <code>eval/results/</code>.
+          </div>
+        </div>
+
+        <div class="header-metrics">
+          <div class="score-box">
+            <div class="small muted">Architect Score</div>
+            <div class="score-num">8.5 <span>/ 10</span></div>
+            <div class="small muted">Code 9.2 · Delivery 7.5</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-row"><span class="muted">Core Pipeline</span><span class="stat-val c-success">100% Built</span></div>
+            <div class="stat-row"><span class="muted">Spec Checks</span><span class="stat-val c-warning">17 Done · 5 Open</span></div>
+            <div class="stat-row"><span class="muted">Git Branch</span><span class="stat-val c-warning">MS3 (rename!)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn" data-tab="flow" aria-selected="true">1. Visualized Flow &amp; Quotes</button>
+          <button class="tab-btn" data-tab="checklist" aria-selected="false">2. MS3-pdf.md Checklist</button>
+          <button class="tab-btn" data-tab="rating" aria-selected="false">3. Architect Rating (8.5/10)</button>
+          <button class="tab-btn" data-tab="metrics" aria-selected="false">4. Evals &amp; Directory Map</button>
+        </div>
+        <button id="theme-toggle" title="Switch light / dark theme">☀ Light / Dark</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: FLOW -->
+    <section id="tab-flow" class="container" style="gap:14px;">
+      <div class="surface">
+        <div class="sec-head">
+          <div>
+            <h2>Interactive End-to-End Execution Flow</h2>
+            <div class="small muted">Select a user scenario to highlight the active execution path, or click any block below to view its files and verbatim code quotes.</div>
+          </div>
+          <span id="scenario-badge" class="pill small">Scenario: Standard Grounded Q&amp;A</span>
+        </div>
+
+        <div id="scenario-buttons" class="scenario-list"></div>
+        <div id="scenario-summary" class="scenario-summary"></div>
+
+        <div class="diagram-scroll">
+          <div class="diagram-canvas">
+            <!-- Layer 0 & 1 -->
+            <div class="grid-12">
+              <button data-node="ui-entry" class="flow-node col-4">
+                <div class="node-top"><span class="c-primary">LAYER 0 · UI SHELL</span><span class="muted">app/streamlit_app.py</span></div>
+                <div class="node-title">PIT WALL Streamlit Shell</div>
+                <div class="node-desc">Header, Neo4j status pill, turns.jsonl download, Chat ↔ Predictor view switch</div>
+              </button>
+              <button data-node="chat-view" class="flow-node col-4">
+                <div class="node-top"><span class="c-link">LAYER 1 · CHAT ORCHESTRATOR</span><span class="muted">app/chat_view.py</span></div>
+                <div class="node-title">run_turn(question) &amp; Cache Strip</div>
+                <div class="node-desc">Holds session_state.cache, 2-model columns, trace panel &amp; pyvis subgraph</div>
+              </button>
+              <button data-node="turn-log" class="flow-node col-4">
+                <div class="node-top"><span class="muted">OBSERVABILITY</span><span class="muted">llm/turn_log.py</span></div>
+                <div class="node-title">JSONL Turn Logger</div>
+                <div class="node-desc">Appends every turn (incl. refusals, clarifications &amp; errors) to logs/turns.jsonl</div>
+              </button>
+            </div>
+
+            <div class="grid-12 conn-row">
+              <div class="col-4">↓ user message + cache</div>
+              <div class="col-4">↓ classify() → update_cache()</div>
+              <div class="col-4">↑ logged at every exit branch</div>
+            </div>
+
+            <!-- Layer 2 -->
+            <div class="grid-12">
+              <button data-node="entities" class="flow-node col-4">
+                <div class="node-top"><span class="c-cyan">STAGE 1b · ENTITIES</span><span class="muted">intent/entities.py</span></div>
+                <div class="node-title">EntityExtractor &amp; Lookups</div>
+                <div class="node-desc">Accent folding, aliases, GP_RENAMES, year ranges, constructor_for_years, ambiguity</div>
+              </button>
+              <button data-node="classifier" class="flow-node col-4">
+                <div class="node-top"><span class="c-cyan">STAGE 1a · ROUTING</span><span class="muted">intent/classifier.py</span></div>
+                <div class="node-title">6-Step Intent &amp; Follow-up Router</div>
+                <div class="node-desc">Pending reply → OOS rule → rules/embedding → follow-up → ambiguity → variant</div>
+              </button>
+              <button data-node="cache-merge" class="flow-node col-4">
+                <div class="node-top"><span class="c-cyan">SESSION STATE</span><span class="muted">merge_entities / update_cache</span></div>
+                <div class="node-title">Slot-Preserving Entity Cache</div>
+                <div class="node-desc">Time slot unified; race ↔ circuit mutual drop; out_of_scope leaves cache intact</div>
+              </button>
+            </div>
+
+            <!-- Branching -->
+            <div class="grid-12">
+              <div class="col-3 branch-pill c-error">Branch A: out_of_scope / clarify</div>
+              <div class="col-5 branch-pill c-orange">Branch B: 9 Graph Intents → Cypher</div>
+              <div class="col-4 branch-pill c-purple">Branch C: podium_prediction → Predictor</div>
+            </div>
+
+            <!-- Layer 3 -->
+            <div class="grid-12">
+              <button data-node="refusal-clarify" class="flow-node col-3">
+                <div class="node-top"><span class="c-error">NO RETRIEVAL / NO LLM</span></div>
+                <div class="node-title">Fixed Refusal / Clarify</div>
+                <div class="node-desc">OOS text (no trace) or candidate buttons for ambiguous surnames</div>
+              </button>
+              <button data-node="retrieval" class="flow-node col-5">
+                <div class="node-top"><span class="c-orange">STAGE 2 · SYMBOLIC GRAPH</span><span class="muted">retrieval/templates.py &amp; graph.py</span></div>
+                <div class="node-title">Parameterized Cypher + Subgraph Extractor</div>
+                <div class="node-desc">13 variants + 3 PREDICTION_FACTS (&lt; $before_date); _paths → nodes/edges; [] → NO_DATA</div>
+              </button>
+              <button data-node="prediction-prefill" class="flow-node col-4">
+                <div class="node-top"><span class="c-purple">STAGE 4a · PRE-FILL &amp; SPEC</span><span class="muted">prediction/features.py &amp; feature_spec.py</span></div>
+                <div class="node-title">MS1 Feature Table + Manual Validation</div>
+                <div class="node-desc">24,482-row export, 3 prefill modes, data-driven min/max/defaults, strict validation</div>
+              </button>
+            </div>
+
+            <!-- Layer 4 -->
+            <div class="grid-12">
+              <button data-node="neo4j-db" class="flow-node col-3">
+                <div class="node-top"><span class="c-orange">MILESTONE 2 DATA</span></div>
+                <div class="node-title">Neo4j Aura Graph (Unchanged)</div>
+                <div class="node-desc">26,759 Results · 1,125 Races · 861 Drivers · 77 Circuits · 139 Statuses</div>
+              </button>
+              <button data-node="llm-layer" class="flow-node col-5">
+                <div class="node-top"><span class="c-link">STAGE 3 · GROUNDED LLM</span><span class="muted">llm/prompts.py, answer.py, client.py</span></div>
+                <div class="node-title">Parallel Dual-Model Grounded Synthesis</div>
+                <div class="node-desc">3-part prompt (Persona/Context/Task) + Scope; ThreadPoolExecutor; API error → read_rows()</div>
+              </button>
+              <button data-node="predictor-xai" class="flow-node col-4">
+                <div class="node-top"><span class="c-purple">STAGE 4b/c · MODEL &amp; XAI</span><span class="muted">prediction/predictor.py &amp; explain.py</span></div>
+                <div class="node-title">LightGBM + Platt + SHAP + Graph Explainer</div>
+                <div class="node-desc">Score ≥ 0.7473 (prob 40.7%), TreeExplainer, non-causal LLM explanation + fidelity scorer</div>
+              </button>
+            </div>
+
+            <!-- Layer 5 -->
+            <div class="grid-12">
+              <button data-node="subgraph-ui" class="flow-node col-6">
+                <div class="node-top"><span class="c-primary">STAGE 5a · CHAT TRACE &amp; SUBGRAPH</span><span class="muted">app/subgraph.py</span></div>
+                <div class="node-title">Pyvis Graph + Node/Edge Tables + Statements</div>
+                <div class="node-desc">Rendered for 6 graph variants; aggregated variants show values + scope note + prompt</div>
+              </button>
+              <button data-node="pred-view" class="flow-node col-6">
+                <div class="node-top"><span class="c-purple">STAGE 5b · PREDICTION VIEW</span><span class="muted">app/prediction_view.py</span></div>
+                <div class="node-title">Form + Metrics + SHAP Plot + Fidelity Caption</div>
+                <div class="node-desc">6-group form, race picker, probability/class/actual finish, SHAP bars beside LLM card</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="node-inspector" class="surface"></div>
+    </section>
+
+    <!-- TAB 2: CHECKLIST -->
+    <section id="tab-checklist" class="surface hidden">
+      <div class="sec-head">
+        <div>
+          <h2>Requirement-by-Requirement Audit against <code>docs/MS3-pdf.md</code></h2>
+          <div class="small muted">Every requirement checked directly against implementation files and generated evaluation outputs.</div>
+        </div>
+        <div id="checklist-filters" style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button data-filter="all" class="filter-btn active">All (22)</button>
+          <button data-filter="done" class="filter-btn">Implemented (17)</button>
+          <button data-filter="partial" class="filter-btn">Partial / Caveat (3)</button>
+          <button data-filter="missing" class="filter-btn">Not Done (2)</button>
+        </div>
+      </div>
+      <div id="checklist-rows" class="checklist"></div>
+    </section>
+
+    <!-- TAB 3: RATING -->
+    <section id="tab-rating" class="container hidden" style="gap:14px;">
+      <div class="grid-3">
+        <div class="surface">
+          <div class="small muted" style="font-family:var(--mono)">OVERALL ARCHITECTURAL VERDICT</div>
+          <div class="score-num" style="font-size:38px;margin:8px 0;">8.5 <span>/ 10</span></div>
+          <p style="margin:0 0 10px;">
+            This is an <strong>exceptionally disciplined, engineering-grade Milestone 3 codebase</strong>. Its separation of concerns via <code>docs/ms3_interfaces.md</code>, strict anti-leakage guarantees, deterministic Cypher parameterization, and programmatic XAI fidelity checks merit a <strong>9.2/10 on system design</strong>.
+          </p>
+          <p class="muted" style="margin:0;">
+            It loses 1.5 points right now on <strong>evaluation hygiene &amp; final submission readiness</strong> (broken offline Groq run in <code>llm_summary_after.json</code>, unrun <code>eval_explain.py</code>, blank rater sheets, and Milestone 1-only <code>README.md</code> / <code>report.md</code>).
+          </p>
+        </div>
+        <div class="surface span-2">
+          <h2 style="margin-bottom:12px;">Dimension Scorecard</h2>
+          <div id="dimension-bars" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="surface">
+          <h3 class="c-success">What Excels (Senior Architect Highlights)</h3>
+          <ul class="clean">
+            <li><strong>Contract-First Modularity:</strong> <code>docs/ms3_interfaces.md</code> locks down exact dictionary schemas between all 4 modules, keeping <code>app/</code> purely an orchestrator.</li>
+            <li><strong>Zero Train-Serve Feature Skew:</strong> <code>prediction/export_features.py</code> runs the actual cells of <code>formula-1.ipynb</code> to export <code>feature_table.csv.gz</code> and reproduces exact MS1 metrics (PR-AUC 0.7088 / ROC-AUC 0.9393).</li>
+            <li><strong>Correct Dual-Threshold &amp; Calibration Math:</strong> <code>prediction/predictor.py</code> strictly classifies on raw LightGBM score (&ge; 0.7473) while displaying Platt probability (&ge; 0.4069) and computing 1-feature-removed percentage-point effects in <code>contribution_effects()</code>.</li>
+            <li><strong>Leakage &amp; Injection Immunity:</strong> Every <code>PREDICTION_FACTS</code> query enforces <code>toString(ra.date) &lt; $before_date</code>; zero string concatenation in Cypher; zero-weight SHAP features explicitly blocked in prompt &amp; measured in <code>score_explanation()</code>.</li>
+            <li><strong>Graceful Degradation &amp; Testability:</strong> Headless <code>streamlit.testing.v1.AppTest</code> suites (<code>eval/check_ui.py</code>, <code>app/try_app.py</code>) verify UI, Neo4j, and fallback paths end-to-end.</li>
+          </ul>
+        </div>
+        <div class="surface">
+          <h3 class="c-warning">Critical Risks &amp; Gaps to Fix Before Dec 10</h3>
+          <ul class="clean">
+            <li><strong>Corrupted "After" LLM Eval:</strong> In <code>eval/results/llm_summary_after.json</code>, all 3 Groq models hit <strong>70–71 API errors out of 75</strong> (<code>ConnectError</code> in <code>llm_errors_after.csv</code>), so their 1.000 correctness/faithfulness scores came from deterministic <code>read_rows()</code> fallbacks, not real LLM generations! Re-run <code>make_qa_snapshot.py</code> + <code>eval_llm.py --tag after</code> online.</li>
+            <li><strong>Missing Explanation Eval Output:</strong> <code>eval/eval_explain.py</code> &amp; <code>eval/explain_cases.csv</code> (8 cases) exist, but <code>explain_results.csv</code> / <code>explain_summary.csv</code> have not been generated yet.</li>
+            <li><strong>Blank Qualitative Sheet &amp; Held-Out Intent Set:</strong> <code>eval/results/rating_sheet_baseline.csv</code> has empty rater columns and lacks the 4 <code>podium_prediction</code> rows; rules v2 (100%) were tuned on <code>intent_set.csv</code> and need a teammate's held-out split.</li>
+            <li><strong>Docs &amp; Git Submission Prep:</strong> <code>README.md</code> and <code>report/report.md</code> still reflect Milestone 1; branch is <code>MS3</code> (must be <code>Milestone3</code>); <code>requirements.txt</code> has unpinned MS3 packages.</li>
+            <li><strong>Minor Edge-Case Debt:</strong> "How many times did Hamilton retire at Silverstone?" (no year) drops circuit; embedding thresholds (<code>0.55 / 0.03</code>) are uncalibrated for several intents (e.g., <code>driver_season_stats</code> 50%).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: METRICS & DIRS -->
+    <section id="tab-metrics" class="container hidden" style="gap:14px;">
+      <div class="grid-2">
+        <div class="surface">
+          <h2>Intent Classifier Comparison (<code>intent_summary.json</code>, n=70)</h2>
+          <div class="small muted" style="margin-bottom:12px;">
+            Deployed method: <code>rules</code> (100% on 70 questions). Embedding (<code>all-MiniLM-L6-v2</code>) scored 87.1% with 7 declined via <code>MIN_SCORE=0.55, MARGIN=0.03</code>.
+          </div>
+          <div id="intent-chart" style="display:flex;flex-direction:column;gap:9px;font-size:12px;"></div>
+        </div>
+
+        <div class="surface">
+          <h2>LLM Grounded Q&amp;A Baseline (<code>llm_summary_baseline.json</code>, n=80)</h2>
+          <div class="small muted" style="margin-bottom:10px;">
+            Baseline ran cleanly (0 API errors). Note: <code>llm_summary_after.json</code> is excluded from comparison here because Groq calls had 70/75 <code>ConnectError</code> fallbacks.
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr><th>Model</th><th>Style</th><th>Correct</th><th>Faithful</th><th>Leaks</th><th>Latency</th></tr>
+              </thead>
+              <tbody id="llm-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="surface">
+        <h2 style="margin-bottom:12px;">Milestone 3 Repository Directory &amp; File Map</h2>
+        <div id="dir-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const NODES = {
+      "ui-entry": {
+        title: "PIT WALL Streamlit Shell",
+        path: "app/streamlit_app.py & app/theme.py",
+        role: "Entry point, navigation bar, Neo4j live status pill, session log export, and dark F1 Pit-Wall styling.",
+        quotes: [{
+          file: "app/streamlit_app.py (L35-68)",
+          code: `def header() -> None:\n    ...\n    connected, results = graph_status()\n    text = f"NEO4J CONNECTED · {results:,} RESULTS" if connected else "NEO4J UNREACHABLE"\n...\nif st.session_state.view == "Chat":\n    chat_view.render()\nelse:\n    prediction_view.render()`
+        }],
+        details: "Uses @st.cache_data(ttl=60) for Neo4j health check (LOOKUPS['graph_status']), provides a download button for logs/turns.jsonl, and routes between Chat and Podium Predictor views without a sidebar."
+      },
+      "chat-view": {
+        title: "Chat Turn Orchestrator",
+        path: "app/chat_view.py",
+        role: "Drives the 5-step chat turn pipeline and renders side-by-side dual-model answer cards + retrieval trace.",
+        quotes: [{
+          file: "app/chat_view.py (L3, L81-134)",
+          code: `One turn: classify(message, cache) -> update_cache -> run_template -> answer_many(two models) -> log_turn.\n  * out of scope      -> fixed refusal, no retrieval, no trace\n  * clarification     -> question card (ambiguous driver: one button per candidate)\n  * podium_prediction -> prediction form pre-filled, view switches to the Podium Predictor\n  * no rows           -> fixed "no data" answer, no model call\n  * failed model call -> "API connection error" + a direct reading of the rows`
+        }],
+        details: "Maintains st.session_state.cache, renders the persistent 'Session context › entity cache' strip across turns, and triggers st.rerun() with a scroll-to-bottom iframe helper."
+      },
+      "turn-log": {
+        title: "Deterministic JSONL Turn Logger",
+        path: "llm/turn_log.py",
+        role: "Records every single user turn (answered, refused, clarified, failed, or prediction-routed) to logs/turns.jsonl.",
+        quotes: [{
+          file: "llm/turn_log.py (L21-29)",
+          code: `record = {\n    "timestamp": ..., "message": message, "intent": classification.get("intent"), "entities": entities,\n    "template": retrieval.get("template"), "cypher": retrieval.get("cypher"), "params": retrieval.get("params"),\n    "rows": retrieval.get("rows"), "prompt": llm.get("prompt"),\n    "answer": llm.get("answer") or classification.get("clarification_question"),\n    "model": llm.get("model"), "model_id": _model_id(llm.get("model")),\n    "latency_s": llm.get("latency_s"), "input_tokens": llm.get("input_tokens"),\n    "output_tokens": llm.get("output_tokens"), "error": llm.get("error"),\n}`
+        }],
+        details: "Fulfils Section 3b logging requirements cleanly. Each model column in answer_many() writes its own JSONL line with exact provider model_id, token counts, latency, and error flag."
+      },
+      "entities": {
+        title: "Entity Extractor & Graph Lookups",
+        path: "intent/entities.py & intent/lookups.py",
+        role: "Resolves drivers, constructors, circuits, races, seasons, year ranges, and starting grid slots from state/lookups.json.",
+        quotes: [
+          {
+            file: "intent/entities.py (L9-15, L27-70)",
+            code: `Matching works on accent-folded lower-case text, longest phrase first, so "Red Bull Ring" is a circuit and not the team...\nCONSTRUCTOR_ALIASES = {"redbull": 9, "mercedes amg": 131, "vcarb": 215, ...}\nGP_RENAMES = [("Brazilian Grand Prix", "São Paulo Grand Prix", 2021), ("Mexican Grand Prix", "Mexico City Grand Prix", 2021)]`
+          },
+          {
+            file: "intent/entities.py (L192-197, L321-334)",
+            code: `def constructor_for_years(self, cid, season, year_range):\n    """\"Lotus\" in 1963-1968 is \"Team Lotus\", not the 2010-2011 \"Lotus\"."""\n...\nif len(ids) > 1:\n    active = [i for i in ids if self._active(i, context_years)]\n    ids = active or ids`
+          }
+        ],
+        details: "Handles 3-letter codes (VER, HAM, LEC), common-word surnames (capitalized only, e.g. 'Speed', 'Hill'), teammate-vs-driver disambiguation (_prefer_driver for 'Senna vs Prost in 1989'), and surname ambiguity resolution via years, cache, or user clarification."
+      },
+      "classifier": {
+        title: "Intent Classifier (Rules & Embedding)",
+        path: "intent/classifier.py, intent/rules.py, intent/embedding.py",
+        role: "Routes user text to 1 of 9 graph intents, podium_prediction, or out_of_scope, and resolves follow-ups and template variants.",
+        quotes: [
+          {
+            file: "intent/classifier.py (L28, L235-268)",
+            code: `DEPLOYED_METHOD = "rules"\n# 2. out of scope by rule (never by similarity alone)\nreason = out_of_scope_reason(message, has_entities, in_conversation=bool(cache.get("intent")), answering=bool(cache.get("_asked")))\n# 4. follow-up: a message that names no new intent keeps the cached one\nis_follow_up = cached_intent and (answered_pending or (_fits_intent(cached_intent, scoring) and (...)))`
+          },
+          {
+            file: "intent/embedding.py (L35-37, L91-98)",
+            code: `MODEL_NAME = os.getenv("INTENT_EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")\nMIN_SCORE = 0.55; MARGIN = 0.03\nif best_score < min_score or best_score - second_score < margin:\n    return None, best_score, scores`
+          }
+        ],
+        details: "Embedding classifier masks entities to placeholders ('Driver in the season') before cosine similarity against intent/examples.py. Rules use weighted regex + entity bonuses (e.g., team-without-driver steers 'How many Williams cars retired?' to constructor_performance)."
+      },
+      "cache-merge": {
+        title: "Session Entity Cache Merger",
+        path: "intent/classifier.py (merge_entities & update_cache)",
+        role: "Carries context across turns so 'And in 2020?', 'What about Norris?', and 'Damon' after 'Hill' resolve seamlessly.",
+        quotes: [{
+          file: "intent/classifier.py (L52-89)",
+          code: `The time slot is one slot written three ways (season, year_range, race year): naming one replaces the others...\nA new circuit drops a cached race and a new race drops a cached circuit, so they never contradict.\n...\ndef update_cache(cache: dict, result: dict) -> dict:\n    if result["intent"] == "out_of_scope":\n        return dict(cache)`
+        }],
+        details: "Also stores _pending (clarification candidate queue for multi-ambiguous queries like 'Hamilton or Rosberg') and _asked (so a 1-word answer like 'Nico' isn't rejected as 'not about F1')."
+      },
+      "refusal-clarify": {
+        title: "Out-of-Scope Refusal & Clarification Gate",
+        path: "llm/answer.py (refusal) & intent/classifier.py",
+        role: "Stops invalid/ambiguous turns before touching Neo4j or calling an LLM.",
+        quotes: [
+          {
+            file: "intent/rules.py (L91-107)",
+            code: `OUT_OF_SCOPE_TOPICS = re.compile(r"\\b(tyres?|tires?|weather|salar(y|ies)|penalt\\w*|fastest laps?|sprints?|...)\\b")\nOTHER_SPORTS = re.compile(r"\\b(nba|nfl|fifa|world cup|motogp|nascar|...)\\b")`
+          },
+          {
+            file: "llm/answer.py (L23-27)",
+            code: `def refusal(reason: str | None = None) -> str:\n    if reason and reason.startswith("topic not in the knowledge graph"):\n        return "The knowledge graph has no data on that topic. " + REFUSAL\n    return REFUSAL`
+          }
+        ],
+        details: "Guarantees zero hallucination on unsupported topics (tyres, sprint races, salaries, other sports) and renders clickable candidate buttons in the UI when a surname is ambiguous."
+      },
+      "retrieval": {
+        title: "Parameterized Cypher Templates & Runner",
+        path: "retrieval/templates.py & retrieval/graph.py",
+        role: "Executes deterministic, read-only Cypher queries against Neo4j Aura using integer/string $parameters.",
+        quotes: [
+          {
+            file: "retrieval/templates.py (L10-18, L356-368)",
+            code: `Rules followed by every template:\n  * user values arrive only as $parameters (never string concatenation),\n  * named columns, ending in an aggregation or LIMIT\n...\nPREDICTION_FACTS["driver_at_circuit_before"]:\n  WHERE toString(ra.date) < $before_date`
+          },
+          {
+            file: "retrieval/graph.py (L110-124)",
+            code: `if "_paths" in row:\n    _collect_graph(row.pop("_paths"), nodes, edges)\n...\n"is_graph": bool(variant["graph"] and nodes)`
+          }
+        ],
+        details: "13 chat query variants across 9 graph intents (6 with graph=True returning _paths for pyvis subgraphs; 7 returning pure aggregations) + 3 temporal-guarded PREDICTION_FACTS queries + 6 LOOKUPS."
+      },
+      "neo4j-db": {
+        title: "Milestone 2 Neo4j Knowledge Graph",
+        path: "docs/graph_schema.md",
+        role: "Read-only AuraDB instance ('ms2') shared by both Q&A retrieval and Prediction pre-race facts.",
+        quotes: [{
+          file: "docs/graph_schema.md (L7-33)",
+          code: `Labels: Circuit(77), Constructor(212), Driver(861), PitStop(11,371), Qualifying(10,494), Race(1,125), Result(26,759), Season(75), Status(139)\nRelationships: (Race)-[:AT_CIRCUIT]->(Circuit), (Result|Qualifying|PitStop)-[:BY_DRIVER]->(Driver), (Result|Qualifying)-[:FOR_CONSTRUCTOR]->(Constructor), (Result|Qualifying|PitStop)-[:FOR_RACE]->(Race), (Result)-[:HAS_STATUS]->(Status), (Race)-[:IN_SEASON]->(Season)`
+        }],
+        details: "Schema is 100% preserved from Milestone 2. Note: no SprintResult nodes exist in the graph, which SCOPE_NOTES explicitly discloses to the LLM."
+      },
+      "llm-layer": {
+        title: "Grounded Answer LLM Layer",
+        path: "llm/prompts.py, llm/answer.py, llm/client.py",
+        role: "Formats retrieved rows into a 3-part grounded prompt and queries two models in parallel via OpenAI-compatible HTTP.",
+        quotes: [
+          {
+            file: "llm/client.py (L31-37)",
+            code: `MODELS = {\n  "gpt-oss-120b": {"provider": "groq", "id": "openai/gpt-oss-120b", "extra": {"reasoning_effort": "low"}},\n  "gpt-oss-20b": {"provider": "groq", "id": "openai/gpt-oss-20b", "extra": {"reasoning_effort": "low"}},\n  "qwen3.8-27b": {"provider": "groq", "id": "qwen/qwen3.8-27b", "extra": {"reasoning_effort": "none"}},\n  "qwen2.5-3b-local": {"provider": "ollama", "id": "qwen2.5:3b", "extra": {}},\n}`
+          },
+          {
+            file: "llm/answer.py (L50-60)",
+            code: `if not retrieval.get("rows"): return result  # NO_DATA, no model call\n...\nexcept LLMError as error:\n    result.update(answer=read_rows(retrieval), error="API connection error", debug=str(error))`
+          }
+        ],
+        details: "Includes TIDY_NUMBERS (198.0 -> 198), LIMIT completeness warnings in scope_note(), invented-driver few-shot examples (Alex Rivers / Sam Okafor in 3001/3002) to detect example leaks, and ThreadPoolExecutor parallel calls."
+      },
+      "prediction-prefill": {
+        title: "Pre-Race Feature Pre-fill & Input Validation",
+        path: "prediction/export_features.py, features.py, feature_spec.py",
+        role: "Supplies leak-free Milestone 1 features from artifacts/feature_table.csv.gz and validates manual user edits.",
+        quotes: [
+          {
+            file: "prediction/features.py (L115-184)",
+            code: `# case 1: stored row (chat grid replaces stored grid; front_row, pit_start, teammate_grid_diff derived)\n# case 2: known race, driver not entered (history = table[table["date"] < date])\n# case 3: no race named (latest form)`
+          },
+          {
+            file: "prediction/feature_spec.py (L108-134)",
+            code: `def validate(values):\n  # Checks required vs optional (NaN), numeric type, int/bool whole numbers, and [min, max] from artifacts/feature_ranges.json`
+          }
+        ],
+        details: "Never imputes optional missing fields (passes NaN to LightGBM). Uses all-season min-max (1950-2024) for valid ranges so rounds 22-24 in 2023-24 are accepted, while defaults use training (<=2019) medians."
+      },
+      "predictor-xai": {
+        title: "Saved MS1 Predictor & SHAP Explainer",
+        path: "prediction/predictor.py & prediction/explain.py",
+        role: "Scores one feature row using the frozen LightGBM + Platt calibrator, computes live SHAP, and produces non-causal LLM explanations.",
+        quotes: [
+          {
+            file: "prediction/predictor.py (L10-16, L113-130)",
+            code: `score = float(self.model.predict_proba(X)[0, 1])\nlabel = int(score >= self.threshold)  # raw score >= 0.7473\nprobability = self.score_to_probability(score)  # Platt calibrated; cutoff ~0.4069`
+          },
+          {
+            file: "prediction/explain.py (L60-68, L195-208)",
+            code: `def contribution_effects(result, predictor):\n  # round(100 * (now - score_to_probability(sigmoid(raw - shap_i))), 1)\ndef score_explanation(text, context):\n  # deterministic fidelity_recall, fidelity_precision, zero_weight_cited, unsupported_numbers, causal_words`
+          }
+        ],
+        details: "Computes exact percentage-point impacts in Python so the LLM never does math. Explicitly warns against citing the 4 zero-importance features (is_home_race, circuit_historical_podium_rate, pit_start, missing_quali_flag)."
+      },
+      "subgraph-ui": {
+        title: "Subgraph & Retrieval Trace Panel",
+        path: "app/subgraph.py & app/chat_view.py (trace_panel)",
+        role: "Satisfies Section 5 item 3: displays intent, entities, Cypher, parameters, dataframe rows, pyvis graph, node/edge tables, and relationship statements.",
+        quotes: [{
+          file: "app/subgraph.py (L71-77)",
+          code: `def show(nodes: List[dict], edges: List[dict]) -> None:\n    st.iframe(drawing_html(nodes, edges), height=335)\n    st.html(statements_html(edges))\n    st.dataframe(node_table(nodes), hide_index=True, width="stretch")\n    st.dataframe(edge_table(nodes, edges), hide_index=True, width="stretch")`
+        }],
+        details: "6 variants return is_graph=True (race_podium, driver_circuit_record, head_to_head, grid_gains_in_race, fastest_pit_stops, race_retirements). Non-graph queries show an explicit notice: 'not a graph result (aggregated values)'."
+      },
+      "pred-view": {
+        title: "Podium Predictor Streamlit View",
+        path: "app/prediction_view.py",
+        role: "Dual-entry prediction form (from chat or manual/race picker), metrics cards, matplotlib SHAP chart, and LLM explanation card.",
+        quotes: [{
+          file: "app/prediction_view.py (L151-165, L224-243)",
+          code: `c1.metric("Podium probability", f"{result.probability:.0%}")\nc2.metric("Prediction", result.label_text)\nc3.metric("Actual finish", value, delta)\nleft: st.pyplot(plot_contributions(result))\nright: explain(pred["context"], model) + score_explanation(...)`
+        }],
+        details: "Tags pre-filled fields ('from chat', 'from data', 'from grid') vs gray ':gray[... · default]'. Includes _follow_grid() to auto-recompute teammate_grid_diff when a user edits only the grid slot."
+      }
+    };
+
+    const SCENARIOS = [
+      {
+        id: "qa",
+        label: "Standard Grounded Q&A",
+        badge: "Scenario: Standard Grounded Q&A",
+        summary: "User asks 'Who won the 2019 German Grand Prix?' → EntityExtractor resolves German Grand Prix + 2019 → classify_rules picks race_circuit_facts / race_podium → Neo4j executes Cypher returning 3 podium rows + _paths → answer_many() calls gpt-oss-120b & qwen3.8-27b in parallel → Chat renders 2 cards + pyvis subgraph + trace → logged to turns.jsonl.",
+        nodes: ["ui-entry", "chat-view", "entities", "classifier", "cache-merge", "retrieval", "neo4j-db", "llm-layer", "subgraph-ui", "turn-log"]
+      },
+      {
+        id: "followup",
+        label: "Follow-up & Entity Cache",
+        badge: "Scenario: Follow-up ('And in 2020?')",
+        summary: "After asking about Charles Leclerc in 2022, user sends 'And in 2020?' → No new intent keywords match → classifier sees cached_intent='driver_season_stats' and _fits_intent=True → merge_entities() keeps driver='Charles Leclerc' and replaces season=2020 → Neo4j runs driver_season_stats(844, 2020) → Cache strip visually updates.",
+        nodes: ["chat-view", "entities", "classifier", "cache-merge", "retrieval", "neo4j-db", "llm-layer", "turn-log"]
+      },
+      {
+        id: "ambiguous",
+        label: "Ambiguous Surname Clarification",
+        badge: "Scenario: Ambiguous ('Schumacher in 2004')",
+        summary: "User asks 'How many points did Schumacher score in 2004?' → Both Michael & Ralf Schumacher raced in 2004 → classifier halts at Step 5 (before Neo4j/LLM) with pending candidates → UI renders candidate buttons → User clicks 'Michael Schumacher' → Step 1 resolve_pending() locks Michael and completes retrieval.",
+        nodes: ["chat-view", "entities", "classifier", "cache-merge", "refusal-clarify", "turn-log"]
+      },
+      {
+        id: "oos",
+        label: "Out-of-Scope Refusal",
+        badge: "Scenario: Out-of-Scope ('What tyres?')",
+        summary: "User asks 'What tyres did Hamilton use at Monza in 2021?' → Step 2 out_of_scope_reason() matches OUT_OF_SCOPE_TOPICS ('tyres') → Returns fixed refusal immediately with NO Neo4j call, NO LLM call, and NO retrieval trace → update_cache() leaves prior entity cache untouched.",
+        nodes: ["chat-view", "entities", "classifier", "refusal-clarify", "turn-log"]
+      },
+      {
+        id: "empty",
+        label: "Empty Graph Result",
+        badge: "Scenario: Empty Result ('Norris 2015')",
+        summary: "User asks 'How many points did Lando Norris score in 2015?' → Intent & entities valid → Neo4j returns rows=[] → llm.answer.answer() short-circuits before call_llm() and returns fixed 'The knowledge graph has no data for that question.' Trace shows Cypher & params, 0 rows.",
+        nodes: ["chat-view", "entities", "classifier", "retrieval", "neo4j-db", "llm-layer", "turn-log"]
+      },
+      {
+        id: "api_err",
+        label: "API Failure Fallback",
+        badge: "Scenario: API Error Fallback",
+        summary: "Groq API key missing or HTTP 429/ConnectError → call_llm() raises LLMError → answer() catches it, sets error='API connection error' (hiding debug details from UI), and sets answer=read_rows(retrieval) so the user still sees the exact database facts.",
+        nodes: ["chat-view", "retrieval", "neo4j-db", "llm-layer", "turn-log"]
+      },
+      {
+        id: "pred_chat",
+        label: "Chat → Podium Predictor",
+        badge: "Scenario: Chat Pre-fill Prediction",
+        summary: "User asks 'Will Hamilton finish on the podium at the 2023 Belgian GP starting from P3?' → Intent='podium_prediction' → chat_view sets prefill_request={driver_id:1, race_id:1110, grid:3} and switches view='Predictor' → features.prefill() loads stored MS1 row + overrides grid/front_row/teammate_grid_diff → Predict runs LightGBM+Platt+SHAP + 3 Neo4j PREDICTION_FACTS (<2023-07-30) → LLM explains non-causally.",
+        nodes: ["ui-entry", "chat-view", "entities", "classifier", "prediction-prefill", "retrieval", "neo4j-db", "predictor-xai", "pred-view", "turn-log"]
+      },
+      {
+        id: "pred_manual",
+        label: "Manual Prediction & Validation",
+        badge: "Scenario: Manual Validation",
+        summary: "User switches to Podium Predictor directly (or uses 'Start from a race in the data'). All unedited fields show training medians in gray. Entering grid=40 or blank required field fails feature_spec.validate() against feature_ranges.json — refusing with a clear error and returning NO probability.",
+        nodes: ["ui-entry", "prediction-prefill", "predictor-xai", "pred-view"]
+      }
+    ];
+
+    const CHECKLIST = [
+      { sec: "Hard Rules", req: "M2 Neo4j schema unchanged (no label/rel edits or data additions)", status: "done", ev: "docs/graph_schema.md & retrieval/templates.py", note: "All 9 node labels & 6 relationship types preserved intact; standing/form features come from archive/ via export_features.py." },
+      { sec: "Hard Rules", req: "Load saved MS1 model & preprocessing; never retrain in app", status: "done", ev: "prediction/predictor.py (L54-66)", note: "Loads podium_model.joblib, calibrator.joblib, model_meta.json, explainer_config.json, shap_global_importance.csv." },
+      { sec: "Hard Rules", req: "LLM never writes Cypher; user values only as $parameters", status: "done", ev: "retrieval/templates.py & retrieval/graph.py", note: "100% fixed parameterized templates; zero string concatenation." },
+      { sec: "1a. Intent", req: "Two approaches compared: Rule-based + Neural (Embedding or LLM)", status: "done", ev: "intent/rules.py & intent/embedding.py", note: "Weighted regex+entity rules vs all-MiniLM-L6-v2 cosine similarity with MIN_SCORE=0.55 & MARGIN=0.03." },
+      { sec: "1a. Intent", req: "Follow-ups keep cached intent; OOS never by similarity alone", status: "done", ev: "intent/classifier.py (L235-268)", note: "out_of_scope_reason() is rule-only and runs before both classifiers; follow-ups preserve cached intent & template." },
+      { sec: "1a. Intent", req: "Labelled set >=50 Qs (>=4/intent), accuracy, confusion matrix, justification", status: "partial", ev: "eval/intent_set.csv (70 Qs) & intent_summary.json", note: "Rules: 100% (70/70), Embedding: 87.1% (61/70). Caveat: rules v2 were tuned on intent_set.csv; a fresh held-out test set by a non-author teammate is still pending." },
+      { sec: "1b. Entities", req: "Drivers, constructors (aliases), circuits (cities), races, seasons/ranges", status: "done", ev: "intent/entities.py (L27-80, L101-348)", note: "Includes CONSTRUCTOR_ALIASES, CIRCUIT_ALIASES, GP_RENAMES, 3-letter codes, constructor_for_years, and grid extraction." },
+      { sec: "1b. Entities", req: "Missing/ambiguous entities ask instead of guessing; visible session cache", status: "done", ev: "intent/classifier.py (L278-305) & app/chat_view.py (L138-169)", note: "Candidate buttons for ambiguous surnames (with active-year filtering), OOS preserves cache, context strip visible in header." },
+      { sec: "2a/b. Graph", req: ">=10 intents (all 7 table rows + OOS + prediction + >=1 extra), >=3 2-hop, >=2 multi-entity, >=6 new vs M2", status: "done", ev: "retrieval/templates.py (11 intents, 13 variants)", note: "9 graph intents + out_of_scope + podium_prediction. Multiple 2-3 hop & multi-entity queries; retirements (Status) & driver_circuit_record added. Empty -> NO_DATA." },
+      { sec: "3a. LLM", req: "3-part grounded prompt + scope, >=3 models compared, zero vs few-shot, API keys in .env, fallback on error", status: "done", ev: "llm/prompts.py, client.py, answer.py", note: "4 models (gpt-oss-120b, gpt-oss-20b, qwen3.8-27b on Groq; qwen2.5:3b on Ollama). API error shows 'API connection error' + read_rows()." },
+      { sec: "3b. Chat Log", req: "Side-by-side 2-model comparison with model IDs + full JSONL turn log", status: "done", ev: "app/chat_view.py (L188-206) & llm/turn_log.py", note: "Logs timestamp, message, intent, entities, template, cypher, params, rows, prompt, answer, model, model_id, latency, tokens, error." },
+      { sec: "4a. Pred Input", req: "Chat pre-fill (gray defaults) + manual input with data-justified ranges & strict refusal", status: "done", ev: "prediction/features.py, feature_spec.py, app/prediction_view.py", note: "Ranges from feature_ranges.json; missing required or out-of-range values refused with no probability returned." },
+      { sec: "4b. Pred Run", req: "Probability + class using MS1 threshold + live SHAP/LIME", status: "done", ev: "prediction/predictor.py (L70-130)", note: "Live SHAP TreeExplainer (raw log-odds, tree_path_dependent). LIME skipped because LIME cannot handle NaNs." },
+      { sec: "4c. Explain", req: "Prompt with feature values, top up/down SHAP, MS1 global importance, pre-race graph facts (< date), non-causal", status: "done", ev: "prediction/explain.py & retrieval/templates.py (PREDICTION_FACTS)", note: "3 Cypher queries strictly < $before_date; 4 zero-weight features blocked; causal language & fidelity scored deterministically." },
+      { sec: "5. UI", req: "Streamlit Chat View (thread, 2 models, trace + subgraph drawing/tables/statements, OOS no trace, cache)", status: "done", ev: "app/chat_view.py & app/subgraph.py", note: "Verified by 24 checks in app/try_app.py and 8 groups in eval/check_ui.py." },
+      { sec: "5. UI", req: "Streamlit Prediction View (pre-fill/manual, prob/class/actual finish, SHAP plot beside LLM explanation)", status: "done", ev: "app/prediction_view.py", note: "Verified by eval/check_ui.py Group 8 (19 checks)." },
+      { sec: "6. Test Sets", req: ">=30 Q&A items (ambiguous, follow-ups, OOS, empty, live gold facts) + >=5 prediction cases", status: "done", ev: "eval/qa_set.csv (93 Qs) & eval/explain_cases.csv (8 cases)", note: "Exceeded minimum counts cleanly. Note: qa_snapshot.json currently holds 88 items (missing 5 newest or pre-fix state)." },
+      { sec: "6. Evals", req: "LLM comparison & Before-and-After (zero vs few-shot + improvement rerun)", status: "partial", ev: "eval/results/llm_summary_baseline.json vs llm_summary_after.json", note: "Baseline (80 Qs) succeeded with 0 errors. CRITICAL: 'after' run had 70/75 API ConnectErrors on all 3 Groq models, so their 1.000 scores are fallback read_rows() text! Must rerun online." },
+      { sec: "6. Evals", req: "Explanation fidelity evaluation run on the 5+ driver-and-race cases", status: "missing", ev: "eval/eval_explain.py (script ready; outputs missing)", note: "eval/results/explain_results.csv, explain_summary.csv, and explain_answers.md have not been generated yet." },
+      { sec: "6. Evals", req: "Qualitative sheet (1-5 fluency, 2 raters, causal flag, 40 items incl. podium_prediction)", status: "partial", ev: "eval/results/rating_sheet_baseline.csv", note: "Sheet generated (184 rows), but rater1/rater2 fluency & causal columns are completely blank, and 4 podium_prediction items haven't been appended yet." },
+      { sec: "6. Report", req: "Final MS3 report (architecture, intent, LLM, zero/few-shot, error analysis, improvements, limitations)", status: "missing", ev: "report/report.md (currently Milestone 1 only)", note: "No Milestone 3 analytical report exists yet." },
+      { sec: "Submission", req: "MS3 README (run steps, pre-race features, schema unchanged, refusals) + branch named 'Milestone3'", status: "partial", ev: "README.md (MS1 only) & git branch 'MS3'", note: "Must update README.md for MS3, pin package versions in requirements.txt, and rename branch: git branch -m MS3 Milestone3." }
+    ];
+
+    const DIMENSIONS = [
+      { name: "Modularity & Interface Contracts", score: 9.5, note: "ms3_interfaces.md cleanly separates intent, retrieval, llm, prediction, and app." },
+      { name: "Grounding, Security & Leakage Control", score: 9.5, note: "Parameterized Cypher, < $before_date facts, zero-weight SHAP guardrails, OOS gate." },
+      { name: "Entity & Retrieval Engineering", score: 9.0, note: "GP_RENAMES, constructor_for_years, same_surname, _prefer_driver, 13 templates." },
+      { name: "ML / XAI Integration Fidelity", score: 9.5, note: "Exact MS1 notebook feature export, dual threshold, Platt + calibrated pp effects." },
+      { name: "UI / UX & Graceful Degradation", score: 9.0, note: "Pit Wall dual-model UI, pyvis subgraph + tables, clean API error fallback." },
+      { name: "Evaluation Hygiene & Delivery Readiness", score: 6.5, note: "After-eval had 70/75 API errors; explain eval & rater scores & MS3 report/README pending." }
+    ];
+
+    const INTENT_ACC = [
+      ["constructor_performance", 1.0, 1.0],
+      ["driver_circuit_record", 1.0, 1.0],
+      ["out_of_scope", 1.0, 1.0],
+      ["pit_stops", 1.0, 1.0],
+      ["qualifying_grid", 1.0, 1.0],
+      ["head_to_head", 1.0, 0.833],
+      ["podium_prediction", 1.0, 0.833],
+      ["race_circuit_facts", 1.0, 0.833],
+      ["retirements", 1.0, 0.833],
+      ["season_history", 1.0, 0.667],
+      ["driver_season_stats", 1.0, 0.5]
+    ];
+
+    const LLM_BASELINE = [
+      ["gpt-oss-120b", "few", "0.988", "1.000", "1", "0.83s"],
+      ["gpt-oss-120b", "zero", "0.962", "1.000", "0", "0.90s"],
+      ["qwen3.8-27b", "few", "0.988", "0.988", "0", "0.81s"],
+      ["qwen3.8-27b", "zero", "0.988", "0.950", "0", "1.81s"],
+      ["gpt-oss-20b", "few", "0.950", "1.000", "0", "0.76s"],
+      ["gpt-oss-20b", "zero", "0.975", "0.988", "0", "0.76s"],
+      ["qwen2.5-3b-local", "few", "0.900", "1.000", "9", "2.51s"],
+      ["qwen2.5-3b-local", "zero", "0.938", "0.975", "0", "2.67s"]
+    ];
+
+    const DIRS = [
+      { dir: "intent/", files: "classifier.py, rules.py, embedding.py, entities.py, examples.py, lookups.py, try_intent.py", desc: "Input preprocessing: 6-step router, dual classifiers, entity/alias extraction, ambiguity & session cache." },
+      { dir: "retrieval/", files: "templates.py, graph.py, inspect_schema.py, try_templates.py", desc: "13 parameterized Cypher variants across 9 intents, 3 pre-race PREDICTION_FACTS, 6 LOOKUPS, subgraph builder." },
+      { dir: "llm/", files: "client.py, prompts.py, prompts_baseline.py, answer.py, turn_log.py, try_llm.py", desc: "Unified Groq/Ollama HTTP client, 3-part grounded prompt, parallel answer_many(), fallback row reader, JSONL logger." },
+      { dir: "prediction/", files: "predictor.py, features.py, feature_spec.py, explain.py, export_features.py", desc: "Frozen LightGBM + Platt calibrator, live SHAP TreeExplainer, MS1 feature export/prefill, validation, XAI explainer." },
+      { dir: "app/", files: "streamlit_app.py, chat_view.py, prediction_view.py, subgraph.py, theme.py, try_app.py", desc: "PIT WALL Streamlit app: dual-model chat, entity cache strip, pyvis subgraph + tables, prediction view." },
+      { dir: "eval/", files: "eval_intent.py, eval_llm.py, eval_explain.py, check_ui.py, ask_bot.py, rating_sheet.py, preflight.py", desc: "70-item intent set, 93-item QA set, 8 explain cases, headless AppTest UI verifier, blind rater sheet generator." },
+      { dir: "artifacts/", files: "podium_model.joblib, calibrator.joblib, feature_table.csv.gz, feature_ranges.json, model_meta.json...", desc: "Frozen Milestone 1 model artifacts + 24,482-row exported modeling table (PR-AUC 0.7088 / ROC-AUC 0.9393)." },
+      { dir: "state/ & logs/", files: "state/lookups.json, state/intent_examples_*.npy, logs/turns.jsonl", desc: "Offline graph entity cache, cached MiniLM example embeddings, runtime conversation turn logs." },
+      { dir: "docs/", files: "MS3-pdf.md, milestone_3.md, ms3_context.md, ms3_interfaces.md, graph_schema.md", desc: "Official brief, handoff log, agreed dict interface contracts, live Neo4j schema dump." }
+    ];
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      root.setAttribute("data-theme", root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+        ["flow", "checklist", "rating", "metrics"].forEach(id => {
+          document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
+        });
+      });
+    });
+
+    let selectedNode = "classifier";
+
+    function renderInspector(nodeId) {
+      selectedNode = nodeId;
+      const n = NODES[nodeId];
+      document.getElementById("node-inspector").innerHTML = `
+        <div class="inspector-head">
+          <div>
+            <div class="small c-primary" style="font-family:var(--mono)">${esc(n.path)}</div>
+            <h3 style="margin:2px 0 0">${esc(n.title)}</h3>
+          </div>
+          <span class="pill small">Click any diagram node to switch</span>
+        </div>
+        <p style="margin:0 0 6px;">${esc(n.role)}</p>
+        <p class="small muted" style="margin:0;">${esc(n.details)}</p>
+        ${n.quotes.map(q => `
+          <div class="quote-block">
+            <div class="quote-title">${esc(q.file)}</div>
+            <pre><code>${esc(q.code)}</code></pre>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    function applyScenario(scenarioId) {
+      const sc = SCENARIOS.find(s => s.id === scenarioId);
+      document.getElementById("scenario-badge").textContent = sc.badge;
+      document.getElementById("scenario-summary").textContent = sc.summary;
+      document.querySelectorAll(".scenario-btn").forEach(b => {
+        b.setAttribute("aria-pressed", b.dataset.scenario === scenarioId ? "true" : "false");
+      });
+      document.querySelectorAll(".flow-node").forEach(node => {
+        const hit = sc.nodes.includes(node.dataset.node);
+        node.classList.toggle("flow-active", hit);
+        node.classList.toggle("flow-dimmed", !hit);
+      });
+      if (!sc.nodes.includes(selectedNode)) renderInspector(sc.nodes[0]);
+    }
+
+    const scWrap = document.getElementById("scenario-buttons");
+    scWrap.innerHTML = SCENARIOS.map(s =>
+      `<button class="scenario-btn" data-scenario="${s.id}" aria-pressed="false">${esc(s.label)}</button>`
+    ).join("");
+    scWrap.querySelectorAll(".scenario-btn").forEach(b => b.addEventListener("click", () => applyScenario(b.dataset.scenario)));
+    document.querySelectorAll(".flow-node").forEach(btn => btn.addEventListener("click", () => renderInspector(btn.dataset.node)));
+
+    function renderChecklist(filter = "all") {
+      const badge = {
+        done: `<span class="badge b-done">IMPLEMENTED</span>`,
+        partial: `<span class="badge b-partial">PARTIAL / ISSUE</span>`,
+        missing: `<span class="badge b-missing">NOT DONE</span>`
+      };
+      const items = filter === "all" ? CHECKLIST : CHECKLIST.filter(c => c.status === filter);
+      document.getElementById("checklist-rows").innerHTML = items.map(c => `
+        <div class="check-item">
+          <div class="check-top">
+            <div><span class="small muted" style="font-family:var(--mono);margin-right:8px">${esc(c.sec)}</span><strong>${esc(c.req)}</strong></div>
+            ${badge[c.status]}
+          </div>
+          <div class="small c-link" style="font-family:var(--mono);margin-bottom:4px;">Evidence: ${esc(c.ev)}</div>
+          <div class="small muted">${esc(c.note)}</div>
+        </div>
+      `).join("");
+    }
+    document.querySelectorAll(".filter-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(x => x.classList.toggle("active", x === b));
+        renderChecklist(b.dataset.filter);
+      });
+    });
+
+    document.getElementById("dimension-bars").innerHTML = DIMENSIONS.map(d => `
+      <div>
+        <div class="stat-row">
+          <strong>${esc(d.name)}</strong>
+          <span class="stat-val">${d.score.toFixed(1)} / 10</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${d.score * 10}%;background:${d.score >= 9 ? 'var(--success)' : 'var(--warning)'}"></div>
+        </div>
+        <div class="small muted">${esc(d.note)}</div>
+      </div>
+    `).join("");
+
+    document.getElementById("intent-chart").innerHTML = INTENT_ACC.map(([name, r, e]) => `
+      <div>
+        <div class="stat-row" style="font-family:var(--mono)">
+          <span>${esc(name)}</span>
+          <span class="muted">rules ${(r*100).toFixed(0)}% · emb ${(e*100).toFixed(0)}%</span>
+        </div>
+        <div class="dual-bar">
+          <div class="mini-track"><div style="height:100%;width:${r*100}%;background:var(--primary)"></div></div>
+          <div class="mini-track"><div style="height:100%;width:${e*100}%;background:var(--link)"></div></div>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("llm-table-body").innerHTML = LLM_BASELINE.map(row => `
+      <tr>
+        <td class="mono">${esc(row[0])}</td>
+        <td class="mono muted">${esc(row[1])}</td>
+        <td class="mono">${esc(row[2])}</td>
+        <td class="mono">${esc(row[3])}</td>
+        <td class="mono ${row[4] !== '0' ? 'c-warning' : ''}">${esc(row[4])}</td>
+        <td class="mono">${esc(row[5])}</td>
+      </tr>
+    `).join("");
+
+    document.getElementById("dir-grid").innerHTML = DIRS.map(d => `
+      <div class="subcard">
+        <div class="c-primary" style="font-family:var(--mono);font-weight:700;font-size:14px">${esc(d.dir)}</div>
+        <div style="font-family:var(--mono);font-size:12px;margin:4px 0 6px;color:var(--link)">${esc(d.files)}</div>
+        <div class="small muted">${esc(d.desc)}</div>
+      </div>
+    `).join("");
+
+    renderInspector("classifier");
+    applyScenario("qa");
+    renderChecklist("all");
+  </script>
+</body>
+</html>
