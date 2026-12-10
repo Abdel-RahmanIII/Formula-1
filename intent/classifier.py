@@ -256,7 +256,12 @@ def classify(message: str, cache: Optional[dict] = None, method: str = DEPLOYED_
     # 4. follow-up: a message that names no new intent keeps the cached one
     cached_intent = cache.get("intent") if cache.get("intent") in GRAPH_INTENTS + ["podium_prediction"] else None
     content = _content_words(message, extracted["spans"])
-    answered_pending = bool(pending and pending.get("candidates") and entities.get(pending["slot"]))
+    # a reply to "did you mean Michael or Ralf?" names one of the candidates, or names someone else without asking
+    # anything new; "Will Lewis Hamilton finish on the podium at ...?" is a new question, not an answer
+    filled = entities.get(pending["slot"]) if pending and pending.get("candidates") else None
+    candidate_ids = {c.get("id") for c in (pending or {}).get("candidates") or []}
+    answered_pending = bool(filled and ((filled.get("id") if isinstance(filled, dict) else None) in candidate_ids
+                                        or intent is None or intent == pending.get("intent")))
     is_follow_up = cached_intent and (answered_pending or (
         _fits_intent(cached_intent, scoring) and (
             (intent is None and not _foreign_slots(cached_intent, scoring))   # declined: no pattern / below score or margin

@@ -1,0 +1,5 @@
+model,answers,errors,fidelity_recall,fidelity_precision,unsupported_numbers,causal,zero_weight_cited,words,latency_s,input_tokens,output_tokens
+gpt-oss-120b,8,0,1.0,1.0,0,0,0,97.625,1.348,1032.625,200.5
+gpt-oss-20b,8,0,1.0,1.0,0,0,0,97.5,1.034,1032.625,167.0
+qwen2.5-3b-local,8,0,0.975,0.705,0,0,0,150.5,6.098,1019.125,243.75
+qwen3.8-27b,8,0,1.0,1.0,0,0,0,110.25,1.119,1048.25,162.125

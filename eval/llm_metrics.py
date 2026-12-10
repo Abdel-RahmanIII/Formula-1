@@ -129,7 +129,9 @@ def gold_facts(ask: str, gold_rows: List[dict]) -> List[Tuple[str, object]]:
 
 def fact_found(value, answer: str) -> bool:
     if isinstance(value, (int, float)) and not isinstance(value, bool):
-        return _has_number(float(value), numbers(answer, words=True))
+        said = numbers(answer, words=True)
+        said += [float(n) for word, n in (("once", 1), ("twice", 2)) if re.search(rf"\b{word}\b", answer, re.I)]
+        return _has_number(float(value), said)       # "retired once" states 1 (fact matching only, not extra numbers)
     wanted, text = fold(str(value)), fold(answer)
     if wanted in text:
         return True

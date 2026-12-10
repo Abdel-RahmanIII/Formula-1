@@ -318,7 +318,7 @@ MATCH p1 = (r:Result)-[:FOR_RACE]->(ra), p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 =
 WHERE NOT (st.status = 'Finished' OR st.status STARTS WITH '+')
   AND ($driver_id IS NULL OR d.driverId = $driver_id)
 RETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,
-       st.status AS reason, toInteger(r.laps) AS laps_completed, [p1, p2, p3] AS _paths
+       st.status AS retirement_status, toInteger(r.laps) AS laps_completed, [p1, p2, p3] AS _paths
 ORDER BY laps_completed DESC, driver
 LIMIT 10
 """,
@@ -407,7 +407,7 @@ SCOPE_NOTES = {
     "head_to_head": "Only races where both drivers have a result; when a team is given, only races where both drove for it. Finishing order includes retirements (positionOrder).",
     "team_changes": "A team is matched by its name in each season, so a rebrand (e.g. Racing Point to Aston Martin, Renault to Alpine) counts as a change; drivers who raced in only one of the two seasons are not listed.",
     "driver_qualifying_record": "Qualifying data exists from 1994; Q3 exists from 2006, so Q3 appearances before then are 0.",
-    "race_retirements": "Results whose status is neither 'Finished' nor '+N Laps' (retirements and other non-finishes, with the status recorded for each); at most 10 are listed.",
+    "race_retirements": "Every driver listed retired from the race, i.e. did not finish it (status neither 'Finished' nor '+N Laps'). retirement_status is the status recorded for the retirement: a collision, an accident, a mechanical failure and the generic 'Retired' all count as retirements. At most 10 are listed.",
     "driver_finish_record": "A finish is a result with status 'Finished' or '+N Laps'; every other status counts as did_not_finish (retirements and other non-finishes). top_reasons are the 5 most common statuses.",
 }
 

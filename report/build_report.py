@@ -1,9 +1,12 @@
 """Build report.pdf from report.md.
 
-Usage: python report/build_report.py
+Usage: python report/build_report.py                      (Milestone 1 report)
+       python report/build_report.py --md report/ms3/report.md --figures report/ms3/figures \
+              --out report/ms3/report.pdf --title "Formula 1 Graph-RAG Assistant"
 Needs the `markdown` and `Pillow` packages and Google Chrome (set the CHROME environment variable if it is not in a usual place).
 Figures are read from ../figures and downsized into report/.build/ so the PDF stays small.
 """
+import argparse
 import os
 import re
 import shutil
@@ -16,7 +19,6 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 FIGURES = HERE.parent / "figures"
-BUILD = HERE / ".build"
 MAX_WIDTH_PX = 1800
 
 CSS = """
@@ -53,7 +55,7 @@ thead:not(:has(th:not(:empty))) { display: none; }
 .caption { font-size: 8.8pt; color: #444; margin-top: 3pt; text-align: left; }
 """
 TALL = {"xai_shap_beeswarm.png", "de_q1_front_row_conversion.png", "de_q3_mechanical_retirements.png", "feat_univariate_auc.png"}
-LONG_TABLE_MARKERS = ("Why it is known before the race", "Precision")   # tables allowed to run over a page break
+LONG_TABLE_MARKERS = ("Why it is known before the race", "Precision", "Hallucination", "Template result")   # tables allowed to run over a page break
 
 
 def find_chrome() -> str:
@@ -67,15 +69,23 @@ def find_chrome() -> str:
 
 
 def main() -> None:
-    BUILD.mkdir(exist_ok=True)
-    text = (HERE / "report.md").read_text(encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--md", type=Path, default=HERE / "report.md")
+    parser.add_argument("--figures", type=Path, default=FIGURES)
+    parser.add_argument("--out", type=Path, default=HERE / "report.pdf")
+    parser.add_argument("--title", default="Formula 1 Podium Prediction")
+    args = parser.parse_args()
+    figures_dir, pdf = args.figures.resolve(), args.out.resolve()
+    build = pdf.parent / ".build"
+    build.mkdir(exist_ok=True)
+    text = args.md.read_text(encoding="utf-8")
 
     def figure(match: re.Match) -> str:
         alt, name, caption = match.group(1), match.group(2), match.group(3)
-        image = Image.open(FIGURES / name)
+        image = Image.open(figures_dir / name)
         if image.width > MAX_WIDTH_PX:
             image = image.resize((MAX_WIDTH_PX, round(image.height * MAX_WIDTH_PX / image.width)), Image.LANCZOS)
-        image.save(BUILD / name, optimize=True)
+        image.save(build / name, optimize=True)
         tall = " tall" if name in TALL else ""
         return f'<div class="figure{tall}"><img src="{name}" alt="{alt}"><div class="caption">{caption}</div></div>'
 
@@ -83,12 +93,11 @@ def main() -> None:
     body = markdown.markdown(text, extensions=["tables", "sane_lists"])
     body = re.sub(r"<table>(?=(?:(?!</table>).)*?(?:%s))" % "|".join(LONG_TABLE_MARKERS), '<table class="long">', body, flags=re.S)
     body = re.sub(r'<table class="long">(?=(?:(?!</table>).)*?Why it is known before the race)', '<table class="long registry">', body, flags=re.S)
-    html = f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Formula 1 Podium Prediction</title><style>{CSS}</style></head><body>{body}</body></html>'
-    (BUILD / "report.html").write_text(html, encoding="utf-8")
+    html = f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{args.title}</title><style>{CSS}</style></head><body>{body}</body></html>'
+    (build / "report.html").write_text(html, encoding="utf-8")
 
-    pdf = HERE / "report.pdf"
     subprocess.run([find_chrome(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={pdf}", (BUILD / "report.html").as_uri()], check=True, capture_output=True)
+                    f"--print-to-pdf={pdf}", (build / "report.html").as_uri()], check=True, capture_output=True)
     print(f"Wrote {pdf} ({pdf.stat().st_size / 1e6:.1f} MB)")
 
 

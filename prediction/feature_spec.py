@@ -81,8 +81,9 @@ def _apply_data_ranges() -> str:
     for spec in FEATURE_SPEC:
         stats = data["features"][spec["name"]]
         whole = spec["kind"] in ("int", "bool")
-        spec["min"] = int(stats["min"]) if whole else round(stats["min"], 3)
-        spec["max"] = int(stats["max"]) if whole else round(stats["max"], 3)
+        # rounded outwards, so the most extreme real value is never refused (0.79745 -> 0.798, not 0.797)
+        spec["min"] = int(stats["min"]) if whole else math.floor(stats["min"] * 1000) / 1000
+        spec["max"] = int(stats["max"]) if whole else math.ceil(stats["max"] * 1000) / 1000
         spec["default"] = int(round(stats["median"])) if whole else round(stats["median"], 3)
         if spec["kind"] == "bool" and spec["optional"]:
             spec["default"] = None          # q3_reached: missing in 74% of training rows, so "unknown", not "no"

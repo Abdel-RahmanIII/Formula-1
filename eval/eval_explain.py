@@ -2,6 +2,7 @@
 
     python eval/eval_explain.py                    # all models
     python eval/eval_explain.py --models gpt-oss-120b --pause 2
+    python eval/eval_explain.py --rescore          # rescore the saved answers (after a metric change), no model calls
 
 For each case in eval/explain_cases.csv (driver_id, race_id, optional grid; at least one predicted podium and one
 predicted non-podium): pre-race features (prediction.features.prefill), the saved model and SHAP
@@ -39,10 +40,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--models", nargs="+", default=list(MODELS))
     parser.add_argument("--pause", type=float, default=3.0, help="seconds between calls (Groq free tier)")
+    parser.add_argument("--rescore", action="store_true", help="reuse eval/results/explain_results.csv answers")
     args = parser.parse_args()
     predictor = get_predictor()
     cases = pd.read_csv(CASES)
     rows, report = [], ["# Explanation cases\n"]
+    saved = pd.read_csv(OUT / "explain_results.csv") if args.rescore else None
     for case in cases.itertuples():
         grid = None if pd.isna(case.grid) else int(case.grid)
         info = prefill(int(case.driver_id), int(case.race_id), grid)
@@ -59,7 +62,13 @@ def main() -> int:
                    + "\n```\n</details>\n"]
         print(head.splitlines()[0])
         for model in args.models:
-            reply = explain(context, model)
+            if saved is not None:
+                old = saved[(saved["case"] == case.id) & (saved["model"] == model)].iloc[0]
+                reply = {"text": old["explanation"], "error": None if pd.isna(old["error"]) else old["error"],
+                         "latency_s": old["latency_s"], "input_tokens": old["input_tokens"],
+                         "output_tokens": old["output_tokens"]}
+            else:
+                reply = explain(context, model)
             scores = score_explanation(reply["text"], context) if not reply["error"] else {}
             rows.append({"case": case.id, "driver": info["driver_name"], "race": f"{race['year']} {race['name']}",
                          "probability": round(result.probability, 3), "predicted": result.label_text,
@@ -78,7 +87,7 @@ def main() -> int:
             else:
                 print(f"   {model:<18} recall {scores['fidelity_recall']:.2f} precision {scores['fidelity_precision']:.2f} "
                       f"numbers {scores['unsupported_numbers']} causal {scores['causal_words']}")
-            if MODELS[model]["provider"] == "groq":
+            if MODELS[model]["provider"] == "groq" and saved is None:
                 time.sleep(args.pause)
     table = pd.DataFrame(rows)
     OUT.mkdir(parents=True, exist_ok=True)

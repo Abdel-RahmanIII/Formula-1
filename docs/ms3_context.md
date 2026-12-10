@@ -1,6 +1,6 @@
 # Milestone 3: full context and progress (handoff)
 
-Last updated: 5 Dec 2026 (steps 1-3 done, LLM evaluation harness + baseline done). Read this first, then the files it points to.
+Last updated: 8 Dec 2026 (all steps done; report drafted, README and submission left). Read this first, then the files it points to.
 
 ## 1. The task in one paragraph
 
@@ -46,6 +46,7 @@ Step 1 foundations (Nov 26-28) · 2 retrieval (Nov 28-Dec 1) · 3 intent/entitie
 | --- | --- | --- |
 | `formula-1.ipynb`, `archive/`, `figures/`, `report/` | Milestone 1, done | Do not modify unless needed |
 | `artifacts/` | Milestone 1 model, done | See section 5 |
+| `report/ms3/` | **report drafted** | `report.md` (source), `report.pdf`, `figures/`, `architecture.py`; built with `report/build_report.py --md ...` (section 8, step 7) |
 | `docs/milestone_3.md` | brief | Full requirements text |
 | `docs/ms3_interfaces.md` | agreed | Dict formats each part returns. Keep in sync if you change one |
 | `docs/graph_schema.md` | generated | Live Milestone 2 schema (section 6) |
@@ -70,6 +71,7 @@ Step 1 foundations (Nov 26-28) · 2 retrieval (Nov 28-Dec 1) · 3 intent/entitie
 | `eval/ask_bot.py` | working | Any question CSV (`question` or `turns` column) through the full chat pipeline and chosen models → `eval/results/bot_answers_<name>.csv/.md`; `--no-llm` for intent + graph only. `eval/questions_1960_2022.csv`: 40 extra questions by the team; all-model answers to it and the rating-sheet questions in `eval/results/chatbot_answers_all.csv` |
 | `eval/rating_sheet.py` | working | Blind 4-per-intent sheet (models as letters A-D, key file); `--score` summarises the filled sheet |
 | `logs/` | empty | `turns.jsonl` goes here (git-ignored) |
+| `README.md` | **Milestone 3, done 10 Dec** | How to run, features, schema, refusals (brief's submission list) |
 | `.env.example` | template | Real values in `.env` (NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, NEO4J_DATABASE, LLM keys) |
 
 ## 5. Milestone 1 model facts (artifacts/)
@@ -163,7 +165,19 @@ Remaining:
    (one feature removed from the raw log-odds, then calibrated: computed, the model never calculates), global importance,
    the 4 zero-weight features (never a reason), 3 graph fact queries before the race date. The model must name features by
    their exact labels, so fidelity is measured without a judge. Found on the first test: the model read "last 20 car
-   starts" as "at Spa"; the fact labels now say "at any circuit". Check: `eval/check_ui.py` group 8 (19 checks).
+   starts" as "at Spa"; the fact labels now say "at any circuit". Checks: `eval/check_ui.py` group 8 (19 checks) and
+   `eval/check_prediction.py` (67 checks: data, validation, facts incl. the date restriction on real data, metrics, UI walk;
+   66/66 with real gpt-oss-120b explanations on 8 Dec). It found 3 bugs, fixed: the form rounded the team-points max
+   down (a real 2020s value would be refused; limits now round outwards), the fidelity metric missed labels typed with
+   narrow no-break spaces / non-breaking hyphens (text normalised), and pyplot crashed AppTest on macOS (plot uses
+   matplotlib.figure.Figure).
+   Explanation evaluation, 8 Dec (`eval/eval_explain.py`, 8 cases x 4 models, `eval/results/explain_*`):
+   gpt-oss-120b, gpt-oss-20b, qwen3.8-27b: fidelity recall 1.00, precision 1.00, 0 invented numbers, 0 causal words,
+   0 zero-weight features cited, ~100-110 words, 1.0-1.3 s. qwen2.5-3b (local): recall 0.975 (missed one of five in the
+   pit-lane case), precision 0.705 (it recites the global importance list as if it were this race's reasons), 0 invented
+   numbers, 0 causal words, 150 words, 6.1 s. First scoring counted "the model does not consider 'Home race'" as citing a
+   zero-weight feature (3 false flags for the 3B model); the metric now ignores mentions in sentences that rule a
+   feature out (`cited_features`), rescored with `--rescore` (no new calls). Gap to pole now carries its unit in the context.
 5. ~~`app/` chat view~~ done 5 Dec, design `docs/chatview.html` ("PIT WALL"). `app/chat_view.py` (turn pipeline, thread,
    entity-cache strip, quick questions, retrieval trace), `app/subgraph.py` (pyvis drawing + node/edge tables + relationship
    statements), `app/theme.py`, `.streamlit/config.toml`. Settings popover: two models, few/zero-shot, rules/embedding.
@@ -204,4 +218,43 @@ Remaining:
    try_llm OK, app/try_app 24/24; the 40 team questions now 40/40 right intent. `eval/qa_snapshot.json` is NOT regenerated
    (it still shows #37 as refused): regenerate it at the start of the before/after run, and report the pipeline fixes
    there as an improvement.
-7. README (how to run, how pre-race features are computed, schema unchanged, refused question types), report, rename branch, submit.
+   Before/after run, done 8 Dec (`eval/results/llm_*_baseline.*` vs `llm_*_after.*`, `llm_compare_*.html`): same 93-item
+   snapshot (80 answerable), 4 models x zero/few-shot, 744 answers each, 0 API errors in both. Baseline = frozen prompt
+   `llm/prompts_baseline.py` (b9cc8821, `--prompts baseline`); after = improved prompt (1cfe9579: 6 TASK rules incl. "never
+   calculate", two new few-shot examples, whole-number floats tidied). Weakest first-run metric: faithfulness / example leaks.
+   Results (after the 8 Dec gold fixes below): few-shot example leaks 10 -> 0 (all the 3B model copying sprint/tyre
+   text), hallucination-stage answers 8 -> 4 (qwen3.8-27b 5 -> 0), misreads 13 -> 11, mean faithfulness 0.988 -> 0.994,
+   mean correctness 0.980 -> 0.980 (flat), input tokens +100-120 per call. Flagged answers in llm_errors_after.csv: 15/640.
+   Scorer and gold fixes, 8 Dec (found by checking every flagged "after" answer by hand; both runs rescored):
+   - #89 "How many races did Hamilton not finish in 2021?" had ask `did_not_finish;starts`; the question does not ask
+     for starts, so every correct "1 race" was marked wrong. Now `did_not_finish`.
+   - #46 "Which drivers raced in 2021?" asked for the count (`drivers_in_season`); it asks which drivers: now `driver`.
+   - #90 "Who retired from the 2021 British GP?": every model named only Vettel. The rows had Verstappen too, but the
+     column `reason` ("Retired" vs "Collision") and the scope note ("retirements and other non-finishes") told the models
+     a collision is not a retirement. The template column is now `retirement_status` and the scope note says every listed
+     driver retired, whatever the status. #90 and #93 (same template) re-run for both prompts (32 calls): 7/8 correct.
+   - "retired once" did not match gold 1: "once"/"twice" now count in fact matching only. "two-year period" stays flagged
+     (a number the model computed, as in the baseline's "five-year span").
+   The first "after" run lost 421 calls to a DNS outage and Groq
+   429s; finished with `--resume` (keeps only rows whose outcome matches the snapshot). Scope notes are not part of the prompt
+   version hash: after a template or scope change, drop that item's rows before `--resume`.
+   Prediction bug fixes, 8 Dec (found while writing the manual test list):
+   - "Can Leclerc win the 2024 Monaco GP starting from P5?" went to race facts: rules now read "will/would/could/can ...
+     win" and "starting from P5/pole/the pit lane" as prediction cues ("won", "did ... win" stay race facts); the chat
+     says the model scores a podium (top three), not a win. Two "win" phrasings added to the embedding examples.
+   - "Senna at the 2023 Monaco GP" was predicted (41%, from 1994 form): `prediction.features.career_problem` now refuses
+     a race outside the driver's first-last season in the graph, with the career years; the view does not open.
+   Checks: check_prediction 71/71 (4 new), check_ui 75/75, try_app OK, intent accuracy unchanged (rules 100%, embedding
+   87.1%), QA snapshot 93/93 with no pipeline change. Known: "Who won the 2021 Monaco GP starting from pole?" is read as
+   qualifying (pole outweighs won), and the embedding method still misses short "could X win" questions.
+   Clarification hijack, 8 Dec (found in the report screenshots): a pending "Which Schumacher?" took the next, unrelated
+   message ("Predict Hamilton ...") as its answer. `classifier.answered_pending` now requires a listed candidate, or a
+   message with no intent of its own / the same intent. All checks rerun and passing.
+7. ~~Report~~ drafted 8 Dec: `report/ms3/report.md` -> `report/ms3/report.pdf` (19 pages) with
+   `python report/build_report.py --md report/ms3/report.md --figures report/ms3/figures --out report/ms3/report.pdf --title "Formula 1 Graph-RAG Assistant"`
+   (no arguments still builds the Milestone 1 report). Diagram: `report/ms3/architecture.py`. Placeholders to fill:
+   section 10 rater scores, section 15 member per part. M2 novelty: 6 of 11 intents new (race_circuit_facts,
+   qualifying_grid, pit_stops, retirements, out_of_scope, podium_prediction); the other five generalise M2 Q1-Q5.
+   README rewritten 10 Dec for Milestone 3: quick start, .env, preflight, using the app, check/eval scripts, how pre-race
+   features are computed, schema unchanged, refused question types, layout, troubleshooting; Milestone 1 kept as a section.
+   Still to do: held-out intent set, rating sheet, rename branch, submit.

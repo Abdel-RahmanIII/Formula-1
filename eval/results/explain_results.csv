@@ -1,0 +1,189 @@
+case,driver,race,probability,predicted,actual_position,actual_podium,model,model_id,error,latency_s,input_tokens,output_tokens,top_contributions,named,fidelity_recall,fidelity_precision,zero_weight_cited,unsupported_numbers,causal_words,words,explanation
+1,Charles Leclerc,2024 Monaco Grand Prix,0.781,Podium,1.0,1,gpt-oss-120b,openai/gpt-oss-120b,,1.121,1009,197,"grid, constructor_rolling_points_5, driver_rolling_podium_rate_5","constructor_rolling_points_5, driver_rolling_podium_rate_5, grid",1.0,1.0,,,,88,"podium probability 78%; predicted class: Podium. The model counts the following features in favour: ""Starting grid position"" (1) – strongly, about 50 percentage points; ""Team points share, last 5 races"" (28%) – slightly, about 8 percentage points; ""Driver podium rate, last 5 races"" (60%) – slightly, about 6 percentage points. No features are listed as pushing the probability down.  
+
+Background: Leclerc is starting from pole at Monaco, his season so far includes four podiums from seven races, and Ferrari has finished 18 of its last 20 starts overall."
+1,Charles Leclerc,2024 Monaco Grand Prix,0.781,Podium,1.0,1,gpt-oss-20b,openai/gpt-oss-20b,,0.731,1009,185,"grid, constructor_rolling_points_5, driver_rolling_podium_rate_5","constructor_rolling_points_5, driver_rolling_podium_rate_5, grid",1.0,1.0,,,,125,"The model predicts a 78 % chance that Charles Leclerc will finish on the podium, classifying the result as “Podium” (the model’s threshold for a podium is 41 %).
+
+The prediction is driven by three features that the model counts in favour. “Starting grid position” at 1 gives the strongest boost, about 50 percentage points. “Team points share, last 5 races” at 28 % adds a smaller lift, about 8 percentage points. “Driver podium rate, last 5 races” at 60 % contributes another modest increase, about 6 percentage points. No feature pushes the probability down.
+
+Background: Leclerc has already secured four podiums in the first seven races of the season, and Ferrari has shown strong reliability with only two retirements in their last 20 starts."
+1,Charles Leclerc,2024 Monaco Grand Prix,0.781,Podium,1.0,1,qwen3.8-27b,qwen/qwen3.8-27b,,0.748,1021,127,"grid, constructor_rolling_points_5, driver_rolling_podium_rate_5","constructor_rolling_points_5, driver_rolling_podium_rate_5, grid",1.0,1.0,,,,93,"The model predicts a 78% podium probability, classifying Charles Leclerc as ""Podium"". The strongest factor pushing this probability up is ""Starting grid position"", which the model counts in favour by about 50 percentage points. This is followed by ""Team points share, last 5 races"", which weighs in favour by about 8 percentage points, and ""Driver podium rate, last 5 races"", adding about 6 percentage points. No features pushed the probability down. As background, Leclerc has not finished on the podium at Monaco in his previous five starts, with a best finish of fourth."
+1,Charles Leclerc,2024 Monaco Grand Prix,0.781,Podium,1.0,1,qwen2.5-3b-local,qwen2.5:3b,,6.68,992,176,"grid, constructor_rolling_points_5, driver_rolling_podium_rate_5","constructor_rolling_points_5, driver_career_podium_rate, driver_pre_race_points, driver_rolling_podium_rate_5, gap_to_pole, grid",1.0,0.6,,,,115,"The predicted podium probability is 78%, and the model predicts a podium. The main contributors are:
+- ""Starting grid position"" (1): strongly, about 50 percentage points
+- ""Team points share, last 5 races"" (28%): slightly, about 8 percentage points
+
+The model relies on these features in general:
+- ""Starting grid position"" 40%
+- ""Team points share, last 5 races"" 12%
+- ""Driver career podium rate"" 8%
+- ""Driver podium rate, last 5 races"" 8%
+- ""Driver points vs. leader"" 5%
+- ""Gap to pole"" 5%
+
+None of the features were pushed down. The pre-race graph facts show that the driver has a good record at this circuit and the team has a good reliability record."
+2,Max Verstappen,2023 Belgian Grand Prix,0.518,Podium,1.0,1,gpt-oss-120b,openai/gpt-oss-120b,,1.16,1027,207,"grid, driver_rolling_podium_rate_5, constructor_rolling_points_5, q3_reached","constructor_rolling_points_5, driver_rolling_podium_rate_5, grid, q3_reached",1.0,1.0,,,,88,"podium probability 52%; predicted class: Podium. The model counts the following in favour: ""Starting grid position"" (6) – moderately, about 24 percentage points; ""Driver podium rate, last 5 races"" (100%) – slightly, about 11 percentage points; ""Team points share, last 5 races"" (37%) – slightly, about 10 percentage points. It weighs against: ""Reached Q3"" (yes) – very slightly, about 2 percentage points. Background: Max Verstappen has already secured 9 wins and 11 podiums in the first 11 races of the 2023 season, showing dominant form heading into Spa‑Francorchamps."
+2,Max Verstappen,2023 Belgian Grand Prix,0.518,Podium,1.0,1,gpt-oss-20b,openai/gpt-oss-20b,,0.897,1027,145,"grid, driver_rolling_podium_rate_5, constructor_rolling_points_5, q3_reached","constructor_rolling_points_5, driver_rolling_podium_rate_5, grid, q3_reached",1.0,1.0,,,,78,"Podium probability 52%; predicted class: Podium.  
+The model counts the following in favour: “Starting grid position” (moderately, about 24 percentage points) and “Driver podium rate, last 5 races” (slightly, about 11 percentage points) and “Team points share, last 5 races” (slightly, about 10 percentage points).  
+The model weighs “Reached Q3” against the prediction (very slightly, about 2 percentage points).  
+Background: Max Verstappen has already won 9 races and taken 11 podiums in the 2023 season before this event."
+2,Max Verstappen,2023 Belgian Grand Prix,0.518,Podium,1.0,1,qwen3.8-27b,qwen/qwen3.8-27b,,1.229,1047,178,"grid, driver_rolling_podium_rate_5, constructor_rolling_points_5, q3_reached","constructor_rolling_points_5, driver_rolling_podium_rate_5, grid, q3_reached",1.0,1.0,,,,110,"The model predicts a 52% podium probability, classifying Max Verstappen as ""Podium"".
+
+Three factors push this probability up. First, ""Starting grid position"" (6) contributes moderately, adding about 24 percentage points. Second, ""Driver podium rate, last 5 races"" (100%) adds slightly, about 11 percentage points. Third, ""Team points share, last 5 races"" (37%) adds slightly, about 10 percentage points.
+
+One factor pushes the probability down. ""Reached Q3"" (yes) weighs against the prediction very slightly, subtracting about 2 percentage points.
+
+As background, these facts are not model inputs: Verstappen has won two of his eight starts at Spa-Francorchamps, and Red Bull’s cars have finished all twenty of their recent starts without retirement."
+2,Max Verstappen,2023 Belgian Grand Prix,0.518,Podium,1.0,1,qwen2.5-3b-local,qwen2.5:3b,,6.177,1019,270,"grid, driver_rolling_podium_rate_5, constructor_rolling_points_5, q3_reached","constructor_rolling_points_5, driver_career_podium_rate, driver_pre_race_points, driver_rolling_podium_rate_5, grid, q3_reached",1.0,0.8,,,,158,"The predicted podium probability is 52%, and the model predicts a podium. The main contributors are:
+- ""Starting grid position"" (6): pushed up by about 24 percentage points
+- ""Driver podium rate, last 5 races"" (100%): pushed up by about 11 percentage points
+- ""Team points share, last 5 races"" (37%): pushed up by about 10 percentage points
+
+Pushed down:
+- ""Reached Q3"" (yes): pushed down by about 2 percentage points
+
+The model relies on these features:
+- ""Starting grid position"" 40%
+- ""Team points share, last 5 races"" 12%
+- ""Driver career podium rate"" 8%
+- ""Driver podium rate, last 5 races"" 8%
+- ""Driver points vs. leader"" 5%
+
+Pre-race graph facts:
+- Max Verstappen has a good record at Spa-Francorchamps, with 4 podiums out of 8 starts.
+- Red Bull's reliability is strong, with no finishes in 20 starts since 2023-03-19.
+- Verstappen has been performing well this season, with 11 podiums out of 11 races."
+3,Lewis Hamilton,2023 Belgian Grand Prix,0.577,Podium,4.0,0,gpt-oss-120b,openai/gpt-oss-120b,,1.208,1011,195,"grid, constructor_rolling_points_5, driver_rolling_podium_rate_5","constructor_rolling_points_5, driver_rolling_podium_rate_5, grid",1.0,1.0,,,,86,"podium probability 58%; predicted class: Podium. The model counts the following features in favour: ""Starting grid position"" (3) – strongly, about 44 percentage points; ""Team points share, last 5 races"" (20%) – slightly, about 9 percentage points; ""Driver podium rate, last 5 races"" (60%) – slightly, about 8 percentage points. No features are listed as pushing the probability down.  
+
+Background: Hamilton has already earned four podiums in the first eleven races of the 2023 season, and Mercedes has finished 18 of its last 20 starts overall."
+3,Lewis Hamilton,2023 Belgian Grand Prix,0.577,Podium,4.0,0,gpt-oss-20b,openai/gpt-oss-20b,,1.35,1011,177,"grid, constructor_rolling_points_5, driver_rolling_podium_rate_5","constructor_rolling_points_5, driver_rolling_podium_rate_5, grid",1.0,1.0,,,,115,"The model predicts a 58 % chance that Lewis Hamilton will finish on the podium, classifying the result as “Podium” (the model’s threshold is 41 %).  
+
+The prediction is driven mainly by three features. “Starting grid position” at 3 gives the model a strong boost, adding about 44 percentage points. “Team points share, last 5 races” at 20 % contributes a smaller lift of about 9 percentage points. “Driver podium rate, last 5 races” at 60 % adds roughly 8 percentage points. No feature pulls the probability down.  
+
+Background: Hamilton has a solid track record at Spa, with 10 podiums in 16 starts, and Mercedes has shown good reliability, finishing 18 of 20 recent starts."
+3,Lewis Hamilton,2023 Belgian Grand Prix,0.577,Podium,4.0,0,qwen3.8-27b,qwen/qwen3.8-27b,,1.237,1028,181,"grid, constructor_rolling_points_5, driver_rolling_podium_rate_5","constructor_rolling_points_5, driver_rolling_podium_rate_5, grid",1.0,1.0,,,,120,"The model predicts a 58% podium probability, classifying Lewis Hamilton as ""Podium"".
+
+Three factors pushed this probability up. First, ""Starting grid position"" (3) strongly pushed the odds up by about 44 percentage points; the model counts this in favour. Second, ""Team points share, last 5 races"" (20%) slightly pushed the odds up by about 9 percentage points, which the model weighs in favour. Third, ""Driver podium rate, last 5 races"" (60%) slightly pushed the odds up by about 8 percentage points, also counted in favour. No features pushed the probability down.
+
+As background, these facts are not inputs of the model: Hamilton has 10 podiums in 16 starts at Spa-Francorchamps, and Mercedes finished 18 of its last 20 car starts."
+3,Lewis Hamilton,2023 Belgian Grand Prix,0.577,Podium,4.0,0,qwen2.5-3b-local,qwen2.5:3b,,5.932,999,260,"grid, constructor_rolling_points_5, driver_rolling_podium_rate_5","constructor_rolling_points_5, driver_career_podium_rate, driver_pre_race_points, driver_rolling_podium_rate_5, gap_to_pole, grid",1.0,0.6,,,,151,"The predicted podium probability is 58%, and the model predicts a podium. The main contributors are:
+- ""Starting grid position"" (3): strongly, about 44 percentage points
+- ""Team points share, last 5 races"" (20%): slightly, about 9 percentage points
+- ""Driver podium rate, last 5 races"" (60%): slightly, about 8 percentage points
+
+None of the features pushed it down. The model relies on these features in general:
+- ""Starting grid position"" 40%
+- ""Team points share, last 5 races"" 12%
+- ""Driver career podium rate"" 8%
+- ""Driver podium rate, last 5 races"" 8%
+- ""Driver points vs. leader"" 5%
+- ""Gap to pole"" 5%
+
+Background: Lewis Hamilton's record at Spa-Francorchamps is strong, with 10 podiums out of 16 starts. Mercedes has had a reliable record at this circuit, with 18 finishes out of 20 starts since 2023-03-19. Before this race, Hamilton has 131 points in 11 races, with 4 podiums."
+4,Carlos Sainz,2022 Japanese Grand Prix,0.666,Podium,,0,gpt-oss-120b,openai/gpt-oss-120b,,1.125,1012,147,"grid, constructor_rolling_points_5, driver_rolling_podium_rate_5","constructor_rolling_points_5, driver_rolling_podium_rate_5, grid",1.0,1.0,,,,87,"Podium probability 67%; predicted class: Podium. The model counts the “Starting grid position” (3) in favour, a strong boost of about 50 percentage points. It also weighs “Team points share, last 5 races” (25%) slightly higher, adding about 9 percentage points, and “Driver podium rate, last 5 races” (40%) slightly, adding about 8 percentage points. No features pushed the probability down.  
+
+Background: Sainz starts third at Suzuka, his best finish there previously was fifth, and Ferrari has been reliable with 16 finishes out of 20 recent starts."
+4,Carlos Sainz,2022 Japanese Grand Prix,0.666,Podium,,0,gpt-oss-20b,openai/gpt-oss-20b,,0.971,1012,125,"grid, constructor_rolling_points_5, driver_rolling_podium_rate_5","constructor_rolling_points_5, driver_rolling_podium_rate_5, grid",1.0,1.0,,,,66,"Podium probability 67%; predicted class: Podium.  
+The model counts the following in favour: “Starting grid position” (3) strongly, about 50 percentage points; “Team points share, last 5 races” (25%) slightly, about 9 percentage points; “Driver podium rate, last 5 races” (40%) slightly, about 8 percentage points.  
+No feature pushes the probability down.  
+Background: Sainz has already earned 8 podiums this season before the Japanese Grand Prix."
+4,Carlos Sainz,2022 Japanese Grand Prix,0.666,Podium,,0,qwen3.8-27b,qwen/qwen3.8-27b,,1.297,1025,119,"grid, constructor_rolling_points_5, driver_rolling_podium_rate_5","constructor_rolling_points_5, driver_rolling_podium_rate_5, grid",1.0,1.0,,,,85,"The model predicts a 67% podium probability, classifying Carlos Sainz as ""Podium"". The strongest factor pushing this probability up is ""Starting grid position"", which the model counts in favour by about 50 percentage points. This is followed by ""Team points share, last 5 races"", which adds about 9 percentage points, and ""Driver podium rate, last 5 races"", contributing about 8 percentage points. No features weighed against the prediction. As background, Sainz had not finished on the podium at Suzuka in his previous five starts there."
+4,Carlos Sainz,2022 Japanese Grand Prix,0.666,Podium,,0,qwen2.5-3b-local,qwen2.5:3b,,4.172,996,162,"grid, constructor_rolling_points_5, driver_rolling_podium_rate_5","circuit_historical_podium_rate, constructor_rolling_points_5, driver_career_podium_rate, driver_pre_race_points, driver_rolling_podium_rate_5, grid, is_home_race, missing_quali_flag, pit_start",1.0,0.75,,,,111,"The predicted podium probability is 67%, and the model predicts a podium. The main factors pushing this up are:
+- Starting grid position (3): about 50 percentage points
+- Team points share, last 5 races (25%): about 9 percentage points
+
+The model relies on these features in general:
+- Starting grid position 40%
+- Team points share, last 5 races 12%
+- Driver career podium rate 8%
+- Driver podium rate, last 5 races 8%
+- Driver points vs. leader 5%
+
+None of the pushed down features had a significant impact. The model doesn't consider ""Pit-lane start"", ""No qualifying record"", ""Home race"", or ""Driver podium rate at this circuit"" as reasons."
+5,Lewis Hamilton,2022 Monaco Grand Prix,0.08,Not podium,8.0,0,gpt-oss-120b,openai/gpt-oss-120b,,1.952,1062,207,"constructor_rolling_points_5, grid, driver_career_podium_rate, driver_rolling_podium_rate_5, quali_position, q3_reached","constructor_rolling_points_5, driver_career_podium_rate, driver_rolling_podium_rate_5, grid, q3_reached, quali_position",1.0,1.0,,,,115,"Podium probability 8%; predicted class Not podium.  
+
+The model counts “Team points share, last 5 races” (slightly, about 3 percentage points) and “Starting grid position” (slightly, about 2 percentage points) and “Driver career podium rate” (slightly, about 2 percentage points) in favour of a podium.  
+
+It weighs “Driver podium rate, last 5 races” (very slightly, about 2 percentage points) and “Qualifying position” (very slightly, about 2 percentage points) and “Reached Q3” (very slightly, about 1 percentage point) against a podium.  
+
+Background: Hamilton has a strong career podium rate of 62 % and a solid recent team points share, but his recent five‑race podium rate is 0 % and he qualified eighth, which the model discounts."
+5,Lewis Hamilton,2022 Monaco Grand Prix,0.08,Not podium,8.0,0,gpt-oss-20b,openai/gpt-oss-20b,,1.1,1062,196,"constructor_rolling_points_5, grid, driver_career_podium_rate, driver_rolling_podium_rate_5, quali_position, q3_reached","constructor_rolling_points_5, driver_career_podium_rate, driver_rolling_podium_rate_5, grid, q3_reached, quali_position",1.0,1.0,,,,111,"Predicted podium probability: 8 %; predicted class: Not podium (the model says podium from 41 %).  
+The model counts the following in favour: “Team points share, last 5 races” (18 %) slightly, about 3 percentage points; “Starting grid position” (8) slightly, about 2 percentage points; “Driver career podium rate” (62 %) slightly, about 2 percentage points.  
+The model weighs these against: “Driver podium rate, last 5 races” (0 %) very slightly, about 2 percentage points; “Qualifying position” (8) very slightly, about 2 percentage points; “Reached Q3” (yes) very slightly, about 1 percentage point.  
+Background: Lewis Hamilton has a strong record at Monaco, with 3 wins and 7 podiums in 14 starts."
+5,Lewis Hamilton,2022 Monaco Grand Prix,0.08,Not podium,8.0,0,qwen3.8-27b,qwen/qwen3.8-27b,,1.034,1073,150,"constructor_rolling_points_5, grid, driver_career_podium_rate, driver_rolling_podium_rate_5, quali_position, q3_reached","constructor_rolling_points_5, driver_career_podium_rate, driver_rolling_podium_rate_5, grid, q3_reached, quali_position",1.0,1.0,,,,100,"The model predicts an 8% podium probability, classifying Lewis Hamilton as ""Not podium"".
+
+The model counts ""Team points share, last 5 races"" in favour, adding about 3 percentage points. It also weighs ""Starting grid position"" and ""Driver career podium rate"" in favour, each contributing about 2 percentage points.
+
+Conversely, the model weighs ""Driver podium rate, last 5 races"" against the prediction, subtracting about 2 percentage points. It also counts ""Qualifying position"" against, removing about 2 percentage points, and ""Reached Q3"" against, removing about 1 percentage point.
+
+As background, Hamilton has previously secured seven podiums at this circuit in fourteen starts."
+5,Lewis Hamilton,2022 Monaco Grand Prix,0.08,Not podium,8.0,0,qwen2.5-3b-local,qwen2.5:3b,,6.194,1043,271,"constructor_rolling_points_5, grid, driver_career_podium_rate, driver_rolling_podium_rate_5, quali_position, q3_reached","constructor_rolling_points_5, driver_career_podium_rate, driver_pre_race_points, driver_rolling_podium_rate_5, gap_to_pole, grid, q3_reached, quali_position",1.0,0.857,,,,164,"The predicted podium probability is 8%, and the model predicts a ""Not podium"" result. The model counts ""Team points share, last 5 races"" (18%) and ""Starting grid position"" (8) in favor, while ""Driver podium rate, last 5 races"" (0%) and ""Qualifying position"" (8) weigh against it.
+
+""Team points share, last 5 races"" pushed it up slightly, about 3 percentage points. ""Starting grid position"" also pushed it up slightly, about 2 percentage points. ""Driver career podium rate"" (62%) pushed it up slightly, about 2 percentage points.
+
+""Driver podium rate, last 5 races"" (0%) pushed it down very slightly, about 2 percentage points. ""Qualifying position"" (8) pushed it down very slightly, about 2 percentage points. ""Reached Q3"" (yes) pushed it down very slightly, about 1 percentage point.
+
+The model relies on ""Starting grid position"" 40%, ""Team points share, last 5 races"" 12%, ""Driver career podium rate"" 8%, ""Driver podium rate, last 5 races"" 8%, ""Driver points vs. leader"" 5%, and ""Gap to pole"" 5% in general."
+6,Max Verstappen,2024 São Paulo Grand Prix,0.104,Not podium,1.0,1,gpt-oss-120b,openai/gpt-oss-120b,,1.802,1065,218,"driver_pre_race_points, constructor_rolling_points_5, driver_pre_race_rank, grid, quali_position, gap_to_pole","constructor_rolling_points_5, driver_pre_race_points, driver_pre_race_rank, gap_to_pole, grid, quali_position",1.0,1.0,,,,127,"Podium probability 10%; predicted class Not podium.  
+
+The model counts “Driver points vs. leader” (100 %) in favour, adding a moderate boost of about 4 percentage points. “Team points share, last 5 races” (14 %) also pushes the chance up slightly, about 4 percentage points, and “Driver championship position” (1) adds a slight increase of about 3 percentage points.  
+
+Conversely, the model weighs “Starting grid position” (17) against a podium, pulling the probability down moderately by about 16 percentage points. “Qualifying position” (12) and “Gap to pole” (5.23) each nudge it down very slightly, about 1 percentage point each.  
+
+Background: Verstappen has already secured 12 podiums this season and leads the championship, but starting 17th on a 18‑car grid heavily offsets those strengths in the model’s view."
+6,Max Verstappen,2024 São Paulo Grand Prix,0.104,Not podium,1.0,1,gpt-oss-20b,openai/gpt-oss-20b,,1.286,1065,197,"driver_pre_race_points, constructor_rolling_points_5, driver_pre_race_rank, grid, quali_position, gap_to_pole","constructor_rolling_points_5, driver_pre_race_points, driver_pre_race_rank, gap_to_pole, grid, quali_position",1.0,1.0,,,,106,"Podium probability: 10 %; predicted class: Not podium (the model says podium from 41 %).  
+
+The model counts the following in favour: “Driver points vs. leader” (100 %) moderately, about 4 percentage points; “Team points share, last 5 races” (14 %) slightly, about 4 percentage points; “Driver championship position” (1) slightly, about 3 percentage points.  
+
+It weighs against: “Starting grid position” (17) moderately, about 16 percentage points; “Qualifying position” (12) very slightly, about 1 percentage point; “Gap to pole” (5.23) very slightly, about 1 percentage point.  
+
+Background: Max Verstappen has already won 7 races and taken 12 podiums this season, showing strong form before São Paulo."
+6,Max Verstappen,2024 São Paulo Grand Prix,0.104,Not podium,1.0,1,qwen3.8-27b,qwen/qwen3.8-27b,,1.092,1088,219,"driver_pre_race_points, constructor_rolling_points_5, driver_pre_race_rank, grid, quali_position, gap_to_pole","constructor_rolling_points_5, driver_pre_race_points, driver_pre_race_rank, gap_to_pole, grid, quali_position",1.0,1.0,,,,139,"The model predicts a 10% podium probability, classifying Max Verstappen as ""Not podium"".
+
+Several factors weigh against a top-three finish. The model counts ""Starting grid position"" (17) in favour of a lower probability, weighing this against the driver moderately, about 16 percentage points. It also weighs ""Qualifying position"" (12) and ""Gap to pole"" (5.23) against the prediction, each very slightly, about 1 percentage point.
+
+Conversely, the model counts ""Driver points vs. leader"" (100%) in favour, moderately, about 4 percentage points. It also counts ""Team points share, last 5 races"" (14%) and ""Driver championship position"" (1) in favour, each slightly, about 4 and 3 percentage points respectively.
+
+As background, these facts are not inputs of the model: Verstappen has won two of his eight starts at this circuit, and Red Bull has finished 19 of its last 20 car starts."
+6,Max Verstappen,2024 São Paulo Grand Prix,0.104,Not podium,1.0,1,qwen2.5-3b-local,qwen2.5:3b,,8.966,1059,365,"driver_pre_race_points, constructor_rolling_points_5, driver_pre_race_rank, grid, quali_position, gap_to_pole","circuit_historical_podium_rate, constructor_rolling_points_5, driver_career_podium_rate, driver_pre_race_points, driver_pre_race_rank, driver_rolling_podium_rate_5, gap_to_pole, grid, is_home_race, missing_quali_flag, pit_start, quali_position",1.0,0.714,,,,228,"The predicted podium probability is 10%, and the model predicts a ""Not podium"" result. The model relies on ""Driver points vs. leader"" (100%) and ""Team points share, last 5 races"" (14%) to push the probability up, while ""Starting grid position"" (17%) and ""Qualifying position"" (12) push it down.
+
+""Driver points vs. leader"" counts in favor by about 4 percentage points, and ""Team points share, last 5 races"" adds about 4 percentage points. On the other hand, ""Starting grid position"" weighs against by about 16 percentage points, and ""Qualifying position"" weighs against by about 1 percentage point each. The model also considers ""Driver championship position"" (1) and ""Gap to pole"" (5.23) but gives them very small contributions.
+
+The model relies on ""Starting grid position"" (40%), ""Team points share, last 5 races"" (12%), ""Driver career podium rate"" (8%), ""Driver podium rate, last 5 races"" (8%), ""Driver points vs. leader"" (5%), and ""Gap to pole"" (5%) in general. Features like ""Pit-lane start"", ""No qualifying record"", ""Home race"", and ""Driver podium rate at this circuit"" have zero weight and are not considered.
+
+Pre-race graph facts show that Max Verstappen has a strong record at this circuit with 5 podiums out of 8 starts. His team, Red Bull, has a good reliability record with 19 finishes out of 20 starts. Before this race, Verstappen has 7 wins and 12 podiums in 20 races."
+7,Sergio Pérez,2023 Australian Grand Prix,0.191,Not podium,5.0,0,gpt-oss-120b,openai/gpt-oss-120b,,1.009,1045,225,"constructor_rolling_points_5, driver_pre_race_points, driver_rolling_podium_rate_5, grid, quali_position","constructor_rolling_points_5, driver_pre_race_points, driver_rolling_podium_rate_5, grid, quali_position",1.0,1.0,,,,102,"podium probability 19%; predicted class: Not podium.  
+The model counts “Team points share, last 5 races” (36%) in favour, moderately, about 7 percentage points, and also weighs “Driver points vs. leader” (98%) slightly, about 7 percentage points, plus “Driver podium rate, last 5 races” (80%) slightly, about 7 percentage points, up. It weighs “Starting grid position” (19) against the outcome, moderately, about 20 percentage points, and “Qualifying position” (20) very slightly, about 2 percentage points, down.  
+
+Background: Pérez has already secured two podiums in the first two races of the 2023 season, though his best finish at Albert Park previously was second."
+7,Sergio Pérez,2023 Australian Grand Prix,0.191,Not podium,5.0,0,gpt-oss-20b,openai/gpt-oss-20b,,0.99,1045,168,"constructor_rolling_points_5, driver_pre_race_points, driver_rolling_podium_rate_5, grid, quali_position","constructor_rolling_points_5, driver_pre_race_points, driver_rolling_podium_rate_5, grid, quali_position",1.0,1.0,,,,95,"Podium probability: 19%; predicted class: Not podium (the model says podium from 41%).
+
+The model counts the following in favour: ""Team points share, last 5 races"" (36%) moderately, about 7 percentage points; ""Driver points vs. leader"" (98%) slightly, about 7 percentage points; ""Driver podium rate, last 5 races"" (80%) slightly, about 7 percentage points. It weighs against: ""Starting grid position"" (19) moderately, about 20 percentage points; ""Qualifying position"" (20) very slightly, about 2 percentage points.
+
+Background: The driver has already secured two podiums in the first two races of the season, showing strong early-season form."
+7,Sergio Pérez,2023 Australian Grand Prix,0.191,Not podium,5.0,0,qwen3.8-27b,qwen/qwen3.8-27b,,1.362,1064,177,"constructor_rolling_points_5, driver_pre_race_points, driver_rolling_podium_rate_5, grid, quali_position","constructor_rolling_points_5, driver_pre_race_points, driver_rolling_podium_rate_5, grid, quali_position",1.0,1.0,,,,124,"The model predicts a 19% podium probability, classifying Sergio Pérez as ""Not podium"".
+
+Several factors push the probability up. The model counts ""Team points share, last 5 races"" in favour, contributing moderately, about 7 percentage points. It also weighs ""Driver points vs. leader"" and ""Driver podium rate, last 5 races"" in favour, each slightly, about 7 percentage points.
+
+Conversely, two features push the probability down. The model weighs ""Starting grid position"" against the prediction, contributing moderately, about 20 percentage points. It also weighs ""Qualifying position"" against, very slightly, about 2 percentage points.
+
+As background, these facts are not inputs of the model: Pérez has one podium in ten starts at Albert Park, and Red Bull has finished all twenty of its recent car starts."
+7,Sergio Pérez,2023 Australian Grand Prix,0.191,Not podium,5.0,0,qwen2.5-3b-local,qwen2.5:3b,,5.044,1035,204,"constructor_rolling_points_5, driver_pre_race_points, driver_rolling_podium_rate_5, grid, quali_position","circuit_historical_podium_rate, constructor_rolling_points_5, driver_career_podium_rate, driver_pre_race_points, driver_rolling_podium_rate_5, grid, is_home_race, missing_quali_flag, pit_start",0.8,0.75,,,,132,"The predicted podium probability is 19%, and the model predicts Sergio Pérez won't make the podium. The model relies on ""Team points share, last 5 races"" (36%) and ""Driver points vs. leader"" (98%) to push the probability up, each about 7 percentage points. ""Starting grid position"" (19) pushes it down, about 20 percentage points. Other factors like ""Driver podium rate, last 5 races"" (80%) and ""Driver career podium rate"" (12%) also play a role, but in a smaller way. The model doesn't consider ""Pit-lane start"", ""No qualifying record"", ""Home race"", or ""Driver podium rate at this circuit"" at all.
+
+Pre-race graph facts show Pérez has a good record at this circuit, but his team's reliability is strong. He's been performing well in the season so far, with 43 points and 2 podiums."
+8,Lando Norris,2024 Saudi Arabian Grand Prix,0.496,Podium,8.0,0,gpt-oss-120b,openai/gpt-oss-120b,,1.41,1030,208,"grid, constructor_rolling_points_5, front_row, constructor_rolling_podium_rate_5","constructor_rolling_podium_rate_5, constructor_rolling_points_5, front_row, grid",1.0,1.0,,,,88,"podium probability 50%; predicted class: Podium. The model counts “Starting grid position” (1) in favour, strongly, about 40 percentage points; it weighs “Team points share, last 5 races” (13%) in favour, slightly, about 8 percentage points; and it counts “Front row” (yes) in favour, slightly, about 7 percentage points. It pushes the chance down by weighing “Team podium rate, last 5 races” (10%) against the result, very slightly, about 2 percentage points.  
+
+Background: McLaren has finished 18 of its last 20 car starts overall, showing strong recent reliability."
+8,Lando Norris,2024 Saudi Arabian Grand Prix,0.496,Podium,8.0,0,gpt-oss-20b,openai/gpt-oss-20b,,0.949,1030,143,"grid, constructor_rolling_points_5, front_row, constructor_rolling_podium_rate_5","constructor_rolling_podium_rate_5, constructor_rolling_points_5, front_row, grid",1.0,1.0,,,,84,"Podium probability 50 %; predicted class: Podium (the model says podium from 41 %).  
+The model counts “Starting grid position” in favour, adding about 40 percentage points. It also weighs “Team points share, last 5 races” and “Front row” slightly, each about 7–8 percentage points.  
+The model weighs “Team podium rate, last 5 races” against the prediction, subtracting about 2 percentage points.  
+Background: Lando Norris has never finished on the podium at Jeddah, and McLaren has finished 18 of 20 cars in recent races."
+8,Lando Norris,2024 Saudi Arabian Grand Prix,0.496,Podium,8.0,0,qwen3.8-27b,qwen/qwen3.8-27b,,0.953,1040,146,"grid, constructor_rolling_points_5, front_row, constructor_rolling_podium_rate_5","constructor_rolling_podium_rate_5, constructor_rolling_points_5, front_row, grid",1.0,1.0,,,,111,"The model predicts a 50% podium probability, classifying Lando Norris as ""Podium"". The strongest factor pushing this probability up is ""Starting grid position"", which the model counts in favour by about 40 percentage points. This is supported by ""Team points share, last 5 races"", weighing about 8 percentage points in favour, and ""Front row"", adding about 7 percentage points. The only factor weighing against the prediction is ""Team podium rate, last 5 races"", which reduces the probability by about 2 percentage points. As background, these facts are not inputs of the model: Norris has never finished on the podium at this circuit in previous races, with a best finish of seventh."
+8,Lando Norris,2024 Saudi Arabian Grand Prix,0.496,Podium,8.0,0,qwen2.5-3b-local,qwen2.5:3b,,5.623,1010,242,"grid, constructor_rolling_points_5, front_row, constructor_rolling_podium_rate_5","constructor_rolling_podium_rate_5, constructor_rolling_points_5, driver_career_podium_rate, driver_pre_race_points, driver_rolling_podium_rate_5, front_row, gap_to_pole, grid",1.0,0.571,,,,145,"The predicted podium probability is 50%, and the model predicts a podium. The ""Starting grid position"" pushed it up by about 40 percentage points, and ""Team points share, last 5 races"" pushed it up by about 8 percentage points. ""Front row"" also pushed it up by about 7 percentage points. ""Team podium rate, last 5 races"" pushed it down by about 2 percentage points.
+
+The model relies on ""Starting grid position"" 40%, ""Team points share, last 5 races"" 12%, ""Driver career podium rate"" 8%, ""Driver podium rate, last 5 races"" 8%, ""Driver points vs. leader"" 5%, and ""Gap to pole"" 5%.
+
+Pre-race graph facts:
+- The driver's record at this circuit: starts 3, podiums 0, best finish 7.
+- Team reliability: 18 out of 20 starts since 2023-09-03, no finishes outside the top 10.
+- Driver's season so far: 8 points, 0 wins, 0 podiums."
