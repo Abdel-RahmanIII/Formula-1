@@ -155,7 +155,7 @@ def _results(pred: dict) -> None:
     c2.metric("Prediction", result.label_text, help=f"Podium from {result.probability_threshold:.0%} calibrated "
                                                     "probability (the Milestone 1 threshold).")
     value, delta = _actual_text(info)
-    c3.metric("Actual finish", value, delta, delta_color="off")
+    c3.metric("Actual finish", value, delta, delta_color="off", delta_arrow="off")
 
     left, right = st.columns(2, gap="large")
     with left:

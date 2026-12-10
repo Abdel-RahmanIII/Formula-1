@@ -76,6 +76,8 @@ def _value_text(feature: str, value: Optional[float]) -> str:
         return "yes" if value >= 0.5 else "no"
     if spec["unit"] == "share" or spec["unit"] == "share of leader":
         return f"{value:.0%}"
+    if feature == "gap_to_pole":
+        return f"{value:.2f}% slower than pole"
     if spec["kind"] == "int" or float(value).is_integer():
         return f"{int(value)}"
     return f"{value:.2f}"
@@ -159,10 +161,20 @@ CAUSAL = re.compile(r"\b(caus(e|es|ed|ing)|lead(s)? to|led to|result(s|ed)? in|t
                     r"guarantee(s|d)?|ensure(s|d)?|is the reason|is why|responsible for)\b", re.I)
 
 
+_SPACES = re.compile(r"[\u00a0\u2000-\u200b\u202f\u205f\u3000]")
+_DASHES = re.compile(r"[\u2010-\u2015\u2212]")
+
+
+def normalize(text: str) -> str:
+    """Models write narrow no-break spaces ("last 5\u202fraces") and non-breaking hyphens ("Pit\u2011lane"):
+    make them plain, or a label written correctly would not be found."""
+    return _DASHES.sub("-", _SPACES.sub(" ", text)).replace("’", "'").replace("‘", "'")
+
+
 def named_features(text: str) -> List[str]:
     """Features named in the text by their label (longest label first, so "Team podium rate, last 5 races" is not
     also read as a shorter label inside it)."""
-    folded = text.lower().replace("’", "'")
+    folded = normalize(text).lower()
     found = []
     for name in sorted(SPEC_BY_NAME, key=lambda n: -len(label(n))):
         pattern = re.escape(label(name).lower())
@@ -192,16 +204,27 @@ def unsupported_numbers(text: str, context: dict) -> List[float]:
     return out
 
 
+NEGATED = re.compile(r"\b(not|no|never|none|zero|without|ignor\w*|n't)\b|n't\b", re.I)
+
+
+def cited_features(text: str) -> List[str]:
+    """Features named as something the model used: mentions in a sentence that rules them out ("the model does not
+    consider 'Home race'", "zero weight: ...") are not citations."""
+    sentences = re.split(r"(?<=[.!?])\s+|\n+", normalize(text))
+    return sorted({f for sentence in sentences if not NEGATED.search(sentence) for f in named_features(sentence)})
+
+
 def score_explanation(text: str, context: dict) -> dict:
     """Explanation fidelity (Section 6): the features named match the top local contributions."""
+    text = normalize(text)
     top = set(context["top_up"]) | set(context["top_down"])
-    named = set(named_features(text))
-    hit = named & top
+    named = set(named_features(text))                 # anywhere, also "X barely mattered": counts for recall
+    cited = set(cited_features(text))                 # presented as used: counts against precision and zero weight
     return {
         "named": sorted(named),
-        "fidelity_recall": round(len(hit) / len(top), 3) if top else 1.0,        # top contributions it names
-        "fidelity_precision": round(len(hit) / len(named), 3) if named else 0.0,  # named features that are top ones
-        "zero_weight_cited": sorted(named & set(context["zero_weight"])),
+        "fidelity_recall": round(len(named & top) / len(top), 3) if top else 1.0,         # top contributions it names
+        "fidelity_precision": round(len(cited & top) / len(cited), 3) if cited else 0.0,  # cited features that are top
+        "zero_weight_cited": sorted(cited & set(context["zero_weight"])),
         "unsupported_numbers": unsupported_numbers(text, context),
         "causal_words": sorted({m.group(0).lower() for m in CAUSAL.finditer(text)}),
         "words": len(text.split()),
@@ -210,14 +233,15 @@ def score_explanation(text: str, context: dict) -> dict:
 
 def plot_contributions(result, top: int = 10):
     """Horizontal bar chart of the largest local contributions, labelled with the form's labels."""
-    import matplotlib.pyplot as plt
+    from matplotlib.figure import Figure      # not pyplot: no GUI backend, safe in Streamlit's script threads
 
     from app import theme
 
     items = sorted(result.shap_values.items(), key=lambda kv: abs(kv[1]), reverse=True)[:top][::-1]
     names = [f"{label(f)} = {_value_text(f, result.features.get(f))}" for f, _ in items]
     values = np.array([v for _, v in items])
-    fig, ax = plt.subplots(figsize=(6.4, 0.42 * len(items) + 1.0))
+    fig = Figure(figsize=(6.4, 0.42 * len(items) + 1.0))
+    ax = fig.subplots()
     fig.patch.set_facecolor(theme.COLORS["panel"])
     ax.set_facecolor(theme.COLORS["panel"])
     ax.barh(names, values, color=[theme.COLORS["green"] if v > 0 else theme.COLORS["primary"] for v in values],

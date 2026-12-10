@@ -25,6 +25,10 @@ INTENT_PATTERNS: Dict[str, List[Tuple[str, float]]] = {
         (r"\b(chances?|probability|odds|how likely|likel(y|ihood))\b", 5.0),
         (r"\b(will|would|could|can)\b.{0,60}\b(podium|top (3|three)|finish (in the )?top)\b", 5.0),
         (r"\bif\b.{0,30}\b(starts?|starting|qualif\w*|lines? up)\b", 5.0),
+        # "Can Leclerc win the 2024 Monaco GP?": a question about an outcome still to come (the model answers for
+        # a podium, and the chat says so); "won" (past) stays a race-facts question
+        (r"\b(will|would|could|can)\b.{0,60}\bwin\b", 5.0),
+        (r"\b(starting|starts?) (from |in |on )?(p\d{1,2}|pole|the pit ?lane|the front row|\d{1,2}(st|nd|rd|th))\b", 2.0),
         (r"\b(the model|classifier)\b", 2.0),
         (r"\bnext race\b", 1.0),
     ],

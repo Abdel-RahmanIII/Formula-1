@@ -132,5 +132,7 @@ EXAMPLES: Dict[str, List[str]] = {
         "Would Alonso reach the podium at the 2023 Monaco Grand Prix starting second?",
         "Podium probability for Pérez at Jeddah 2023",
         "Forecast Gasly at the 2024 Brazilian Grand Prix starting 10th",
+        "Can Ocon win the 2023 Dutch Grand Prix starting from P7?",
+        "Will Bottas win in Hungary 2022 if he starts third?",
     ],
 }

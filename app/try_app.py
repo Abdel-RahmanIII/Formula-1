@@ -106,7 +106,8 @@ check("debug detail never stored for the UI", all("debug" not in a for a in turn
 # 8. prediction routing: switches view and pre-fills the grid
 ask(at, "Will Leclerc finish on the podium at Monaco 2024 if he starts on pole?")
 check("prediction intent switches to the predictor", at.session_state["view"] == "Predictor", at.session_state["view"])
-check("grid pre-filled from the message", at.session_state["prefill"].get("grid") == 1, at.session_state["prefill"])
+check("grid pre-filled from the message", (at.session_state["prefill_request"] or {}).get("grid") == 1,
+      at.session_state["prefill_request"])
 check("predictor form rendered", any("Starting grid" in t.label for t in at.text_input))
 
 # 9. new session clears turns and cache

@@ -48,6 +48,25 @@ def races() -> Dict[int, dict]:
     return {int(r["id"]): r for r in rows}
 
 
+def career_problem(driver_id: Optional[int], race: Optional[dict]) -> Optional[str]:
+    """Why no prediction should be made for this driver in this race, or None. A driver whose career (first to last
+    season in the graph) does not include the race's season gets no prediction: their "form" would come from races
+    decades earlier and the model would score a car they never drove ("Senna at the 2023 Monaco GP")."""
+    if driver_id is None or race is None:
+        return None
+    driver = next((d for d in json.loads(LOOKUPS.read_text(encoding="utf-8"))["drivers"] if d["id"] == driver_id), None)
+    if not driver or driver.get("first_year") is None:
+        return None
+    first, last = int(driver["first_year"]), int(driver["last_year"])
+    if first <= int(race["year"]) <= last:
+        return None
+    name = f"{driver['forename']} {driver['surname']}"
+    span = f"in {first}" if first == last else f"from {first} to {last}"
+    return (f"{name} raced in Formula 1 {span}, so there is no {race['year']} {race['name']} prediction to make: "
+            f"the model only scores a driver in a season they raced. Pick a race from {name}'s career, or a "
+            f"driver who raced in {race['year']}.")
+
+
 def _num(value) -> Optional[float]:
     return None if value is None or (isinstance(value, float) and math.isnan(value)) else float(value)
 

@@ -4721,7 +4721,7 @@
   "question": "Which drivers raced in the 2021 season?",
   "intent": "season_history",
   "template": "season_drivers",
-  "ask": "drivers_in_season",
+  "ask": "driver",
   "rate": 0,
   "gold": {
    "template": "season_drivers",
@@ -9898,7 +9898,7 @@
   "question": "How many races did Lewis Hamilton not finish in 2021?",
   "intent": "retirements",
   "template": "driver_finish_record",
-  "ask": "did_not_finish;starts",
+  "ask": "did_not_finish",
   "rate": 1,
   "gold": {
    "template": "driver_finish_record",
@@ -10001,7 +10001,7 @@
   "rate": 1,
   "gold": {
    "template": "race_retirements",
-   "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH p1 = (r:Result)-[:FOR_RACE]->(ra), p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:HAS_STATUS]->(st:Status)\nWHERE NOT (st.status = 'Finished' OR st.status STARTS WITH '+')\n  AND ($driver_id IS NULL OR d.driverId = $driver_id)\nRETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,\n       st.status AS reason, toInteger(r.laps) AS laps_completed, [p1, p2, p3] AS _paths\nORDER BY laps_completed DESC, driver\nLIMIT 10",
+   "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH p1 = (r:Result)-[:FOR_RACE]->(ra), p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:HAS_STATUS]->(st:Status)\nWHERE NOT (st.status = 'Finished' OR st.status STARTS WITH '+')\n  AND ($driver_id IS NULL OR d.driverId = $driver_id)\nRETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,\n       st.status AS retirement_status, toInteger(r.laps) AS laps_completed, [p1, p2, p3] AS _paths\nORDER BY laps_completed DESC, driver\nLIMIT 10",
    "params": {
     "year": 2021,
     "race_name": "British Grand Prix",
@@ -10013,18 +10013,18 @@
      "race": "British Grand Prix",
      "year": 2021,
      "driver": "Sebastian Vettel",
-     "reason": "Retired",
+     "retirement_status": "Retired",
      "laps_completed": 40
     },
     {
      "race": "British Grand Prix",
      "year": 2021,
      "driver": "Max Verstappen",
-     "reason": "Collision",
+     "retirement_status": "Collision",
      "laps_completed": 0
     }
    ],
-   "scope": "Results whose status is neither 'Finished' nor '+N Laps' (retirements and other non-finishes, with the status recorded for each); at most 10 are listed.",
+   "scope": "Every driver listed retired from the race, i.e. did not finish it (status neither 'Finished' nor '+N Laps'). retirement_status is the status recorded for the retirement: a collision, an accident, a mechanical failure and the generic 'Retired' all count as retirements. At most 10 are listed.",
    "missing": [],
    "is_graph": true,
    "n_nodes": 7,
@@ -10068,7 +10068,7 @@
    },
    "retrieval": {
     "template": "race_retirements",
-    "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH p1 = (r:Result)-[:FOR_RACE]->(ra), p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:HAS_STATUS]->(st:Status)\nWHERE NOT (st.status = 'Finished' OR st.status STARTS WITH '+')\n  AND ($driver_id IS NULL OR d.driverId = $driver_id)\nRETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,\n       st.status AS reason, toInteger(r.laps) AS laps_completed, [p1, p2, p3] AS _paths\nORDER BY laps_completed DESC, driver\nLIMIT 10",
+    "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH p1 = (r:Result)-[:FOR_RACE]->(ra), p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:HAS_STATUS]->(st:Status)\nWHERE NOT (st.status = 'Finished' OR st.status STARTS WITH '+')\n  AND ($driver_id IS NULL OR d.driverId = $driver_id)\nRETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,\n       st.status AS retirement_status, toInteger(r.laps) AS laps_completed, [p1, p2, p3] AS _paths\nORDER BY laps_completed DESC, driver\nLIMIT 10",
     "params": {
      "year": 2021,
      "race_name": "British Grand Prix",
@@ -10080,18 +10080,18 @@
       "race": "British Grand Prix",
       "year": 2021,
       "driver": "Sebastian Vettel",
-      "reason": "Retired",
+      "retirement_status": "Retired",
       "laps_completed": 40
      },
      {
       "race": "British Grand Prix",
       "year": 2021,
       "driver": "Max Verstappen",
-      "reason": "Collision",
+      "retirement_status": "Collision",
       "laps_completed": 0
      }
     ],
-    "scope": "Results whose status is neither 'Finished' nor '+N Laps' (retirements and other non-finishes, with the status recorded for each); at most 10 are listed.",
+    "scope": "Every driver listed retired from the race, i.e. did not finish it (status neither 'Finished' nor '+N Laps'). retirement_status is the status recorded for the retirement: a collision, an accident, a mechanical failure and the generic 'Retired' all count as retirements. At most 10 are listed.",
     "missing": [],
     "is_graph": true,
     "n_nodes": 7,
@@ -10314,11 +10314,11 @@
   "question": "Why did Max Verstappen retire at the 2021 British Grand Prix?",
   "intent": "retirements",
   "template": "race_retirements",
-  "ask": "reason",
+  "ask": "retirement_status",
   "rate": 0,
   "gold": {
    "template": "race_retirements",
-   "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH p1 = (r:Result)-[:FOR_RACE]->(ra), p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:HAS_STATUS]->(st:Status)\nWHERE NOT (st.status = 'Finished' OR st.status STARTS WITH '+')\n  AND ($driver_id IS NULL OR d.driverId = $driver_id)\nRETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,\n       st.status AS reason, toInteger(r.laps) AS laps_completed, [p1, p2, p3] AS _paths\nORDER BY laps_completed DESC, driver\nLIMIT 10",
+   "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH p1 = (r:Result)-[:FOR_RACE]->(ra), p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:HAS_STATUS]->(st:Status)\nWHERE NOT (st.status = 'Finished' OR st.status STARTS WITH '+')\n  AND ($driver_id IS NULL OR d.driverId = $driver_id)\nRETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,\n       st.status AS retirement_status, toInteger(r.laps) AS laps_completed, [p1, p2, p3] AS _paths\nORDER BY laps_completed DESC, driver\nLIMIT 10",
    "params": {
     "year": 2021,
     "race_name": "British Grand Prix",
@@ -10330,11 +10330,11 @@
      "race": "British Grand Prix",
      "year": 2021,
      "driver": "Max Verstappen",
-     "reason": "Collision",
+     "retirement_status": "Collision",
      "laps_completed": 0
     }
    ],
-   "scope": "Results whose status is neither 'Finished' nor '+N Laps' (retirements and other non-finishes, with the status recorded for each); at most 10 are listed.",
+   "scope": "Every driver listed retired from the race, i.e. did not finish it (status neither 'Finished' nor '+N Laps'). retirement_status is the status recorded for the retirement: a collision, an accident, a mechanical failure and the generic 'Retired' all count as retirements. At most 10 are listed.",
    "missing": [],
    "is_graph": true,
    "n_nodes": 4,
@@ -10382,7 +10382,7 @@
    },
    "retrieval": {
     "template": "race_retirements",
-    "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH p1 = (r:Result)-[:FOR_RACE]->(ra), p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:HAS_STATUS]->(st:Status)\nWHERE NOT (st.status = 'Finished' OR st.status STARTS WITH '+')\n  AND ($driver_id IS NULL OR d.driverId = $driver_id)\nRETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,\n       st.status AS reason, toInteger(r.laps) AS laps_completed, [p1, p2, p3] AS _paths\nORDER BY laps_completed DESC, driver\nLIMIT 10",
+    "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit)\nWHERE toInteger(ra.year) = $year\n  AND (($race_name IS NOT NULL AND toLower(ra.name) = toLower($race_name))\n    OR ($circuit_id IS NOT NULL AND c.circuitId = $circuit_id))\n\nMATCH p1 = (r:Result)-[:FOR_RACE]->(ra), p2 = (r)-[:BY_DRIVER]->(d:Driver), p3 = (r)-[:HAS_STATUS]->(st:Status)\nWHERE NOT (st.status = 'Finished' OR st.status STARTS WITH '+')\n  AND ($driver_id IS NULL OR d.driverId = $driver_id)\nRETURN ra.name AS race, toInteger(ra.year) AS year, d.forename + ' ' + d.surname AS driver,\n       st.status AS retirement_status, toInteger(r.laps) AS laps_completed, [p1, p2, p3] AS _paths\nORDER BY laps_completed DESC, driver\nLIMIT 10",
     "params": {
      "year": 2021,
      "race_name": "British Grand Prix",
@@ -10394,11 +10394,11 @@
       "race": "British Grand Prix",
       "year": 2021,
       "driver": "Max Verstappen",
-      "reason": "Collision",
+      "retirement_status": "Collision",
       "laps_completed": 0
      }
     ],
-    "scope": "Results whose status is neither 'Finished' nor '+N Laps' (retirements and other non-finishes, with the status recorded for each); at most 10 are listed.",
+    "scope": "Every driver listed retired from the race, i.e. did not finish it (status neither 'Finished' nor '+N Laps'). retirement_status is the status recorded for the retirement: a collision, an accident, a mechanical failure and the generic 'Retired' all count as retirements. At most 10 are listed.",
     "missing": [],
     "is_graph": true,
     "n_nodes": 4,

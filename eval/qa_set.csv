@@ -44,7 +44,7 @@ id,category,turns,intent,template,gold_params,ask,rate
 43,out_of_scope,What was the fastest lap at the 2021 British Grand Prix?,out_of_scope,,,,0
 44,standard,How many career podiums does Lewis Hamilton have?,driver_season_stats,driver_career_stats,"{""driver_id"": ""Lewis Hamilton""}",podiums,0
 45,follow_up,How many career wins does Fernando Alonso have? || And in 2006?,driver_season_stats,driver_season_stats,"{""driver_id"": ""Fernando Alonso"", ""season"": 2006}",wins,0
-46,standard,Which drivers raced in the 2021 season?,season_history,season_drivers,"{""season"": 2021}",drivers_in_season,0
+46,standard,Which drivers raced in the 2021 season?,season_history,season_drivers,"{""season"": 2021}",driver,0
 47,standard,Who drove for McLaren in 2020?,season_history,season_drivers,"{""season"": 2020, ""constructor_id"": ""McLaren""}",driver,0
 48,ambiguous,How many podiums did Leclerc get in 2022? || What about Verstappen? || Max,driver_season_stats,driver_season_stats,"{""driver_id"": ""Max Verstappen"", ""season"": 2022}",podiums,0
 49,standard,How many wins did Nigel Mansell achieve in 1992?,driver_season_stats,driver_season_stats,"{""driver_id"": ""Nigel Mansell"", ""season"": 1992}",wins,0
@@ -87,8 +87,8 @@ id,category,turns,intent,template,gold_params,ask,rate
 86,standard,How many wins did Jim Clark have at Silverstone?,driver_circuit_record,driver_circuit_record,"{""driver_id"": ""Jim Clark"", ""circuit_id"": ""Silverstone""}",wins,0
 87,standard,How many wins did Lotus get from 1963 to 1968?,constructor_performance,constructor_performance,"{""constructor_id"": ""Team Lotus"", ""start_year"": 1963, ""end_year"": 1968}",wins,0
 88,standard,Which drivers changed teams between 1995 and 1996?,season_history,team_changes,"{""start_year"": 1995, ""end_year"": 1996}",driver,0
-89,standard,How many races did Lewis Hamilton not finish in 2021?,retirements,driver_finish_record,"{""driver_id"": ""Lewis Hamilton"", ""start_year"": 2021, ""end_year"": 2021}",did_not_finish;starts,1
+89,standard,How many races did Lewis Hamilton not finish in 2021?,retirements,driver_finish_record,"{""driver_id"": ""Lewis Hamilton"", ""start_year"": 2021, ""end_year"": 2021}",did_not_finish,1
 90,standard,Who retired from the 2021 British Grand Prix?,retirements,race_retirements,"{""race_name"": ""British Grand Prix"", ""year"": 2021}",driver,1
 91,standard,How many DNFs did Fernando Alonso have in his career?,retirements,driver_finish_record,"{""driver_id"": ""Fernando Alonso""}",did_not_finish,1
 92,follow_up,How many podiums did Lewis Hamilton get in 2021? || How many times did he retire?,retirements,driver_finish_record,"{""driver_id"": ""Lewis Hamilton"", ""start_year"": 2021, ""end_year"": 2021}",did_not_finish,1
-93,standard,Why did Max Verstappen retire at the 2021 British Grand Prix?,retirements,race_retirements,"{""race_name"": ""British Grand Prix"", ""year"": 2021, ""driver_id"": ""Max Verstappen""}",reason,0
+93,standard,Why did Max Verstappen retire at the 2021 British Grand Prix?,retirements,race_retirements,"{""race_name"": ""British Grand Prix"", ""year"": 2021, ""driver_id"": ""Max Verstappen""}",retirement_status,0

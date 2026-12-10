@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from typing import List, Optional
 
@@ -24,6 +25,7 @@ from llm.answer import NO_DATA, answer_many, refusal
 from llm.client import DEFAULT_MODELS, MODELS, PROVIDERS
 from llm.prompts import readable_entities
 from llm.turn_log import log_turn
+from prediction.features import career_problem
 from retrieval.graph import run_template
 
 QUICK_PROMPTS = {
@@ -93,6 +95,11 @@ def run_turn(question: str) -> dict:
         turn.update(kind="clarify", text=classification["clarification_question"],
                     candidates=_plain(pending.get("candidates") or []))
         log_turn(question, classification, cache)
+    elif intent == "podium_prediction" and career_problem((classification["params"] or {}).get("driver_id"),
+                                                       (classification["params"] or {}).get("race")):
+        params = classification["params"] or {}
+        turn.update(kind="prediction_refused", text=career_problem(params.get("driver_id"), params.get("race")))
+        log_turn(question, classification, cache, None, {"answer": turn["text"]})
     elif intent == "podium_prediction":
         params = classification["params"] or {}
         request = {"driver_id": params.get("driver_id"), "race_id": params.get("race_id"),
@@ -108,7 +115,9 @@ def run_turn(question: str) -> dict:
         ss.prefill_request, ss.prefill_context = request, context
         ss.prefill_version = ss.get("prefill_version", 0) + 1       # new widget keys: the form shows the new values
         described = ", ".join(f"{k} {v}" for k, v in context.items())
-        turn.update(kind="prediction", text=f"Opening the Podium Predictor with {described or 'default values'}. "
+        win_note = ("The model predicts a podium (top three), not a win, so that is what it will score. "
+                    if re.search(r"\bwin\b", question, re.I) else "")
+        turn.update(kind="prediction", text=win_note + f"Opening the Podium Predictor with {described or 'default values'}. "
                                             "Fields filled from your message and the race data are shown normally; "
                                             "the rest start at defaults (shown in gray). Edit any value, then press Predict.")
         log_turn(question, classification, cache, None, {"answer": turn["text"]})
@@ -246,6 +255,8 @@ def render_turn(index: int, turn: dict) -> None:
         _state_card(index, "STATE · PODIUM PREDICTION", "→ predictor", turn["text"], "pw-cyan")
         st.button("Open the Podium Predictor", key=f"open-pred-{index}", icon=":material/emoji_events:",
                   on_click=lambda: st.session_state.update(view="Predictor"))
+    elif kind == "prediction_refused":
+        _state_card(index, "STATE · PODIUM PREDICTION", "not in their career", turn["text"], "pw-amber")
     elif kind == "graph_error":
         _state_card(index, "STATE · KNOWLEDGE GRAPH UNAVAILABLE", "neo4j", turn["text"], "pw-red")
 
